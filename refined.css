@@ -441,7 +441,7 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
 }
 @keyframes mobile-poster-enter{from{opacity:0}to{opacity:1}}
 @media(max-width:600px){
- .menu-category-section .menu-cards.grid,.menu-category-section.featured .menu-cards.grid{grid-template-columns:minmax(0,1fr);gap:15px}
+ .menu-category-section .menu-cards.grid,.menu-category-section.featured .menu-cards.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
  .menu-cards .card{border-radius:17px;overflow:hidden}
  .menu-cards .card-pic{height:auto;aspect-ratio:16/9;border-radius:16px;isolation:isolate}
  .menu-cards .card-pic:after,.menu-cards .card-hover,.menu-cards .card-arrow,.menu-cards .card-main>small{display:none}
@@ -450,16 +450,22 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
  .menu-cards .card[data-poster="rescue.webp"]{--cover-crop:9%}
  .menu-cards .card[data-poster="dice.webp"]{--cover-crop:6%}
  .menu-cards .revision-card .card-pic img{filter:grayscale(1)!important}
- .menu-cards .card-bottom{display:block;height:126px;padding:12px 14px}
- .menu-cards .card-main{height:100%;display:grid;grid-template-rows:max-content 23px minmax(23px,1fr);gap:4px}
- .menu-cards .card-bottom h3{margin:0;letter-spacing:-.3px;font-size:18px;line-height:22px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
- .menu-cards .card-summary{margin:0;color:#ddc9d4;font-size:13px;line-height:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .menu-cards .card-bottom{display:block;height:112px;padding:8px}
+ .menu-cards .card-main{height:100%;display:grid;grid-template-rows:max-content minmax(0,1fr) 20px;gap:3px}
+ .menu-cards .card-bottom h3{margin:0;letter-spacing:-.3px;font-size:14px;line-height:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .menu-cards .card-summary{margin:0;color:#ddc9d4;font-size:12px;line-height:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;align-self:start;overflow:hidden}
  .desktop-summary{display:none}
  .mobile-summary,.card-price{display:inline}
- .menu-cards .card-popularity{margin:0;padding:4px 0 0;align-self:end;display:flex;justify-content:flex-start;align-items:baseline;gap:5px;min-height:24px}
- .menu-cards .card-price{margin-right:auto;color:#ffb5cc;font-size:15px;white-space:nowrap}
+ .menu-cards .card-popularity{margin:0;padding:4px 0 0;align-self:end;display:flex;justify-content:flex-start;align-items:baseline;gap:4px;min-height:20px}
+ .menu-cards .card-price{margin-right:auto;color:#ffb5cc;font-size:12px;white-space:nowrap}
  .menu-cards .card-popularity span{font-size:10px;display:inline}
- .menu-cards .card-popularity strong{font:750 14px/1 system-ui,sans-serif;letter-spacing:0;text-shadow:none}
+ .menu-cards .card-popularity strong{font:750 12px/1 system-ui,sans-serif;letter-spacing:0;text-shadow:none}
  .menu-cards .card-popularity i{display:none}
  .menu-cards .card :is(.new-badge,.value-badge,.streamer-badge,.chairman-badge){top:10px;left:10px;transform:none;clip-path:none;border-radius:7px;padding:5px 8px;box-shadow:none}
+}
+@media(max-width:360px){
+ .menu-cards .card-bottom{padding-inline:6px}
+ .menu-cards .card-popularity{gap:3px}
+ .menu-cards .card-price{font-size:11px}
+ .menu-cards .card-popularity span{font-size:9px}
 }
