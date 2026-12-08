@@ -1,26 +1,26 @@
 const menus=[
-['限时·夺取大红砖','限时单','limited-redbrick.webp','11.12—11.26 · 限定活动'],
-['柒号社·小时陪玩单','护航猛攻单','hourly.webp','小时陪玩 · 多档等级'],
-['试营业·超值体验单','护航猛攻单','limited-experience.webp','127R 起 · 每版本每天限定一单'],
-['机密护航单','护航猛攻单','classified-escort.webp','117R · 保1077W'],
-['重生之满级大佬重回新手村','护航猛攻单','max-level.webp','498R · 基础保底1200W'],
-['绝对清图单','护航猛攻单','clear-map.webp','277R 起 · 清图专场'],
-['唐王骰子','趣味单','dice.webp','骰子摇摇摇'],
-['左轮一响，黄金万两','趣味单','revolver.webp','六发定乾坤 · 327R 起'],
-['百格红大挑战','趣味单','hundred-red.webp','367R / 577R · 50格 / 100格'],
-['神偷沙色','趣味单','sand.webp','巴别塔夺金行动'],
-['百亿补贴','趣味单','billion.webp','477 / 577 包亿'],
-['黄金矿工','趣味单','gold-miner.webp','青铜 / 白银 / 黄金'],
-['板板步步高升','趣味单','step.webp','逐级挑战'],
-['千万以上','趣味单','ten-million.webp','677R · 保1000W'],
-['航天黑洞','趣味单','blackhole.webp','非黑洞撤离'],
-['逃学威龙','趣味单','escape.webp','航天基地主题'],
-['超级·小小巨人','趣味单','giant.webp','三档规格'],
-['真·一命通关','趣味单','one-life.webp','标准 / PRO MAX'],
-['S12赛季·微光 3×3价目表','3×3专区','s12-3x3.webp','33代做 / 33陪做'],
-['救死扶伤','趣味单','rescue.webp','247R 起 · 击杀减保底，救援加保底'],
-['我爱盲盒（航天限定版）','趣味单','space-blind-box.webp','298R 起 · 绝密航天盲盒挑战'],
-['重返绝密','护航猛攻单','return-to-classified.webp','477R · 保1577W']
+['限时·夺取大红砖','限时单','limited-redbrick.webp',"带出大红砖 · 1／2／3 块任选"],
+['柒号社·小时陪玩单','护航猛攻单','hourly.webp',"按小时约陪 · 娱乐或技术陪"],
+['试营业·超值体验单','护航猛攻单','limited-experience.webp',"127R 起 · 每个版本每天限一单"],
+['机密护航单','护航猛攻单','classified-escort.webp',"117R 保1077W · 包过点卡和金红卡"],
+['重生之满级大佬重回新手村','护航猛攻单','max-level.webp',"普坝三局取最高击杀 · 每人头加200W"],
+['绝对清图单','护航猛攻单','clear-map.webp',"277R 起 · 清完图再撤"],
+['唐王骰子','趣味单','dice.webp',"288R 摇一次 · 点数决定任务"],
+['左轮一响，黄金万两','趣味单','revolver.webp',"327R 起 · 带出左轮攒分"],
+['百格红大挑战','趣味单','hundred-red.webp',"367R 起 · 带出50格或100格红"],
+['神偷沙色','趣味单','sand.webp',"377R 起 · 巴别塔带出沙色保险"],
+['百亿补贴','趣味单','billion.webp',"477R 起 · 出红加保底，出金减保底"],
+['黄金矿工','趣味单','gold-miner.webp',"477R 起 · 红金凑格，达标算保底"],
+['板板步步高升','趣味单','step.webp',"577R 起 · 每次计入都得比上局高"],
+['千万以上','趣味单','ten-million.webp',"377R 起 · 单局只算超千万的部分"],
+['航天黑洞','趣味单','blackhole.webp',"677R 起 · 不走黑洞撤离"],
+['逃学威龙（经典环太平洋）','趣味单','escape.webp',"777R 起 · 航天从不同点撤离"],
+['超级·小小巨人','趣味单','giant.webp',"887R 起 · 出红掉血，撤离收益回血"],
+['真·一命通关','趣味单','one-life.webp',"1377R 起 · 按路线闯关，失败可能回起点"],
+['S12赛季·微光 3×3价目表','3×3专区','s12-3x3.webp',"3×3 代做或陪做 · 可选陪玩等级"],
+['救死扶伤','趣味单','rescue.webp',"247R 起 · 击杀减保底，救人加保底"],
+['我爱盲盒（航天限定版）','趣味单','space-blind-box.webp',"298R 起 · 出生点决定盲盒任务"],
+['重返绝密','护航猛攻单','return-to-classified.webp',"477R 保1577W · 绝密炸了回机密，机密带出全送"]
 ];const $=id=>document.getElementById(id);let current=0,lastFocus=null,vipMode=false;
 const cats=['赛季限时单','护航猛攻单','趣味单','3×3专区'];
 const categoryGroups=[
@@ -45,7 +45,7 @@ const newPosters=['rescue.webp','space-blind-box.webp','return-to-classified.web
 const funStartingPrices={
  'rescue.webp':247,'space-blind-box.webp':298,'dice.webp':288,'revolver.webp':327,
  'hundred-red.webp':367,'sand.webp':377,'billion.webp':477,'gold-miner.webp':477,
- 'step.webp':577,'ten-million.webp':677,'blackhole.webp':677,'escape.webp':777,
+ 'step.webp':577,'ten-million.webp':377,'blackhole.webp':677,'escape.webp':777,
  'giant.webp':887,'one-life.webp':1377
 };
 const menuGroups=categoryGroups.map(group=>{
@@ -68,7 +68,7 @@ function menuCard(m,i,number){
  const chairmanFavorite=m[2]==='giant.webp';
  const isNew=newPosters.includes(m[2]);
  const bestValue=m[2]==='classified-escort.webp';
- return '<button class="card '+(m[1]==='限时单'?'limited-card ':'')+(streamer?'streamer-card':'')+(chairmanFavorite?' chairman-card':'')+(isNew?' new-card':'')+(bestValue?' value-card':'')+(delisted?' revision-card':'')+'"'+(delisted?' disabled':'')+' data-i="'+i+'" aria-label="'+(delisted?m[0]+'，已下架 敬请期待':'查看'+m[0]+'完整菜单，人气值'+getPopularity(i))+'"><div class="card-pic '+'"><img loading="lazy" src="'+img(m)+'" alt="'+m[0]+'正式海报">'+'<div class="card-number"><b>'+(m[1]==='限时单'?'LIMITED TIME':'MISSION')+'</b> / '+String(number).padStart(2,'0')+'</div>'+(delisted?'<div class="revision-ribbon"><span>已下架</span> <b>敬请期待</b></div>':'<div class="card-hover">展开完整菜单 <b>↗</b></div>')+'</div>'+(streamer?'<div class="streamer-badge">主播同款</div>':'')+(chairmanFavorite?'<div class="chairman-badge">董事长梅尔·最爱</div>':'')+(isNew?'<div class="new-badge">NEW <span>上新</span></div>':'')+(bestValue?'<div class="value-badge">性价比首选</div>':'')+'<div class="card-bottom"><div class="card-main"><small>'+ (m[1]==='限时单'?'赛季限时单':m[1]) +' · '+m[3]+'</small><h3>'+m[0]+'</h3><div class="card-popularity"><span>人气值 <i>动态模拟</i></span><strong>'+getPopularity(i)+'</strong></div></div><b class="card-arrow">↗</b></div></button>';
+ return '<button class="card '+(m[1]==='限时单'?'limited-card ':'')+(streamer?'streamer-card':'')+(chairmanFavorite?' chairman-card':'')+(isNew?' new-card':'')+(bestValue?' value-card':'')+(delisted?' revision-card':'')+'"'+(delisted?' disabled':'')+' data-i="'+i+'" aria-label="'+(delisted?m[0]+'，已下架 敬请期待':'查看'+m[0]+'完整菜单，人气值'+getPopularity(i))+'"><div class="card-pic '+'"><img loading="lazy" src="'+img(m)+'" alt="'+m[0]+'正式海报">'+'<div class="card-number"><b>'+(m[1]==='限时单'?'LIMITED TIME':'MISSION')+'</b> / '+String(number).padStart(2,'0')+'</div>'+(delisted?'<div class="revision-ribbon"><span>已下架</span> <b>敬请期待</b></div>':'<div class="card-hover">展开完整菜单 <b>↗</b></div>')+'</div>'+(streamer?'<div class="streamer-badge">主播同款</div>':'')+(chairmanFavorite?'<div class="chairman-badge">董事长梅尔·最爱</div>':'')+(isNew?'<div class="new-badge">NEW <span>上新</span></div>':'')+(bestValue?'<div class="value-badge">性价比首选</div>':'')+'<div class="card-bottom"><div class="card-main"><small>'+ (m[1]==='限时单'?'赛季限时单':m[1]) +'</small><h3>'+m[0]+'</h3><p class="card-summary">'+m[3]+'</p><div class="card-popularity"><span>人气值 <i>动态模拟</i></span><strong>'+getPopularity(i)+'</strong></div></div><b class="card-arrow">↗</b></div></button>';
 }
 function render(){
  $('tabs').innerHTML=categoryGroups.map((g,i)=>'<button type="button" class="category-tile '+g.tone+(g.feature?' featured':'')+'" data-target="'+g.id+'" aria-label="跳转到'+g.name+'"><span class="category-tile-top"><b>0'+(i+1)+' / '+g.en+'</b><em>'+(g.tone==='assault'?'主推首选':g.feature?'赛季限时':'探索专区')+'</em></span><strong>'+g.name+'</strong><span class="category-tile-footer">'+g.desc+' <b>'+(g.tone==='assault'?'立即查看 ↗':'↗')+'</b></span></button>').join('');
@@ -82,7 +82,7 @@ function render(){
  document.querySelectorAll('[data-i]').forEach(b=>{if(!b.disabled)b.onclick=()=>openPoster(Number(b.dataset.i))});
 }function lock(v){document.body.classList.toggle('locked',v)}
 function openRules(){lastFocus=document.activeElement;$('rulesModal').classList.remove('hidden');$('rulesContent').scrollTop=0;lock(true);$('rulesAccept').focus()}function closeRules(accepted){$('rulesModal').classList.add('hidden');lock(false);if(accepted)sessionStorage.setItem('no7_rules','read');lastFocus?.focus?.()}
-function openPoster(i){const alreadyOpen=!$('posterModal').classList.contains('hidden');if(!alreadyOpen)lastFocus=document.activeElement;vipMode=false;$('prev').hidden=false;$('next').hidden=false;current=i;const m=menus[current];$('posterCount').textContent='MISSION '+String(current+1).padStart(2,'0')+' / '+menus.length;$('posterTitle').textContent=m[0];$('posterImg').src=m[4]?'./assets/'+m[4]:img(m);$('posterImg').alt='柒号社电竞 '+m[0]+' 正式菜单完整海报';$('posterModal').classList.remove('hidden');$('posterScroll').scrollTop=0;const panel=$('posterModal').querySelector('.poster-window');panel.classList.remove('exiting');if(!alreadyOpen){panel.style.animation='none';void panel.offsetWidth;panel.style.animation=''}else{const picture=$('posterImg');picture.style.animation='none';void picture.offsetWidth;picture.style.animation=''}lock(true);$('posterClose').focus()}function openSpecial(title,filename){lastFocus=document.activeElement;vipMode=true;$('prev').hidden=true;$('next').hidden=true;$('posterCount').textContent='MEMBERSHIP / BENEFITS';$('posterTitle').textContent=title;$('posterImg').src='./assets/'+filename;$('posterImg').alt='柒号社 '+title+' 完整海报';$('posterModal').classList.remove('hidden');$('posterScroll').scrollTop=0;lock(true);$('posterClose').focus()}const openVip=()=>openSpecial('试营业预存福利','vip.webp');const openNaming=()=>openSpecial('冠名定价','naming.webp');let closing=false;function closePoster(){if(closing)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishClose();return}closing=true;const panel=$('posterModal').querySelector('.poster-window');panel.classList.add('exiting');setTimeout(()=>{panel.classList.remove('exiting');finishClose();closing=false},280)}function finishClose(){$('posterModal').classList.add('hidden');lock(false);lastFocus?.focus?.()}
+function openPoster(i){const alreadyOpen=!$('posterModal').classList.contains('hidden');if(!alreadyOpen)lastFocus=document.activeElement;vipMode=false;$('prev').hidden=false;$('next').hidden=false;current=i;const m=menus[current];$('posterCount').textContent='MISSION '+String(current+1).padStart(2,'0')+' / '+menus.length;$('posterTitle').textContent=m[0];$('posterSummary').textContent=m[3];$('posterImg').src=m[4]?'./assets/'+m[4]:img(m);$('posterImg').alt='柒号社电竞 '+m[0]+' 正式菜单完整海报';$('posterModal').classList.remove('hidden');$('posterScroll').scrollTop=0;const panel=$('posterModal').querySelector('.poster-window');panel.classList.remove('exiting');if(!alreadyOpen){panel.style.animation='none';void panel.offsetWidth;panel.style.animation=''}else{const picture=$('posterImg');picture.style.animation='none';void picture.offsetWidth;picture.style.animation=''}lock(true);$('posterClose').focus()}function openSpecial(title,filename,summary){lastFocus=document.activeElement;vipMode=true;$('prev').hidden=true;$('next').hidden=true;$('posterCount').textContent='MEMBERSHIP / BENEFITS';$('posterTitle').textContent=title;$('posterSummary').textContent=summary;$('posterImg').src='./assets/'+filename;$('posterImg').alt='柒号社 '+title+' 完整海报';$('posterModal').classList.remove('hidden');$('posterScroll').scrollTop=0;lock(true);$('posterClose').focus()}const openVip=()=>openSpecial('试营业预存福利','vip.webp','分档预存 · 赠额、券和会员权益');const openNaming=()=>openSpecial('冠名定价','naming.webp','个人、管理群、KOOK · 三种冠名');let closing=false;function closePoster(){if(closing)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishClose();return}closing=true;const panel=$('posterModal').querySelector('.poster-window');panel.classList.add('exiting');setTimeout(()=>{panel.classList.remove('exiting');finishClose();closing=false},280)}function finishClose(){$('posterModal').classList.add('hidden');lock(false);lastFocus?.focus?.()}
 async function copy(btn){const old=btn.innerHTML;try{await navigator.clipboard.writeText(contact);btn.textContent='已复制 ✓'}catch{btn.textContent='公众号：柒号社电竞俱乐部 / KOOK：0000007'}setTimeout(()=>btn.innerHTML=old,2600)}
 function openOrder(){lastFocus=document.activeElement;$('orderModal').classList.remove('hidden');lock(true);$('orderClose').focus()}function closeOrder(){$('orderModal').classList.add('hidden');lock(false);lastFocus?.focus?.()}
 function updateSeasonCountdown(){const target=Date.UTC(2027,0,20);const now=new Date();const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());const days=Math.max(0,Math.ceil((target-today)/86400000));const node=$('seasonDays');if(node)node.textContent=String(days);const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,1);window.setTimeout(updateSeasonCountdown,Math.max(1000,next-now));}

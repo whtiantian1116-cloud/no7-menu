@@ -420,3 +420,7 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
 .menu-cards .card-bottom{width:100%}
 .value-card .value-badge{background:linear-gradient(120deg,#fff1bc,#ffc978);font-size:14px}
 @media(max-width:600px){.value-card .value-badge{font-size:10px}}
+
+.card-summary{margin:7px 0 0;color:#dccfd8;font-size:13px;line-height:1.5}
+.poster-summary{margin:6px 0 0;color:#f0d7e2;font-size:13px;line-height:1.45}
+@media(max-width:600px){.card-summary,.poster-summary{font-size:11px}}
