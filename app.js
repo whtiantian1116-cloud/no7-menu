@@ -62,31 +62,82 @@ function movePoster(offset){
  const position=posterOrder.indexOf(current);
  openPoster(posterOrder[(position+offset+posterOrder.length)%posterOrder.length]);
 }
-function menuCard(m,i,number){
+const mobileMenuView=window.matchMedia('(max-width: 600px)');
+const mobilePriceOverrides={
+ 'hourly.webp':'67R／小时起',
+ 'dice.webp':'288R／次',
+ 'max-level.webp':'498R',
+ 's12-3x3.webp':'67R／小时起'
+};
+function mobileCardDetails(menu,delisted){
+ const [first,...rest]=menu[3].split(' · ');
+ const price=first.match(/^\d+R(?: 起)?/)?.[0];
+ const summary=rest.length&&price
+   ? [first.replace(/^\d+R(?: 起| 摇一次)?\s*/,''),...rest].filter(Boolean).join(' · ')
+   : menu[3];
+ return {summary,price:delisted?'已下架':mobilePriceOverrides[menu[2]]??price??'查看价目'};
+}
+function menuCard(m,i){
  const streamer=m[2]==='delivery.webp'||m[2]==='step.webp';
  const delisted=m[2]===delistedPoster;
  const chairmanFavorite=m[2]==='giant.webp';
  const isNew=newPosters.includes(m[2]);
  const bestValue=m[2]==='classified-escort.webp';
- return '<button class="card '+(m[1]==='限时单'?'limited-card ':'')+(streamer?'streamer-card':'')+(chairmanFavorite?' chairman-card':'')+(isNew?' new-card':'')+(bestValue?' value-card':'')+(delisted?' revision-card':'')+'"'+(delisted?' disabled':'')+' data-i="'+i+'" aria-label="'+(delisted?m[0]+'，已下架 敬请期待':'查看'+m[0]+'完整菜单，人气值'+getPopularity(i))+'"><div class="card-pic '+'"><img loading="lazy" src="'+img(m)+'" alt="'+m[0]+'正式海报">'+'<div class="card-number"><b>'+(m[1]==='限时单'?'LIMITED TIME':'MISSION')+'</b> / '+String(number).padStart(2,'0')+'</div>'+(delisted?'<div class="revision-ribbon"><span>已下架</span> <b>敬请期待</b></div>':'<div class="card-hover">展开完整菜单 <b>↗</b></div>')+'</div>'+(streamer?'<div class="streamer-badge">主播同款</div>':'')+(chairmanFavorite?'<div class="chairman-badge">董事长梅尔·最爱</div>':'')+(isNew?'<div class="new-badge">NEW <span>上新</span></div>':'')+(bestValue?'<div class="value-badge">性价比首选</div>':'')+'<div class="card-bottom"><div class="card-main"><small>'+ (m[1]==='限时单'?'赛季限时单':m[1]) +'</small><h3>'+m[0]+'</h3><p class="card-summary">'+m[3]+'</p><div class="card-popularity"><span>人气值 <i>动态模拟</i></span><strong>'+getPopularity(i)+'</strong></div></div><b class="card-arrow">↗</b></div></button>';
+ const mobile=mobileCardDetails(m,delisted);
+ return '<button class="card '+(m[1]==='限时单'?'limited-card ':'')+(streamer?'streamer-card':'')+(chairmanFavorite?' chairman-card':'')+(isNew?' new-card':'')+(bestValue?' value-card':'')+(delisted?' revision-card':'')+'"'+(delisted?' disabled':'')+' data-i="'+i+'" data-poster="'+m[2]+'" aria-label="'+(delisted?m[0]+'，已下架 敬请期待':'查看'+m[0]+'完整菜单，人气值'+getPopularity(i))+'"><div class="card-pic '+'"><img loading="lazy" src="'+img(m)+'" alt="'+m[0]+'正式海报">' +(delisted?'<div class="revision-ribbon"><span>已下架</span> <b>敬请期待</b></div>':'<div class="card-hover">展开完整菜单 <b>↗</b></div>')+'</div>'+(streamer?'<div class="streamer-badge">主播同款</div>':'')+(chairmanFavorite?'<div class="chairman-badge">董事长梅尔·最爱</div>':'')+(isNew?'<div class="new-badge">NEW <span>上新</span></div>':'')+(bestValue?'<div class="value-badge">性价比首选</div>':'')+'<div class="card-bottom"><div class="card-main"><small>'+ (m[1]==='限时单'?'赛季限时单':m[1]) +'</small><h3>'+m[0]+'</h3><p class="card-summary"><span class="desktop-summary">'+m[3]+'</span><span class="mobile-summary">'+mobile.summary+'</span></p><div class="card-popularity"><b class="card-price">'+mobile.price+'</b><span>人气值 <i>动态模拟</i></span><strong>'+getPopularity(i)+'</strong></div></div><b class="card-arrow">↗</b></div></button>';
 }
 function render(){
  $('tabs').innerHTML=categoryGroups.map((g,i)=>'<button type="button" class="category-tile '+g.tone+(g.feature?' featured':'')+'" data-target="'+g.id+'" aria-label="跳转到'+g.name+'"><span class="category-tile-top"><b>0'+(i+1)+' / '+g.en+'</b><em>'+(g.tone==='assault'?'主推首选':g.feature?'赛季限时':'探索专区')+'</em></span><strong>'+g.name+'</strong><span class="category-tile-footer">'+g.desc+' <b>'+(g.tone==='assault'?'立即查看 ↗':'↗')+'</b></span></button>').join('');
  $('grid').innerHTML=menuGroups.map(g=>{
    const visible=g.entries;
    const groupTitle='<div class="menu-category-head"><div><span class="category-kicker">'+g.number+' / '+g.en+'</span><h3>'+g.name+'</h3><p>'+g.desc+'</p></div><span class="category-quantity">'+String(visible.length).padStart(2,'0')+' <small>项玩法</small></span></div>';
-   const cards='<div class="menu-cards grid">'+visible.map((x,position)=>menuCard(x.m,x.index,g.key==='趣味单'?position+1:x.index+1)).join('')+'</div>';
+   const cards='<div class="menu-cards grid">'+visible.map(x=>menuCard(x.m,x.index)).join('')+'</div>';
    return '<section id="'+g.id+'" class="menu-category-section '+g.tone+(g.feature?' featured':'')+'">'+groupTitle+cards+'</section>';
  }).join('');
  document.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'}));
- document.querySelectorAll('[data-i]').forEach(b=>{if(!b.disabled)b.onclick=()=>openPoster(Number(b.dataset.i))});
+ document.querySelectorAll('[data-i]').forEach(b=>{if(!b.disabled)b.onclick=()=>{const index=Number(b.dataset.i);if(mobileMenuView.matches)openMobilePoster(index,b);else openPoster(index)}});
 }function lock(v){document.body.classList.toggle('locked',v)}
 function openRules(){lastFocus=document.activeElement;$('rulesModal').classList.remove('hidden');$('rulesContent').scrollTop=0;lock(true);$('rulesAccept').focus()}function closeRules(accepted){$('rulesModal').classList.add('hidden');lock(false);if(accepted)sessionStorage.setItem('no7_rules','read');lastFocus?.focus?.()}
+const mobileReader=$('mobilePosterReader');
+let mobilePosterOpener=null,mobilePosterScroll=0;
+function renderMobilePoster(){
+ const index=history.state?.no7PosterIndex;
+ if(!Number.isInteger(index)||!posterOrder.includes(index)||!mobileMenuView.matches){
+   if(mobileReader.open)mobileReader.close();
+   return;
+ }
+ const menu=menus[index];
+ $('mobilePosterTitle').textContent=menu[0];
+ const image=$('mobilePosterImage');
+ image.src=menu[4]?'./assets/'+menu[4]:img(menu);
+ image.alt=menu[0]+'完整海报';
+ if(!mobileReader.open){
+   lock(true);
+   mobileReader.showModal();
+   $('mobilePosterBack').focus({preventScroll:true});
+ }
+ $('mobilePosterScroll').scrollTop=0;
+}
+function openMobilePoster(index,button){
+ mobilePosterOpener=button;
+ mobilePosterScroll=window.scrollY;
+ history.pushState({...history.state,no7PosterIndex:index},'');
+ renderMobilePoster();
+}
+function closeMobilePoster(){if(mobileReader.open)history.back()}
+$('mobilePosterBack').onclick=closeMobilePoster;
+mobileReader.addEventListener('cancel',event=>{event.preventDefault();closeMobilePoster()});
+mobileReader.addEventListener('close',()=>{
+ lock(false);
+ mobilePosterOpener?.focus({preventScroll:true});
+ window.scrollTo({top:mobilePosterScroll,behavior:'instant'});
+});
+window.addEventListener('popstate',renderMobilePoster);
 function openPoster(i){const alreadyOpen=!$('posterModal').classList.contains('hidden');if(!alreadyOpen)lastFocus=document.activeElement;vipMode=false;$('prev').hidden=false;$('next').hidden=false;current=i;const m=menus[current];$('posterCount').textContent='MISSION '+String(current+1).padStart(2,'0')+' / '+menus.length;$('posterTitle').textContent=m[0];$('posterSummary').textContent=m[3];$('posterImg').src=m[4]?'./assets/'+m[4]:img(m);$('posterImg').alt='柒号社电竞 '+m[0]+' 正式菜单完整海报';$('posterModal').classList.remove('hidden');$('posterScroll').scrollTop=0;const panel=$('posterModal').querySelector('.poster-window');panel.classList.remove('exiting');if(!alreadyOpen){panel.style.animation='none';void panel.offsetWidth;panel.style.animation=''}else{const picture=$('posterImg');picture.style.animation='none';void picture.offsetWidth;picture.style.animation=''}lock(true);$('posterClose').focus()}function openSpecial(title,filename,summary){lastFocus=document.activeElement;vipMode=true;$('prev').hidden=true;$('next').hidden=true;$('posterCount').textContent='MEMBERSHIP / BENEFITS';$('posterTitle').textContent=title;$('posterSummary').textContent=summary;$('posterImg').src='./assets/'+filename;$('posterImg').alt='柒号社 '+title+' 完整海报';$('posterModal').classList.remove('hidden');$('posterScroll').scrollTop=0;lock(true);$('posterClose').focus()}const openVip=()=>openSpecial('试营业预存福利','vip.webp','分档预存 · 赠额、券和会员权益');const openNaming=()=>openSpecial('冠名定价','naming.webp','个人、管理群、KOOK · 三种冠名');let closing=false;function closePoster(){if(closing)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finishClose();return}closing=true;const panel=$('posterModal').querySelector('.poster-window');panel.classList.add('exiting');setTimeout(()=>{panel.classList.remove('exiting');finishClose();closing=false},280)}function finishClose(){$('posterModal').classList.add('hidden');lock(false);lastFocus?.focus?.()}
 async function copy(btn){const old=btn.innerHTML;try{await navigator.clipboard.writeText(contact);btn.textContent='已复制 ✓'}catch{btn.textContent='公众号：柒号社电竞俱乐部 / KOOK：0000007'}setTimeout(()=>btn.innerHTML=old,2600)}
 function openOrder(){lastFocus=document.activeElement;$('orderModal').classList.remove('hidden');lock(true);$('orderClose').focus()}function closeOrder(){$('orderModal').classList.add('hidden');lock(false);lastFocus?.focus?.()}
 function updateSeasonCountdown(){const target=Date.UTC(2027,0,20);const now=new Date();const today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());const days=Math.max(0,Math.ceil((target-today)/86400000));const node=$('seasonDays');if(node)node.textContent=String(days);const next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,1);window.setTimeout(updateSeasonCountdown,Math.max(1000,next-now));}
 updateSeasonCountdown();
 $('showRules').onclick=openRules;$('heroRules').onclick=openRules;$('mobileRules').onclick=openRules;$('rulesAccept').onclick=()=>closeRules(true);$('rulesClose').onclick=()=>{if(sessionStorage.getItem('no7_rules'))closeRules(false)};$('vipOpen').onclick=openVip;$('vipPreview').onclick=openVip;$('namingOpen').onclick=openNaming;$('namingPreview').onclick=openNaming;$('posterClose').onclick=closePoster;$('prev').onclick=()=>movePoster(-1);$('next').onclick=()=>movePoster(1);$('contactCopy').onclick=openOrder;$('mobileContact').onclick=openOrder;$('posterCopy').onclick=()=>{finishClose();openOrder()};$('orderClose').onclick=closeOrder;$('copyMethods').onclick=e=>copy(e.currentTarget);$('orderModal').onclick=e=>{if(e.target===$('orderModal'))closeOrder()};
-$('posterModal').onclick=e=>{if(e.target===$('posterModal'))closePoster()};$('rulesModal').onclick=e=>{if(e.target===$('rulesModal')&&sessionStorage.getItem('no7_rules'))closeRules(false)};document.onkeydown=e=>{if(e.key==='Escape'){if(!$('orderModal').classList.contains('hidden'))closeOrder();else if(!$('posterModal').classList.contains('hidden'))closePoster();else if(sessionStorage.getItem('no7_rules')&&!$('rulesModal').classList.contains('hidden'))closeRules(false)}if(!vipMode&&!$('posterModal').classList.contains('hidden')){if(e.key==='ArrowRight')movePoster(1);if(e.key==='ArrowLeft')movePoster(-1)}};
+$('posterModal').onclick=e=>{if(e.target===$('posterModal'))closePoster()};$('rulesModal').onclick=e=>{if(e.target===$('rulesModal')&&sessionStorage.getItem('no7_rules'))closeRules(false)};document.onkeydown=e=>{if(mobileReader.open)return;if(e.key==='Escape'){if(!$('orderModal').classList.contains('hidden'))closeOrder();else if(!$('posterModal').classList.contains('hidden'))closePoster();else if(sessionStorage.getItem('no7_rules')&&!$('rulesModal').classList.contains('hidden'))closeRules(false)}if(!vipMode&&!$('posterModal').classList.contains('hidden')){if(e.key==='ArrowRight')movePoster(1);if(e.key==='ArrowLeft')movePoster(-1)}};
 render();$('limitedShortcut').onclick=()=>document.getElementById('assault-missions').scrollIntoView({behavior:'smooth',block:'start'});if(!sessionStorage.getItem('no7_rules'))openRules();
