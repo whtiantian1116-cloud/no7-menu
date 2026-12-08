@@ -17,7 +17,10 @@ const menus=[
 ['逃学威龙','趣味单','escape.webp','航天基地主题'],
 ['超级·小小巨人','趣味单','giant.webp','三档规格'],
 ['真·一命通关','趣味单','one-life.webp','标准 / PRO MAX'],
-['S12赛季·微光 3×3价目表','3×3专区','s12-3x3.webp','33代做 / 33陪做']
+['S12赛季·微光 3×3价目表','3×3专区','s12-3x3.webp','33代做 / 33陪做'],
+['救死扶伤','趣味单','rescue.webp','247R 起 · 击杀减保底，救援加保底'],
+['我爱盲盒（航天限定版）','趣味单','space-blind-box.webp','298R 起 · 绝密航天盲盒挑战'],
+['重返绝密','护航猛攻单','return-to-classified.webp','477R · 保1577W']
 ];const $=id=>document.getElementById(id);let current=0,lastFocus=null,vipMode=false;
 const cats=['赛季限时单','护航猛攻单','趣味单','3×3专区'];
 const categoryGroups=[
@@ -28,7 +31,7 @@ const categoryGroups=[
 ];
 const contact='微信公众号：柒号社电竞俱乐部\nKOOK：0000007';const imageVersions={'step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2','classified-escort.webp':'20261120-webp-repaired-v2','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'./assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:m[2]==='delivery.webp'?'?v=20261114':'');
 const delistedPoster='limited-redbrick.webp';
-const popularityBase=[4680,8700,8958,8800,8950,8600,6745,5585,4520,6180,5630,4495,9400,9850,5540,6610,4505,7720,4440];
+const popularityBase=[4680,8700,8958,8800,8950,8600,6745,5585,4520,6180,5630,4495,9400,9850,5540,6610,4505,7720,4440,6400,6600,7900];
 function popularityHash(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function getPopularity(index){
  const start=new Date(2026,10,14);start.setHours(0,0,0,0);
@@ -43,7 +46,7 @@ function menuCard(m,i){
  const streamer=m[2]==='delivery.webp'||m[2]==='step.webp';
  const delisted=m[2]===delistedPoster;
  const chairmanFavorite=m[2]==='giant.webp';
- const isNew=['max-level.webp','hourly.webp','clear-map.webp','classified-escort.webp'].includes(m[2]) || m[2]==='hundred-red.webp';
+ const isNew=['rescue.webp','space-blind-box.webp','return-to-classified.webp'].includes(m[2]);
  return '<button class="card '+(m[1]==='限时单'?'limited-card ':'')+(streamer?'streamer-card':'')+(chairmanFavorite?' chairman-card':'')+(isNew?' new-card':'')+(delisted?' revision-card':'')+'"'+(delisted?' disabled':'')+' data-i="'+i+'" aria-label="'+(delisted?m[0]+'，已下架 敬请期待':'查看'+m[0]+'完整菜单，人气值'+getPopularity(i))+'"><div class="card-pic '+'"><img loading="lazy" src="'+img(m)+'" alt="'+m[0]+'正式海报">'+'<div class="card-number"><b>'+(m[1]==='限时单'?'LIMITED TIME':'MISSION')+'</b> / '+String(number).padStart(2,'0')+'</div>'+(delisted?'<div class="revision-ribbon"><span>已下架</span> <b>敬请期待</b></div>':'<div class="card-hover">展开完整菜单 <b>↗</b></div>')+'</div>'+(streamer?'<div class="streamer-badge">主播同款</div>':'')+(chairmanFavorite?'<div class="chairman-badge">董事长梅尔·最爱</div>':'')+(isNew?'<div class="new-badge">NEW <span>上新</span></div>':'')+'<div class="card-bottom"><div class="card-main"><small>'+ (m[1]==='限时单'?'赛季限时单':m[1]) +' · '+m[3]+'</small><h3>'+m[0]+'</h3><div class="card-popularity"><span>人气值 <i>动态模拟</i></span><strong>'+getPopularity(i)+'</strong></div></div><b class="card-arrow">↗</b></div></button>';
 }
 function render(){
