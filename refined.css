@@ -421,7 +421,7 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
 .value-card .value-badge{background:linear-gradient(120deg,#fff1bc,#ffc978);font-size:14px}
 @media(max-width:600px){.value-card .value-badge{font-size:10px}}
 
-.card-summary{margin:7px 0 0;color:#dccfd8;font-size:13px;line-height:1.5}
+.card-summary{margin:8px 0 0;color:#baa9b5;font-size:13px;font-weight:400;line-height:1.5}
 .poster-summary{margin:6px 0 0;color:#f0d7e2;font-size:13px;line-height:1.45}
 @media(max-width:600px){.card-summary,.poster-summary{font-size:11px}}
 
@@ -450,10 +450,10 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
  .menu-cards .card[data-poster="rescue.webp"]{--cover-crop:9%}
  .menu-cards .card[data-poster="dice.webp"]{--cover-crop:6%}
  .menu-cards .revision-card .card-pic img{filter:grayscale(1)!important}
- .menu-cards .card-bottom{display:block;height:112px;padding:8px}
- .menu-cards .card-main{height:100%;display:grid;grid-template-rows:max-content minmax(0,1fr) 20px;gap:3px}
- .menu-cards .card-bottom h3{margin:0;letter-spacing:-.3px;font-size:14px;line-height:18px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
- .menu-cards .card-summary{margin:0;color:#ddc9d4;font-size:12px;line-height:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;align-self:start;overflow:hidden}
+ .menu-cards .card-bottom{display:block;height:120px;padding:8px}
+ .menu-cards .card-main{height:100%;display:grid;grid-template-rows:max-content minmax(30px,1fr) 20px;gap:5px}
+ .menu-cards .card-bottom h3{margin:0;letter-spacing:-.25px;color:#fff2f7;font-size:18px;font-weight:850;line-height:22px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .menu-cards .card-summary{margin:0;color:#baa9b5;font-size:12px;font-weight:400;line-height:15px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;align-self:start;overflow:hidden}
  .desktop-summary{display:none}
  .mobile-summary,.card-price{display:inline}
  .menu-cards .card-popularity{margin:0;padding:4px 0 0;align-self:end;display:flex;justify-content:flex-start;align-items:baseline;gap:4px;min-height:20px}
@@ -465,6 +465,7 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
 }
 @media(max-width:360px){
  .menu-cards .card-bottom{padding-inline:6px}
+ .menu-cards .card-bottom h3{font-size:17px}
  .menu-cards .card-popularity{gap:3px}
  .menu-cards .card-price{font-size:11px}
  .menu-cards .card-popularity span{font-size:9px}
