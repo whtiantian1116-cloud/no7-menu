@@ -470,3 +470,10 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
  .menu-cards .card-price{font-size:11px}
  .menu-cards .card-popularity span{font-size:9px}
 }
+
+/* Desktop preview corners. Keep badges outside the card visible. */
+@media(min-width:601px){
+ .menu-cards .card{border-radius:16px}
+ .menu-cards .card-pic{border-radius:15px 15px 0 0}
+ .menu-cards .card-bottom{border-radius:0 0 15px 15px}
+}
