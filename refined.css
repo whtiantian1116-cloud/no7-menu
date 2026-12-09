@@ -87,12 +87,12 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
 
 
 /* 百格红大挑战：卡片左上角外挂 NEW 角标 */
-.new-card,.value-card{position:relative;overflow:visible;z-index:4}
-.new-card:hover,.value-card:hover{z-index:5}
-:is(.new-card,.value-card) :is(.new-badge,.value-badge){position:absolute;z-index:9;top:-15px;left:-13px;display:flex;align-items:center;gap:7px;padding:9px 17px;background:linear-gradient(120deg,#fff0a7 0%,#ffc45c 45%,#fb7653 100%);border:2px solid #fff6db;color:#4c1b17;box-shadow:0 5px 0 #a65338,0 12px 28px #0009;transform:rotate(-8deg);font:1000 17px/1 Arial,sans-serif;letter-spacing:1px;clip-path:polygon(0 0,93% 0,100% 50%,93% 100%,0 100%,5% 50%);pointer-events:none}
-:is(.new-card,.value-card) :is(.new-badge,.value-badge) span{font-size:10px;letter-spacing:0}
-:is(.new-card,.value-card) .card-number{top:55px}
-@media(max-width:600px){:is(.new-card,.value-card) :is(.new-badge,.value-badge){top:-9px;left:-7px;gap:4px;padding:6px 10px;font-size:12px;border-width:1px;box-shadow:0 3px 0 #a65338,0 6px 14px #0008}:is(.new-card,.value-card) :is(.new-badge,.value-badge) span{font-size:8px}:is(.new-card,.value-card) .card-number{top:39px}}
+.new-card,.jiang-card{position:relative;overflow:visible;z-index:4}
+.new-card:hover,.jiang-card:hover{z-index:5}
+:is(.new-card,.jiang-card) :is(.new-badge,.jiang-badge){position:absolute;z-index:9;top:-15px;left:-13px;display:flex;align-items:center;gap:7px;padding:9px 17px;background:linear-gradient(120deg,#fff0a7 0%,#ffc45c 45%,#fb7653 100%);border:2px solid #fff6db;color:#4c1b17;box-shadow:0 5px 0 #a65338,0 12px 28px #0009;transform:rotate(-8deg);font:1000 17px/1 Arial,sans-serif;letter-spacing:1px;clip-path:polygon(0 0,93% 0,100% 50%,93% 100%,0 100%,5% 50%);pointer-events:none}
+:is(.new-card,.jiang-card) :is(.new-badge,.jiang-badge) span{font-size:10px;letter-spacing:0}
+:is(.new-card,.jiang-card) .card-number{top:55px}
+@media(max-width:600px){:is(.new-card,.jiang-card) :is(.new-badge,.jiang-badge){top:-9px;left:-7px;gap:4px;padding:6px 10px;font-size:12px;border-width:1px;box-shadow:0 3px 0 #a65338,0 6px 14px #0008}:is(.new-card,.jiang-card) :is(.new-badge,.jiang-badge) span{font-size:8px}:is(.new-card,.jiang-card) .card-number{top:39px}}
 
 /* V6 分区菜单：第一排主推赛季与猛攻，第二排趣味与3×3 */
 .category-nav-intro{margin:35px 0 18px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
@@ -418,8 +418,6 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
 .menu-cards .card-pic{display:block;flex:none;width:100%}
 .menu-cards .card-pic img{display:block}
 .menu-cards .card-bottom{width:100%}
-.value-card .value-badge{background:linear-gradient(120deg,#fff1bc,#ffc978);font-size:14px}
-@media(max-width:600px){.value-card .value-badge{font-size:10px}}
 
 .card-summary{margin:8px 0 0;color:#baa9b5;font-size:13px;font-weight:400;line-height:1.5}
 .poster-summary{margin:6px 0 0;color:#f0d7e2;font-size:13px;line-height:1.45}
@@ -461,7 +459,7 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
  .menu-cards .card-popularity span{font-size:10px;display:inline}
  .menu-cards .card-popularity strong{font:750 12px/1 system-ui,sans-serif;letter-spacing:0;text-shadow:none}
  .menu-cards .card-popularity i{display:none}
- .menu-cards .card :is(.new-badge,.value-badge,.streamer-badge,.chairman-badge){top:10px;left:10px;transform:none;clip-path:none;border-radius:7px;padding:5px 8px;box-shadow:none}
+ .menu-cards .card :is(.new-badge,.jiang-badge,.streamer-badge,.chairman-badge){top:10px;left:10px;transform:none;clip-path:none;border-radius:7px;padding:5px 8px;box-shadow:none}
 }
 @media(max-width:360px){
  .menu-cards .card-bottom{padding-inline:6px}
@@ -476,4 +474,61 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
  .menu-cards .card{border-radius:16px}
  .menu-cards .card-pic{border-radius:15px 15px 0 0}
  .menu-cards .card-bottom{border-radius:0 0 15px 15px}
+}
+
+/* 小酱推荐角标 */
+.menu-cards .card .jiang-badge {
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid #eac8fa;
+  border-radius: 999px;
+  background: linear-gradient(125deg, #865fa1, #654578 72%, #513460);
+  color: #fff6ff;
+  box-shadow: inset 0 1px 0 #fff4, 0 3px 0 #382345, 0 7px 16px #1b0e2e80;
+  clip-path: none;
+  transform: rotate(-6deg);
+  font: 800 14px/1.25 system-ui, "Microsoft YaHei", sans-serif;
+  letter-spacing: .2px;
+  white-space: nowrap;
+}
+.jiang-butterfly {
+  position: relative;
+  display: block;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 15px;
+  background:
+    radial-gradient(ellipse 1px 4px at 50% 61%, #ffe9f7 95%, transparent),
+    radial-gradient(ellipse 3.25px 3px at 31% 74%, #efaddd 95%, transparent),
+    radial-gradient(ellipse 3.25px 3px at 69% 74%, #efaddd 95%, transparent);
+}
+.jiang-butterfly::before,
+.jiang-butterfly::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  width: 8px;
+  height: 9px;
+  background: linear-gradient(#fff1f9, #f5bddd);
+}
+.jiang-butterfly::before {
+  left: 1px;
+  border-radius: 65% 45% 45% 65%;
+  transform: rotate(-31deg);
+}
+.jiang-butterfly::after {
+  right: 1px;
+  border-radius: 45% 65% 65% 45%;
+  transform: rotate(31deg);
+}
+@media (max-width: 600px) {
+  .menu-cards .card .jiang-badge {
+    top: 8px;
+    left: 7px;
+    gap: 4px;
+    padding: 4px 7px;
+    font-size: 11px;
+    transform: none;
+    box-shadow: inset 0 1px 0 #fff3, 0 2px 6px #1b0e2e70;
+  }
 }
