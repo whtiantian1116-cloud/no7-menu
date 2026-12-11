@@ -532,3 +532,26 @@ body{background:radial-gradient(ellipse 80% 40% at 50% 23%,#201923 0%,transparen
     box-shadow: inset 0 1px 0 #fff3, 0 2px 6px #1b0e2e70;
   }
 }
+
+/* 纵横专属 — 紫金王冠，独立皇家棋局角标 */
+.menu-cards .card .royal-badge {
+ position:absolute; z-index:10; top:10px; left:9px;
+ display:flex; align-items:center; justify-content:center; gap:7px;
+ padding:6px 12px 6px 8px; white-space:nowrap; pointer-events:none;
+ border:2px solid transparent;
+ background:linear-gradient(135deg,#392244 0%,#714777 40%,#31203e 72%,#21162d 100%) padding-box,
+ linear-gradient(125deg,#fff2ba 0%,#ad763a 22%,#ffe7a4 42%,#ad7738 70%,#fff1bd 100%) border-box;
+ border-radius:9px 3px 9px 3px;
+ box-shadow:inset 0 0 0 1px #edc77b55, inset 0 2px 7px #ffe7b026,0 4px 0 #4a2b21,0 8px 19px #140b1dcc;
+ color:#ffe9b0; font:900 16px/1.2 "STSong","Songti SC","Microsoft YaHei",serif;
+ letter-spacing:1.4px;
+ transform:rotate(-5deg);
+}
+.royal-badge b{font:inherit;text-shadow:0 1px 0 #4f2a36,0 0 8px #ffdf8870}
+.royal-badge .royal-crown{display:block;flex:0 0 27px;width:27px;height:22px;filter:drop-shadow(0 1px 3px #e4b24b80)}
+.royal-badge i{font:normal 11px/1 Georgia,serif;color:#ffe7a2;text-shadow:0 0 5px #ffe6a9}
+@media(max-width:600px){
+ .menu-cards .card .royal-badge{top:6px;left:6px;gap:4px;padding:4px 7px 4px 5px;border-width:1px;border-radius:6px 2px 6px 2px;font-size:12px;letter-spacing:.5px;transform:none;box-shadow:inset 0 0 0 1px #edc77b44,0 2px 0 #4a2b21,0 3px 9px #160c22a0}
+ .royal-badge .royal-crown{flex-basis:19px;width:19px;height:16px}
+ .royal-badge i{font-size:8px}
+}
