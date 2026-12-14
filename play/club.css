@@ -580,10 +580,6 @@ body{overflow-x:clip}
 .card [class$="-badge"]{z-index:1;top:-6px;left:-5px;box-shadow:0 4px 14px #12091155}
 .card:disabled .card-pic{mask-image:linear-gradient(#000 64%,transparent)}
 .card .revision-ribbon{background:#0f0b159c;padding-bottom:16%}
-#season-missions .menu-cards{grid-template-columns:1.28fr 1fr}
-#season-missions .card-pic{aspect-ratio:1.85}
-#season-missions .card-pic img{object-position:50% 30%}
-#season-missions .revision-card .card-pic{flex:auto}
 #three-missions .menu-cards{grid-template-columns:1fr}
 #three-missions .card{flex-direction:row;align-items:center;overflow:hidden}
 #three-missions .card-pic{width:49%;flex-shrink:0;aspect-ratio:1.68;mask-image:linear-gradient(108deg,#000 58%,transparent);border-radius:17px 0 0 17px}
@@ -636,11 +632,9 @@ body{overflow-x:clip}
  .menu-category-head .deck-launch{padding:9px 13px;font-size:12px}
  .menu-category-head .deck-launch span{display:none}
  .menu-category-head .deck-launch svg{margin-right:5px}
- .menu-cards,#season-missions .menu-cards{gap:14px 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .menu-cards{gap:14px 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
  .menu-cards .card{border-radius:13px}
- .menu-cards .card-pic,#season-missions .card-pic{aspect-ratio:1.41;border-radius:12px 12px 0 0}
- #season-missions .card-pic img{object-position:50% 50%}
- #season-missions .revision-card .card-pic{flex:none}
+ .menu-cards .card-pic{aspect-ratio:1.41;border-radius:12px 12px 0 0}
  .menu-cards .card-main{padding:0 6% 6.2%;margin-top:-6.3%}
  .menu-cards .card-name{font-size:clamp(16px,4.25vw,23px);line-height:1.24}
  .menu-cards .card-summary{margin:6px 0 13px;font-size:clamp(11px,3vw,14px)}
@@ -777,6 +771,24 @@ body{overflow-x:clip}
 #fan .face-up .card-pic:after{background:linear-gradient(120deg,transparent 23%,#ffffff56 43%,transparent 60%);animation:glide .75s var(--ease) both}
 #fan .card [class$="-badge"]{top:-8px}
 #season-missions .card .royal-badge{top:-9px}
+:is(#season-missions,#fan) .card .holiday-badge{
+ top:-.8em;left:-.3em;gap:.2em;white-space:nowrap;padding:.45em .85em .45em .3em;
+ color:#fff9e7;letter-spacing:.025em;border:1.5px solid transparent;border-radius:6px 12px 12px 6px;
+ background:linear-gradient(124deg,#811022,#d42d32 48%,#931323 90%) padding-box,
+            linear-gradient(126deg,#fff9c9,#e9a948 21%,#fff7c3 62%,#d79037 90%,#ffe8a2) border-box;
+ box-shadow:inset 0 1px 1px #ffffff52,inset 0 -2px 2px #64091599,0 3px 8px #3c071e66;
+ text-shadow:0 1px 2px #640c1c;transform:rotate(-4deg);pointer-events:none
+}
+.holiday-badge b{color:#ffe596;font-weight:900}
+.holiday-badge svg{width:2.55em;height:2.55em;margin:-.74em .03em -.49em -.63em;transform:rotate(-11deg);filter:drop-shadow(0 2px 1px #64091899)}
+@media(max-width:900px){
+ #season-missions .revision-card:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;overflow:hidden}
+ #season-missions .revision-card .card-pic{width:35%;aspect-ratio:1.48;flex:none;mask-image:linear-gradient(to right,#000 68%,transparent)}
+ #season-missions .revision-card .revision-ribbon{padding:0 12% 0 0;font-size:clamp(10px,2.7vw,14px)}
+ #season-missions .revision-card .card-main{margin:0;padding:3% 4% 3% 1%}
+ #season-missions .revision-card .card-summary{margin:.35em 0 0}
+ #season-missions .revision-card .card-bottom{display:none}
+}
 #three-missions .card-name{word-break:keep-all}
 #three-missions .card-price{transform:none}
 @media(max-width:760px){

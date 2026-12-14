@@ -21,7 +21,8 @@ const menus=[
 ['救死扶伤','趣味单','rescue.webp',"247R 起 · 击杀减保底，救人加保底"],
 ['我爱盲盒（航天限定版）','趣味单','space-blind-box.webp',"298R 起 · 出生点决定盲盒任务"],
 ['重返绝密','护航猛攻单','return-to-classified.webp',"477R 保1577W · 绝密炸了回机密，机密带出全送"],
-['决战·纵横巅峰','限时单','limited-peak-rank.webp',"50R 起 · 段位陪玩冲分 · 包主教2399R"]
+['决战·纵横巅峰','限时单','limited-peak-rank.webp',"50R 起 · 段位陪玩冲分 · 包主教2399R"],
+['限时回归 绝密快递站','限时单','limited-delivery-holiday.webp',"477R 起 · 三档配送，保底1288W起"]
 ];const $=id=>document.getElementById(id);let current=0,vipMode=false;
 
 const categoryGroups=[
@@ -53,7 +54,8 @@ const funStartingPrices={
 const menuGroups=categoryGroups.map(group=>{
  const entries=menus.map((m,index)=>({m,index})).filter(entry=>entry.m[1]===group.key);
  if(group.key==='限时单'){
-   entries.sort((a,b)=>Number(b.m[2]==='limited-peak-rank.webp')-Number(a.m[2]==='limited-peak-rank.webp'));
+   // List recent seasonal returns first without changing stored menu indices.
+   entries.reverse();
  }
  if(group.key==='趣味单'){
    entries.sort((a,b)=>Number(newPosters.includes(b.m[2]))-Number(newPosters.includes(a.m[2]))
@@ -83,6 +85,9 @@ function mobileCardDetails(menu,delisted){
  return {summary,price:delisted?'已下架':mobilePriceOverrides[menu[2]]??price??'查看价目'};
 }
 function stamps(m){
+ if(m[2]==='limited-delivery-holiday.webp'){
+   return '<span class="holiday-badge"><svg aria-hidden="true"><use href="#festive-parcel"/></svg><span>庆祝双旦 <b>经典回归</b></span></span>';
+ }
  const streamer=m[2]==='delivery.webp'||m[2]==='step.webp';
  const chairmanFavorite=m[2]==='giant.webp';
  const royal=m[2]==='limited-peak-rank.webp';
