@@ -527,11 +527,21 @@ photo.addEventListener('pointermove',e=>{
 photo.onpointerleave=()=>{for(const key of ['--tiltX','--tiltY','--gleam'])photo.style.removeProperty(key)};
 function setPoster(target,path,label){
  const frame=target.parentElement;
+ frame.querySelector('.poster-note')?.remove();
  frame.classList.add('waiting');
  target.alt=label;
  target.onload=()=>frame.classList.remove('waiting');
  target.onerror=()=>{frame.classList.remove('waiting');target.alt='图片加载失败，请重新打开'};
  target.src=path;
+ if(path.split('?')[0].endsWith('/limited-delivery-holiday.webp')){
+   const note=new Image(1254,1254);
+   note.className='poster-note';
+   note.alt='绝密快递站特殊情况说明。无法核对房卡是否已被他人开启时，按对应包裹数的一半计算。4张无法核对加2个包裹，2张无法核对加1个包裹。';
+   note.loading='lazy';
+   note.decoding='async';
+   note.src='art/limited-delivery-notice.webp';
+   target.after(note);
+ }
  frame.scrollTop=0;
 }
 const mobileReader=$('mobilePosterReader');
