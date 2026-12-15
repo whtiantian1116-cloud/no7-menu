@@ -1,3 +1,4 @@
+const hunt=['赏金猎人大会','护航猛攻单','bounty-hunters.webp','527R 起 · 带出狗牌，结算赏金'];
 const menus=[
 ['限时·夺取大红砖','限时单','limited-redbrick.webp',"带出大红砖 · 1／2／3 块任选"],
 ['柒号社·小时陪玩单','护航猛攻单','hourly.webp',"按小时约陪 · 娱乐或技术陪"],
@@ -22,7 +23,8 @@ const menus=[
 ['我爱盲盒（航天限定版）','趣味单','space-blind-box.webp',"298R 起 · 出生点决定盲盒任务"],
 ['重返绝密','护航猛攻单','return-to-classified.webp',"477R 保1577W · 绝密炸了回机密，机密带出全送"],
 ['决战·纵横巅峰','限时单','limited-peak-rank.webp',"50R 起 · 段位陪玩冲分 · 包主教2399R"],
-['限时回归 绝密快递站','限时单','limited-delivery-holiday.webp',"477R 起 · 三档配送，保底1288W起"]
+['限时回归 绝密快递站','限时单','limited-delivery-holiday.webp',"477R 起 · 三档配送，保底1288W起"],
+hunt
 ];const $=id=>document.getElementById(id);let current=0,vipMode=false;
 
 const categoryGroups=[
@@ -34,6 +36,13 @@ const categoryGroups=[
 const contact='微信公众号：柒号社电竞俱乐部\nKOOK：0000007';
 const imageVersions={'step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2','classified-escort.webp':'20261120-webp-repaired-v2','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'../assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:m[2]==='delivery.webp'?'?v=20261114':'');
 const delistedPoster='limited-redbrick.webp';
+const huntCover=$('huntCover'),huntImage=$('huntImage');
+const huntCredit=$('huntCredit').textContent.trim();
+huntImage.onerror=()=>{
+ if(huntImage.getAttribute('src')===img(hunt))huntImage.src='thumb/'+hunt[2];
+ else $('huntArt').classList.add('art-missing');
+};
+huntImage.src=img(hunt);
 const popularityBase=[4680,8700,8958,8800,8950,8600,6745,5585,4520,6180,5630,4495,9400,9850,5540,6610,4505,7720,4440,6400,6600,7900];
 function popularityHash(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function getPopularity(index){
@@ -53,6 +62,7 @@ const funStartingPrices={
 };
 const menuGroups=categoryGroups.map(group=>{
  const entries=menus.map((m,index)=>({m,index})).filter(entry=>entry.m[1]===group.key);
+ if(group.key===hunt[1])entries.sort((a,b)=>Number(b.m===hunt)-Number(a.m===hunt));
  if(group.key==='限时单'){
    // List recent seasonal returns first without changing stored menu indices.
    entries.reverse();
@@ -85,6 +95,7 @@ function mobileCardDetails(menu,delisted){
  return {summary,price:delisted?'已下架':mobilePriceOverrides[menu[2]]??price??'查看价目'};
 }
 function stamps(m){
+ if(m===hunt)return '<span class="hunt-badge"><svg aria-hidden="true"><use href="#hunt-tags"/></svg>主播小将联名</span>';
  if(m[2]==='limited-delivery-holiday.webp'){
    return '<span class="holiday-badge"><svg aria-hidden="true"><use href="#festive-parcel"/></svg><span>庆祝双旦 <b>经典回归</b></span></span>';
  }
@@ -480,11 +491,13 @@ function openRules(){
  readPosition();
 }
 $('rulesModal').addEventListener('cancel',e=>{if(!hasRead)e.preventDefault()});
+let orderAfterRules=false;
 $('rulesAccept').onclick=()=>{
  hasRead=true;
  try{sessionStorage.setItem(rulesKey,'read')}catch{}
  $('rulesModal').close();
- enableCovers();
+ if(!huntCover.open)enableCovers();
+ if(orderAfterRules){orderAfterRules=false;openOrder()}
 };
 $('rulesClose').onclick=()=>{if(hasRead)$('rulesModal').close()};
 for(const id of ['showRules','heroRules','mobileRules'])$(id).onclick=openRules;
@@ -554,6 +567,11 @@ function renderMobilePoster(){
  }
  const item=menus[index];
  $('mobilePosterTitle').textContent=item[0];
+ if(item===hunt){
+   const credit=document.createElement('small');
+   credit.textContent=huntCredit;
+   $('mobilePosterTitle').append(credit);
+ }
  if(!mobileReader.open)mobileReader.showModal();
  setPoster($('mobilePosterImage'),img(item),item[0]+'完整海报');
 }
@@ -575,7 +593,7 @@ function fillPoster(title,summary,src,kicker){
  $('posterCount').textContent=kicker;
  $('posterTitle').textContent=title;
  $('posterSummary').textContent=summary;
- $('prev').hidden=$('next').hidden=vipMode;
+ $('prev').hidden=$('next').hidden=vipMode||huntCover.open;
  if(!$('posterModal').open)$('posterModal').showModal();
  setPoster($('posterImg'),src,title+'完整海报');
 }
@@ -583,7 +601,8 @@ function openPoster(index){
  vipMode=false;
  current=index;
  const item=menus[current];
- fillPoster(item[0],item[3],img(item),'MISSION  '+String(posterOrder.indexOf(index)+1).padStart(2,'0')+' / '+posterOrder.length);
+ const kicker=item===hunt?huntCredit:'MISSION  '+String(posterOrder.indexOf(index)+1).padStart(2,'0')+' / '+posterOrder.length;
+ fillPoster(item[0],item[3],img(item),kicker);
 }
 for(const [key,title,summary] of [['vip','试营业预存福利','分档预存 · 赠额、券和会员权益'],['naming','冠名定价','个人、管理群、KOOK · 三种冠名']]){
  $(key+'Open').onclick=$(key+'Preview').onclick=()=>{
@@ -595,13 +614,25 @@ $('posterClose').onclick=()=>$('posterModal').close();
 $('prev').onclick=()=>movePoster(-1);
 $('next').onclick=()=>movePoster(1);
 $('posterModal').addEventListener('keydown',e=>{
+ if(huntCover.open)return;
  if(!vipMode&&e.key==='ArrowRight')movePoster(1);
  if(!vipMode&&e.key==='ArrowLeft')movePoster(-1);
 });
-$('readerOrder').onclick=$('contactCopy').onclick=$('mobileContact').onclick=$('posterCopy').onclick=()=>{
+function openOrder(){
+ if(!hasRead){orderAfterRules=true;openRules();return}
  loadImage($('qr'));
  $('orderModal').showModal();
-};
+}
+$('readerOrder').onclick=$('contactCopy').onclick=$('mobileContact').onclick=$('posterCopy').onclick=openOrder;
+$('huntArt').onclick=$('huntView').onclick=e=>showPoster(menus.indexOf(hunt),e.currentTarget);
+$('huntReplay').onclick=()=>huntCover.showModal();
+function leaveCover(){
+ huntCover.close();
+ if(!hasRead)openRules();
+ else enableCovers();
+}
+$('huntSkip').onclick=$('huntEnter').onclick=leaveCover;
+huntCover.oncancel=e=>{e.preventDefault();leaveCover()};
 $('orderClose').onclick=()=>$('orderModal').close();
 for(const id of ['posterModal','orderModal','rulesModal']){
  $(id).onclick=e=>{if(e.target===$(id)&&(id!=='rulesModal'||hasRead))$(id).close()};
@@ -620,5 +651,8 @@ if('IntersectionObserver' in window){
  });
  for(const el of document.querySelectorAll('.hero-character,.ticker'))observer.observe(el);
 }
-if(hasRead){enableCovers();renderMobilePoster()}
-else openRules();
+// Keep a mobile reader restored by the browser on its existing history entry.
+if(hasRead&&mobileMenuView.matches&&posterOrder.includes(history.state?.no7PosterIndex)){
+ enableCovers();
+ renderMobilePoster();
+}else huntCover.showModal();
