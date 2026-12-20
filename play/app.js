@@ -1,3 +1,4 @@
+const delivery=['限时回归 绝密快递站','限时单','limited-delivery-holiday.webp',"477R 起 · 三档配送，保底1288W起"];
 const hunt=['赏金猎人大会','护航猛攻单','bounty-hunters.webp','527R 起 · 带出狗牌，结算赏金'];
 const menus=[
 ['限时·夺取大红砖','限时单','limited-redbrick.webp',"带出大红砖 · 1／2／3 块任选"],
@@ -23,7 +24,7 @@ const menus=[
 ['我爱盲盒（航天限定版）','趣味单','space-blind-box.webp',"298R 起 · 出生点决定盲盒任务"],
 ['重返绝密','护航猛攻单','return-to-classified.webp',"477R 保1577W · 绝密炸了回机密，机密带出全送"],
 ['决战·纵横巅峰','限时单','limited-peak-rank.webp',"50R 起 · 段位陪玩冲分 · 包主教2399R"],
-['限时回归 绝密快递站','限时单','limited-delivery-holiday.webp',"477R 起 · 三档配送，保底1288W起"],
+delivery,
 hunt
 ];const $=id=>document.getElementById(id);let current=0,vipMode=false;
 
@@ -36,14 +37,15 @@ const categoryGroups=[
 const contact='微信公众号：柒号社电竞俱乐部\nKOOK：0000007';
 const imageVersions={'limited-delivery-holiday.webp':'00002612201','step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2','classified-escort.webp':'20261120-webp-repaired-v2','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'../assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:m[2]==='delivery.webp'?'?v=20261114':'');
 const delistedPoster='limited-redbrick.webp';
-const huntCover=$('huntCover'),huntImage=$('huntImage');
-const huntCredit=$('huntCredit').textContent.trim();
-huntImage.onerror=()=>{
- if(huntImage.getAttribute('src')===img(hunt))huntImage.src='thumb/'+hunt[2];
- else $('huntArt').classList.add('art-missing');
+const featureCover=$('featureCover'),featureImage=$('featureImage');
+const huntCredit='柒号社电竞 × 主播小将 联合出品';
+featureImage.onerror=()=>{
+ if(featureImage.getAttribute('src')===img(delivery))featureImage.src='thumb/'+delivery[2];
+ else $('featureArt').classList.add('art-missing');
 };
-huntImage.src=img(hunt);
+featureImage.src=img(delivery);
 const popularityBase=[4680,8700,8958,8800,8950,8600,6745,5585,4520,6180,5630,4495,9400,9850,5540,6610,4505,7720,4440,6400,6600,7900];
+popularityBase[menus.indexOf(delivery)]=8897;
 function popularityHash(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function getPopularity(index){
  const start=new Date(2026,10,14);start.setHours(0,0,0,0);
@@ -96,7 +98,7 @@ function mobileCardDetails(menu,delisted){
 }
 function stamps(m){
  if(m===hunt)return '<span class="hunt-badge"><svg aria-hidden="true"><use href="#hunt-tags"/></svg>主播小将联名</span>';
- if(m[2]==='limited-delivery-holiday.webp'){
+ if(m===delivery){
    return '<span class="holiday-badge"><svg aria-hidden="true"><use href="#festive-parcel"/></svg><span>庆祝双旦 <b>经典回归</b></span></span>';
  }
  const streamer=m[2]==='delivery.webp'||m[2]==='step.webp';
@@ -496,7 +498,7 @@ $('rulesAccept').onclick=()=>{
  hasRead=true;
  try{sessionStorage.setItem(rulesKey,'read')}catch{}
  $('rulesModal').close();
- if(!huntCover.open)enableCovers();
+ if(!featureCover.open)enableCovers();
  if(orderAfterRules){orderAfterRules=false;openOrder()}
 };
 $('rulesClose').onclick=()=>{if(hasRead)$('rulesModal').close()};
@@ -546,7 +548,7 @@ function setPoster(target,path,label){
  target.onload=()=>frame.classList.remove('waiting');
  target.onerror=()=>{frame.classList.remove('waiting');target.alt='图片加载失败，请重新打开'};
  target.src=path;
- if(path.split('?')[0].endsWith('/limited-delivery-holiday.webp')){
+ if(path.split('?')[0].endsWith('/'+delivery[2])){
    const note=new Image(1254,1254);
    note.className='poster-note';
    note.alt='绝密快递站特殊情况说明。无法核对房卡是否已被他人开启时，按对应包裹数的一半计算。4张无法核对加2个包裹，2张无法核对加1个包裹。';
@@ -593,7 +595,7 @@ function fillPoster(title,summary,src,kicker){
  $('posterCount').textContent=kicker;
  $('posterTitle').textContent=title;
  $('posterSummary').textContent=summary;
- $('prev').hidden=$('next').hidden=vipMode||huntCover.open;
+ $('prev').hidden=$('next').hidden=vipMode||featureCover.open;
  if(!$('posterModal').open)$('posterModal').showModal();
  setPoster($('posterImg'),src,title+'完整海报');
 }
@@ -614,7 +616,7 @@ $('posterClose').onclick=()=>$('posterModal').close();
 $('prev').onclick=()=>movePoster(-1);
 $('next').onclick=()=>movePoster(1);
 $('posterModal').addEventListener('keydown',e=>{
- if(huntCover.open)return;
+ if(featureCover.open)return;
  if(!vipMode&&e.key==='ArrowRight')movePoster(1);
  if(!vipMode&&e.key==='ArrowLeft')movePoster(-1);
 });
@@ -624,15 +626,15 @@ function openOrder(){
  $('orderModal').showModal();
 }
 $('readerOrder').onclick=$('contactCopy').onclick=$('mobileContact').onclick=$('posterCopy').onclick=openOrder;
-$('huntArt').onclick=$('huntView').onclick=e=>showPoster(menus.indexOf(hunt),e.currentTarget);
-$('huntReplay').onclick=()=>huntCover.showModal();
+$('featureArt').onclick=$('featureView').onclick=e=>showPoster(menus.indexOf(delivery),e.currentTarget);
+$('featureReplay').onclick=()=>featureCover.showModal();
 function leaveCover(){
- huntCover.close();
+ featureCover.close();
  if(!hasRead)openRules();
  else enableCovers();
 }
-$('huntSkip').onclick=$('huntEnter').onclick=leaveCover;
-huntCover.oncancel=e=>{e.preventDefault();leaveCover()};
+$('featureSkip').onclick=$('featureEnter').onclick=leaveCover;
+featureCover.oncancel=e=>{e.preventDefault();leaveCover()};
 $('orderClose').onclick=()=>$('orderModal').close();
 for(const id of ['posterModal','orderModal','rulesModal']){
  $(id).onclick=e=>{if(e.target===$(id)&&(id!=='rulesModal'||hasRead))$(id).close()};
@@ -655,4 +657,4 @@ if('IntersectionObserver' in window){
 if(hasRead&&mobileMenuView.matches&&posterOrder.includes(history.state?.no7PosterIndex)){
  enableCovers();
  renderMobilePoster();
-}else huntCover.showModal();
+}else featureCover.showModal();
