@@ -1,10 +1,10 @@
-const delivery=['限时回归 绝密快递站','限时单','limited-delivery-holiday.webp',"477R 起 · 三档配送，保底1288W起"];
+const escort=['机密护航单','护航猛攻单','classified-escort.webp',"117R 保1077W · 包过点卡和金红卡"];
 const hunt=['赏金猎人大会','护航猛攻单','bounty-hunters.webp','527R 起 · 带出狗牌，结算赏金'];
 const menus=[
 ['限时·夺取大红砖','限时单','limited-redbrick.webp',"带出大红砖 · 1／2／3 块任选"],
 ['柒号社·小时陪玩单','护航猛攻单','hourly.webp',"按小时约陪 · 娱乐或技术陪"],
 ['试营业·超值体验单','护航猛攻单','limited-experience.webp',"127R 起 · 每个版本每天限一单"],
-['机密护航单','护航猛攻单','classified-escort.webp',"117R 保1077W · 包过点卡和金红卡"],
+escort,
 ['重生之满级大佬重回新手村','护航猛攻单','max-level.webp',"普坝三局取最高击杀 · 每人头加200W"],
 ['绝对清图单','护航猛攻单','clear-map.webp',"277R 起 · 清完图再撤"],
 ['唐王骰子','趣味单','dice.webp',"288R 摇一次 · 点数决定任务"],
@@ -22,9 +22,9 @@ const menus=[
 ['S12赛季·微光 3×3价目表','3×3专区','s12-3x3.webp',"3×3 代做或陪做 · 可选陪玩等级"],
 ['救死扶伤','趣味单','rescue.webp',"247R 起 · 击杀减保底，救人加保底"],
 ['我爱盲盒（航天限定版）','趣味单','space-blind-box.webp',"298R 起 · 出生点决定盲盒任务"],
-['重返绝密','护航猛攻单','return-to-classified.webp',"477R 保1577W · 绝密炸了回机密，机密带出全送"],
-['决战·纵横巅峰','限时单','limited-peak-rank.webp',"50R 起 · 段位陪玩冲分 · 包主教2399R"],
-delivery,
+['重返绝密','护航猛攻单','return-to-classified-327.webp',"327R 保1677W · 绝密失败回机密，机密带出全送"],
+['决战·纵横巅峰 2.0','限时单','limited-peak-rank-v2.webp',"50R 起 · 段位陪玩冲分 · 包主教段位 999R"],
+null, // Keep retired positions out of the catalogue without remapping browser history.
 hunt
 ];const $=id=>document.getElementById(id);let current=0,vipMode=false;
 
@@ -35,18 +35,17 @@ const categoryGroups=[
  {name:'3×3专区',key:'3×3专区',id:'three-missions',number:'04',en:'3×3 SPECIAL',desc:'赛季任务 · 专项挑战',tone:'three',feature:false}
 ];
 const contact='微信公众号：柒号社电竞俱乐部\nKOOK：0000007';
-const imageVersions={[delivery[2]]:'00002612211','step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2','classified-escort.webp':'20261120-webp-repaired-v2','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'../assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:m[2]==='delivery.webp'?'?v=20261114':'');
-const thumb=m=>'thumb/'+m[2]+(m===delivery?'?v='+imageVersions[m[2]]:'');
+const imageVersions={'step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2','classified-escort.webp':'20261120-webp-repaired-v2','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'../assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:'');
+const thumb=m=>'thumb/'+m[2];
 const delistedPoster='limited-redbrick.webp';
 const featureCover=$('featureCover'),featureImage=$('featureImage');
 const huntCredit='柒号社电竞 × 主播小将 联合出品';
 featureImage.onerror=()=>{
- if(featureImage.getAttribute('src')===thumb(delivery))featureImage.src=img(delivery);
+ if(featureImage.getAttribute('src')!==thumb(escort))featureImage.src=thumb(escort);
  else $('featureArt').classList.add('art-missing');
 };
-featureImage.src=thumb(delivery);
+featureImage.src='art/escort-cover.webp';
 const popularityBase=[4680,8700,8958,8800,8950,8600,6745,5585,4520,6180,5630,4495,9400,9850,5540,6610,4505,7720,4440,6400,6600,7900];
-popularityBase[menus.indexOf(delivery)]=8897;
 function popularityHash(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function getPopularity(index){
  const start=new Date(2026,10,14);start.setHours(0,0,0,0);
@@ -56,7 +55,7 @@ function getPopularity(index){
  for(let day=1;day<=days&&value<9999;day++)value+=10+(popularityHash(index+':'+day)%31);
  return Math.min(9999,value);
 }
-const newPosters=['rescue.webp','space-blind-box.webp','return-to-classified.webp','limited-peak-rank.webp'];
+const newPosters=['rescue.webp','space-blind-box.webp'];
 const funStartingPrices={
  'rescue.webp':247,'space-blind-box.webp':298,'dice.webp':288,'revolver.webp':327,
  'hundred-red.webp':367,'sand.webp':377,'billion.webp':477,'gold-miner.webp':477,
@@ -64,7 +63,7 @@ const funStartingPrices={
  'giant.webp':887,'one-life.webp':1377
 };
 const menuGroups=categoryGroups.map(group=>{
- const entries=menus.map((m,index)=>({m,index})).filter(entry=>entry.m[1]===group.key);
+ const entries=menus.map((m,index)=>({m,index})).filter(({m})=>m && m[1]===group.key);
  if(group.key===hunt[1])entries.sort((a,b)=>Number(b.m===hunt)-Number(a.m===hunt));
  if(group.key==='限时单'){
    // List recent seasonal returns first without changing stored menu indices.
@@ -99,14 +98,14 @@ function mobileCardDetails(menu,delisted){
 }
 function stamps(m){
  if(m===hunt)return '<span class="hunt-badge"><svg aria-hidden="true"><use href="#hunt-tags"/></svg>主播小将联名</span>';
- if(m===delivery){
-   return '<span class="holiday-badge"><svg aria-hidden="true"><use href="#festive-parcel"/></svg><span>庆祝双旦 <b>经典回归</b></span></span>';
+ if(m[2]==='return-to-classified-327.webp'){
+   return '<span class="drop-badge"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 4l6 6 4-4 6 9m0-7v7h-7"/></svg>价格下调</span>';
  }
- const streamer=m[2]==='delivery.webp'||m[2]==='step.webp';
+ const streamer=m[2]==='step.webp';
  const chairmanFavorite=m[2]==='giant.webp';
- const royal=m[2]==='limited-peak-rank.webp';
- const isNew=newPosters.includes(m[2])&&!royal;
- const jiangRecommended=m[2]==='classified-escort.webp';
+ const royal=m[2]==='limited-peak-rank-v2.webp';
+ const isNew=newPosters.includes(m[2]);
+ const jiangRecommended=m===escort;
 
  return (streamer?'<div class="streamer-badge">主播同款</div>':'')+(chairmanFavorite?'<div class="chairman-badge">董事长梅尔·最爱</div>':'')+(royal?'<div class="royal-badge"><svg class="royal-crown" aria-hidden="true" viewBox="0 0 32 26" fill="none"><path d="M4 8l6 6L16 3l6 11 6-6-3 12H7L4 8Z" fill="#e8bc69" stroke="#fff1ba" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 23h16M11 17h10" stroke="#ffe4a1" stroke-width="1.5" stroke-linecap="round"/><path d="M16 12l2 3-2 3-2-3z" fill="#633d81"/><circle cx="4" cy="6" r="2" fill="#fff1ba"/><circle cx="28" cy="6" r="2" fill="#fff1ba"/><path d="M16 0l2 3-2 3-2-3z" fill="#fff4c7"/></svg><b>纵横专属</b><i aria-hidden="true">✦</i></div>':'')+(isNew?'<div class="new-badge">NEW <span>上新</span></div>':'')+(jiangRecommended?'<div class="jiang-badge"><i class="jiang-butterfly" aria-hidden="true"></i>主播小酱推荐</div>':'');
 }
@@ -122,17 +121,20 @@ function cardMarkup(m,i){
  const off=m[2]===delistedPoster;
  const {summary,price}=mobileCardDetails(m,off);
  const badge=stamps(m);
+ const details=m[2]==='limited-peak-rank-v2.webp'
+   ? summary.split(' · ').map(part=>'<span class="rank-package">'+part+'</span>').join(' ')
+   : summary;
  const rate=price.replace(/^(\d+)(R)(.*)$/,'<span class="amount">$1</span><i>$2</i><small>$3</small>');
- const title=m[0].replace('重生之满级大佬','重生之满级大佬<wbr>').replace('（','<wbr>（').replace('3×3价目表','<wbr>3×3价目表');
+ const title=m[0].replace(/ (\d+\.\d+)$/,' <span class="rank-version">$1</span>').replace('重生之满级大佬','重生之满级大佬<wbr>').replace('（','<wbr>（').replace('3×3价目表','<wbr>3×3价目表');
  const posterTitle=m[0]+(off?'，已下架':'，'+price+'，查看完整海报');
- return `<button class="card ${off?'revision-card':''} ${m[2]==='classified-escort.webp'?'jiang-card':''} ${m[2]==='limited-peak-rank.webp'?'royal-card':''}" ${off?'disabled':''} data-i="${i}" data-poster="${m[2]}" aria-label="${posterTitle}">
+ return `<button class="card ${off?'revision-card':''} ${m===escort?'jiang-card':''} ${m[2]==='limited-peak-rank-v2.webp'?'royal-card':''}" ${off?'disabled':''} data-i="${i}" data-poster="${m[2]}" aria-label="${posterTitle}">
    <span class="card-pic">
      <img decoding="async" draggable="false" data-src="${thumb(m)}" alt="">
      ${off?'<span class="revision-ribbon"><span>已下架</span><b>敬请期待</b></span>':''}
    </span>
    <span class="card-main">
      <span class="card-name">${title}</span>
-     <span class="card-summary">${summary}</span>
+     <span class="card-summary">${details}</span>
      <span class="card-bottom">
        <b class="card-price">${rate}</b>
        <span class="card-popularity" aria-label="模拟人气值 ${getPopularity(i)}"><svg><use href="#heat"/></svg><small>人气</small>${getPopularity(i)}</span>
@@ -543,21 +545,11 @@ photo.addEventListener('pointermove',e=>{
 photo.onpointerleave=()=>{for(const key of ['--tiltX','--tiltY','--gleam'])photo.style.removeProperty(key)};
 function setPoster(target,path,label){
  const frame=target.parentElement;
- frame.querySelector('.poster-note')?.remove();
  frame.classList.add('waiting');
  target.alt=label;
  target.onload=()=>frame.classList.remove('waiting');
  target.onerror=()=>{frame.classList.remove('waiting');target.alt='图片加载失败，请重新打开'};
  target.src=path;
- if(path.split('?')[0].endsWith('/'+delivery[2])){
-   const note=new Image(1254,1254);
-   note.className='poster-note';
-   note.alt='绝密快递站特殊情况说明。无法核对房卡是否已被他人开启时，按对应包裹数的一半计算。4张无法核对加2个包裹，2张无法核对加1个包裹。';
-   note.loading='lazy';
-   note.decoding='async';
-   note.src='art/limited-delivery-notice.webp';
-   target.after(note);
- }
  frame.scrollTop=0;
 }
 const mobileReader=$('mobilePosterReader');
@@ -627,7 +619,7 @@ function openOrder(){
  $('orderModal').showModal();
 }
 $('readerOrder').onclick=$('contactCopy').onclick=$('mobileContact').onclick=$('posterCopy').onclick=openOrder;
-$('featureArt').onclick=$('featureView').onclick=e=>showPoster(menus.indexOf(delivery),e.currentTarget);
+$('featureArt').onclick=$('featureView').onclick=e=>showPoster(menus.indexOf(escort),e.currentTarget);
 $('featureReplay').onclick=()=>featureCover.showModal();
 function leaveCover(){
  featureCover.close();
