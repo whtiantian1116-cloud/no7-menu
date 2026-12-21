@@ -35,15 +35,16 @@ const categoryGroups=[
  {name:'3×3专区',key:'3×3专区',id:'three-missions',number:'04',en:'3×3 SPECIAL',desc:'赛季任务 · 专项挑战',tone:'three',feature:false}
 ];
 const contact='微信公众号：柒号社电竞俱乐部\nKOOK：0000007';
-const imageVersions={'limited-delivery-holiday.webp':'00002612201','step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2','classified-escort.webp':'20261120-webp-repaired-v2','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'../assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:m[2]==='delivery.webp'?'?v=20261114':'');
+const imageVersions={[delivery[2]]:'00002612211','step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2','classified-escort.webp':'20261120-webp-repaired-v2','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'../assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:m[2]==='delivery.webp'?'?v=20261114':'');
+const thumb=m=>'thumb/'+m[2]+(m===delivery?'?v='+imageVersions[m[2]]:'');
 const delistedPoster='limited-redbrick.webp';
 const featureCover=$('featureCover'),featureImage=$('featureImage');
 const huntCredit='柒号社电竞 × 主播小将 联合出品';
 featureImage.onerror=()=>{
- if(featureImage.getAttribute('src')===img(delivery))featureImage.src='thumb/'+delivery[2];
+ if(featureImage.getAttribute('src')===thumb(delivery))featureImage.src=img(delivery);
  else $('featureArt').classList.add('art-missing');
 };
-featureImage.src=img(delivery);
+featureImage.src=thumb(delivery);
 const popularityBase=[4680,8700,8958,8800,8950,8600,6745,5585,4520,6180,5630,4495,9400,9850,5540,6610,4505,7720,4440,6400,6600,7900];
 popularityBase[menus.indexOf(delivery)]=8897;
 function popularityHash(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -126,7 +127,7 @@ function cardMarkup(m,i){
  const posterTitle=m[0]+(off?'，已下架':'，'+price+'，查看完整海报');
  return `<button class="card ${off?'revision-card':''} ${m[2]==='classified-escort.webp'?'jiang-card':''} ${m[2]==='limited-peak-rank.webp'?'royal-card':''}" ${off?'disabled':''} data-i="${i}" data-poster="${m[2]}" aria-label="${posterTitle}">
    <span class="card-pic">
-     <img decoding="async" draggable="false" data-src="thumb/${m[2]}" alt="">
+     <img decoding="async" draggable="false" data-src="${thumb(m)}" alt="">
      ${off?'<span class="revision-ribbon"><span>已下架</span><b>敬请期待</b></span>':''}
    </span>
    <span class="card-main">

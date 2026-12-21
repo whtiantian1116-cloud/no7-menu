@@ -772,6 +772,8 @@ body{overflow-x:clip}
 #fan .face-up .card-pic:after{background:linear-gradient(120deg,transparent 23%,#ffffff56 43%,transparent 60%);animation:glide .75s var(--ease) both}
 #fan .card [class$="-badge"]{top:-8px}
 #season-missions .card .royal-badge{top:-9px}
+/* Keep the action between the title ribbon and price list on every card shape. */
+.card[data-poster="limited-delivery-holiday.webp"] .card-pic img{position:absolute;top:0;left:-6%;width:112%;max-width:none;height:auto;margin-top:-27%}
 :is(#season-missions,#fan) .card .holiday-badge{
  top:-.8em;left:-.3em;gap:.2em;white-space:nowrap;padding:.45em .85em .45em .3em;
  color:#fff9e7;letter-spacing:.025em;border:1.5px solid transparent;border-radius:6px 12px 12px 6px;
@@ -876,8 +878,8 @@ body{overflow-x:clip}
  column-gap:min(5vw,96px);align-items:center;justify-content:center;margin-right:1vw
 }
 #featureArt{
- grid-area:1/1/4/2;width:100%;aspect-ratio:941/796;position:relative;overflow:hidden;
- background:#182739 url(thumb/limited-delivery-holiday.webp) center/cover no-repeat;
+ grid-area:1/1/4/2;width:100%;aspect-ratio:960/860;position:relative;overflow:hidden;
+ background:#182739;
  border-radius:14px;box-shadow:0 0 0 1px #fdd495,0 0 0 5px #160e1eaa,0 0 0 6px #ffda885a,0 25px 63px #050919ad
 }
 #featureArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
@@ -920,8 +922,8 @@ body{overflow-x:clip}
 @media(max-aspect-ratio:11/10){
  .holiday-stage{padding:calc(46px + env(safe-area-inset-top)) 0 calc(25px + env(safe-area-inset-bottom))}
  .holiday-spread{
-   --folio:min(91vw,calc(63vh - 69px),598px);
-   --folio:min(91vw,calc(63svh - 69px - .67 * (env(safe-area-inset-top) + env(safe-area-inset-bottom))),598px);
+   --folio:min(91vw,calc(61vh - 69px),598px);
+   --folio:min(91vw,calc(61svh - 69px - .67 * (env(safe-area-inset-top) + env(safe-area-inset-bottom))),598px);
    grid-template-columns:var(--folio);grid-template-rows:auto auto auto auto;margin:0;column-gap:0
  }
  #featureEdition{grid-area:1/1;font-size:calc(var(--folio)*.073);margin-bottom:calc(var(--folio)*.068)}
