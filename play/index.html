@@ -7,9 +7,9 @@
 <title>柒号社电竞 · 玩法菜单</title>
 <link rel="preload" as="image" href="art/winter-letter.webp" fetchpriority="high">
 <link rel="icon" href="art/mark.webp">
-<link rel="stylesheet" href="club.css?v=00002612261">
+<link rel="stylesheet" href="club.css?v=00002612262">
 <script defer src="../rules.js?v=00002612142"></script>
-<script defer src="app.js?v=00002612261"></script>
+<script defer src="app.js?v=00002612262"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -18,6 +18,19 @@
   <path id="mel-swoosh" pathLength="1" stroke-width="4" d="M15 76Q49 63 158 57"/>
   <path id="mel-heart" pathLength="1" stroke-width="3" d="M159 46C157 37 144 21 157 18Q164 17 164 25Q175 6 182 14Q188 20 159 46Z"/>
  </defs>
+ <defs>
+  <linearGradient id="seChrome" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".43" stop-color="#fff6fc"/><stop offset=".54" stop-color="#ffb9f4"/><stop offset=".81" stop-color="#ffdff7"/><stop offset="1" stop-color="#ff80cb"/>
+  </linearGradient>
+ </defs>
+ <symbol id="seMark" viewBox="0 0 272 94">
+  <g fill="url(#seChrome) #fff2fa" stroke="none">
+   <path d="M6 15H99L92 34 43 79H8L67 34H22Z"/>
+   <path d="M184 15H125Q108 15 102 26L93 42Q89 52 101 54L143 58 140 63H85L67 79H140Q158 79 164 69L173 53Q178 43 164 41L123 37 126 32H176Z"/>
+   <path d="M197 15H265L248 32H214L210 39H246L238 54H203L199 62H243L224 79H166Z"/>
+   <path d="M258 29Q254 47 238 50Q253 51 249 68Q256 51 271 49Q255 48 258 29ZM9 48Q10 58 1 61Q10 60 9 68Q11 60 20 58Q10 58 9 48Z"/>
+  </g>
+ </symbol>
  <symbol id="note-quotes" viewBox="0 0 44 36">
   <path fill="currentColor" stroke="none" d="M20 2C14 6 8 15 9 20C19 16 20 31 10 33C-3 36-1 13 17 1Q20 0 20 2ZM43 4C36 9 31 17 31 21C42 18 41 34 31 35C17 36 24 10 41 2Q44 1 43 4Z"/>
  </symbol>
@@ -136,7 +149,17 @@
         <div>赛季剩余 <b id="seasonDays"></b> 天</div>
       </div>
     </div>
-    <div class="category-tiles" id="tabs"></div>
+    <div class="zone-wheel">
+      <div class="category-tiles" id="tabs"></div>
+      <button type="button" id="seOpen" aria-haspopup="dialog" aria-controls="sePreview" aria-label="7SE 纯女娱乐专区">
+        <span class="se-stage">
+          <img id="seBand" data-src="art/7se-stage.webp" alt="" width="896" height="896" draggable="false">
+          <svg class="se-mark" viewBox="0 0 272 94" aria-hidden="true"><use href="#seMark"/></svg>
+          <span class="se-label">纯女娱乐专区</span>
+        </span>
+        <svg class="se-glint" aria-hidden="true"><use href="#glint"/></svg>
+      </button>
+    </div>
     <div class="chooser">
       <button id="limitedShortcut"><svg><use href="#paw"/></svg><span>第一次来？</span><b>先看护航猛攻单</b><svg><use href="#arrow"/></svg></button>
       <button class="deck-launch" id="deckButton" data-deck="0"><svg><use href="#deck"/></svg> 翻卡选单 <svg><use href="#nextArrow"/></svg></button>
@@ -178,6 +201,18 @@
   </div>
 </section></main>
 <footer><img src="art/mark.webp" alt=""><div><b>NO.7 SOCIETY ESPORTS</b><p>天空属于哈夫克，地面属于柒号社。</p><small>未成年人禁止下单消费。实际价格与规则以俱乐部当前正式公告为准。</small><small class="release">须知版本 00002612142 · PLAY PREVIEW</small></div><a href="#top">BACK TO TOP ↑</a></footer>
+<dialog id="sePreview" aria-labelledby="seTitle seComing" aria-describedby="seHint">
+ <div class="se-poster">
+  <button class="close" id="seClose" type="button" aria-label="关闭预告" autofocus>×</button>
+  <div class="se-visual"><img id="seCast" alt="五位女团成员在粉紫色聚光灯下的剪影" width="896" height="896"></div>
+  <div class="se-copy">
+   <div id="seTitle"><svg class="se-mark" viewBox="0 0 272 94" aria-hidden="true"><use href="#seMark"/></svg><span class="sr-only">7SE </span><span class="se-label">纯女娱乐专区</span></div>
+   <h2 id="seComing">即将上线 <em>敬请期待</em></h2>
+   <p id="seHint">（听说价格好像巨便宜欸）</p>
+   <button type="button" id="seBack">返回菜单</button>
+  </div>
+ </div>
+</dialog>
 <dialog id="rulesModal" aria-labelledby="rulesTitle">
  <div class="rules-window">
    <div class="handbook">

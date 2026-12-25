@@ -250,11 +250,44 @@ const covers='IntersectionObserver' in window?new IntersectionObserver(entries=>
    covers.unobserve(entry.target);
  }
 },{rootMargin:'200px 0px'}):null;
-// A tap starts the four small illustrations before the scroll finishes.
+// Keep this preview separate from the four order categories and their counts.
+const sePreview=$('sePreview');
+$('seOpen').onclick=()=>{
+ loadImage($('seBand'));
+ $('seCast').src=$('seBand').src;
+ sePreview.showModal();
+};
+$('seClose').onclick=$('seBack').onclick=()=>sePreview.close();
+sePreview.onclick=e=>{if(e.target===sePreview)sePreview.close()};
+// Round the two joins of each circular cutout. The CSS mask also works on older browsers.
+if('ResizeObserver' in window && CSS.supports('clip-path','path("M0 0L1 1Z")')){
+ const tabs=$('tabs'),stage=$('seOpen');
+ const fitStage=new ResizeObserver(()=>{
+   const tiles=[...tabs.children];
+   if(!tiles.length)return;
+   const {width:w,height:h}=tiles[0].getBoundingClientRect();
+   const gap=(tabs.getBoundingClientRect().width-2*w)/2;
+   const radius=stage.offsetWidth/2+gap*.88, fillet=radius*.105;
+   // Tangent of a small fillet against a larger circle centered half a gap beyond both edges.
+   const leg=Math.sqrt((radius+fillet)**2-(gap+fillet)**2);
+   const x=leg*radius/(radius+fillet)-gap,y=(gap+fillet)*radius/(radius+fillet)-gap;
+   tiles.forEach((tile,i)=>{
+     const right=i%2===1,lower=i>=2,sweep=right===lower?0:1;
+     const p=(a,b)=>[right?a:w-a,lower?b:h-b].join(' ');
+     const arc=(r,s,end)=>'A'+r+' '+r+' 0 0 '+s+' '+end;
+     const cut='M'+p(leg-gap,0)+arc(fillet,sweep,p(x,y))+arc(radius,1-sweep,p(y,x))+arc(fillet,sweep,p(0,leg-gap));
+     tile.style.clipPath='path("'+cut+'L'+p(0,h)+' '+p(w,h)+' '+p(w,0)+'Z")';
+   });
+ });
+ fitStage.observe(tabs);
+ fitStage.observe(stage);
+}
+
+// Load all five illustrations just before the selection enters view.
 // Without a tap, wait until the picker itself enters the viewport.
 function loadZones(){
  zoneWatch?.disconnect();
- document.querySelectorAll('#tabs [data-src]').forEach(loadImage);
+ document.querySelectorAll('.zone-wheel [data-src]').forEach(loadImage);
 }
 const zoneWatch='IntersectionObserver' in window?new IntersectionObserver(([e])=>{
  if(e.isIntersecting)loadZones();
@@ -269,7 +302,7 @@ function enableCovers(){
  loading=true;
  zoneWatch?.observe($('tabs'));
  document.querySelectorAll('[data-src]').forEach(el=>{
-   if(zoneWatch&&el.closest('#tabs'))return;
+   if(zoneWatch&&el.closest('.zone-wheel'))return;
    if(covers)covers.observe(el);
    else {el.loading='lazy';loadImage(el)}
  });
