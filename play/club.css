@@ -1,4 +1,4 @@
-@font-face{font-family:Head;src:url(art/title.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Head;src:url(art/title.woff2?v=00002612251) format('woff2');font-weight:900;font-display:swap}
 @font-face{font-family:Track;src:url(art/track.woff2) format('woff2');font-weight:700;font-display:swap}
 :root{
  color-scheme:dark;
@@ -55,12 +55,12 @@ svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stro
 .hero-copy p{pointer-events:auto}
 .hero-copy .overline{margin-bottom:clamp(18px,2.2svh,28px)}
 h1,h2,.handbook h2,.menu-category-head h3,.category-tile strong{font-family:var(--bold);line-height:1.1;font-weight:900;letter-spacing:-.045em}
-h1{font-size:min(6.25vw,10.3svh,98px);line-height:1.13;transform:skew(-7deg);transform-origin:30% 60%;margin:0 0 30px .055em;letter-spacing:-.061em;white-space:nowrap}
+h1{font-size:min(5.85vw,10.3svh,92px);line-height:1.13;transform:skew(-7deg);transform-origin:30% 60%;margin:0 0 30px .055em;letter-spacing:-.061em;white-space:nowrap}
 h1 em{color:var(--pink);font-style:normal;position:relative;display:inline-block;z-index:1}
-h1 .stop{color:var(--pink)}
 h1 em svg{position:absolute;width:106%;height:.245em;left:-2%;bottom:-.152em;fill:var(--pink);stroke:none;z-index:-1;transform:rotate(-1deg);transform-origin:left}
-.hero-welcome-copy{font-size:clamp(14px,1.1vw,17px);line-height:1.9;color:#d5cbd6;width:min(510px,87%);text-wrap:pretty}
-.hero-welcome-copy p+p{margin-top:2px}
+.hero-welcome-copy{font-size:clamp(15px,1.15vw,18px);line-height:1.75;color:#e0d6dd;letter-spacing:.06em}
+.hero-dash{display:inline-block;width:1.7em;height:1px;margin:0 .45em;vertical-align:middle;background:currentColor;overflow:hidden}
+.hero-welcome-copy strong{font:900 1.55em/1.55 var(--bold);letter-spacing:.095em;color:var(--pink)}
 .hero-actions{gap:14px;grid-row:3;margin-top:clamp(24px,3.8svh,46px);z-index:2}
 .hero-foot{position:absolute;bottom:28px;left:0;right:0;justify-content:space-between;color:#e8c9d4}
 .hero-foot a{gap:10px;font-size:12px;color:#c5b7c4}
@@ -238,7 +238,7 @@ dialog[open]{animation:show .28s ease-out}
 @media(max-width:1100px){
  :root{--space:4.7vw}
  .hero{min-height:clamp(590px,calc(89.5svh - 54px),785px)}
- .hero-welcome-copy{font-size:14px;width:92%}
+ .hero-welcome-copy{font-size:14px}
  .hero-actions{gap:10px}
  .hero-actions>*{padding:0 18px;gap:14px;font-size:14px;min-height:50px}
  .hero-foot p{font-size:12px;letter-spacing:.08em}
@@ -282,9 +282,7 @@ dialog[open]{animation:show .28s ease-out}
  .hero-copy .overline{font-size:11px;letter-spacing:.16em;margin:0 0 12px;gap:9px}
  .stripes{height:10px;width:16px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px)}
  h1{font-size:min(10.45vw,56px);line-height:1.16;margin-bottom:16px;letter-spacing:-.072em}
- h1 em+br{display:none}
- .hero-welcome-copy{width:100%;font-size:clamp(12px,3.13vw,14px);line-height:1.75}
- .hero-welcome-copy p+p{margin-top:3px}
+ .hero-welcome-copy{font-size:clamp(13px,3.5vw,15px);line-height:1.6}
  .hero-character{width:min(100%,465px);margin:clamp(32px,5.5svh,54px) auto 53px;transform:none}
  #photo{width:88%;transform:rotate(-5deg)}
  .caption b{font-size:clamp(17px,5.4vw,26px)}
