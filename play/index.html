@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#110f15">
 <title>柒号社电竞 · 玩法菜单</title>
-<link rel="preload" as="image" href="art/vault-scene.webp" fetchpriority="high">
+<link rel="preload" as="image" href="art/winter-letter.webp" fetchpriority="high">
 <link rel="icon" href="art/mark.webp">
-<link rel="stylesheet" href="club.css?v=00002612252">
+<link rel="stylesheet" href="club.css?v=00002612261">
 <script defer src="../rules.js?v=00002612142"></script>
-<script defer src="app.js?v=00002612222"></script>
+<script defer src="app.js?v=00002612261"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -43,29 +43,36 @@
   <symbol id="spark" viewBox="0 0 70 68"><path d="M36 0v68M0 33h70M11 8l48 50M12 58 60 8" stroke-width="7" stroke-linecap="butt"/></symbol>
   <symbol id="heat" viewBox="0 0 20 24"><path d="M3 20C-3 12 8 8 7 1q7 4 6 11 3-2 3-5c7 8 2 16-6 16 4-3 2-6 0-9q0 4-3 5c-1 1-1 2 0 4q-3-1-4-3" stroke="none" fill="currentColor"/></symbol>
 </svg>
-<dialog id="featureCover" aria-labelledby="featureTitle" aria-describedby="featureEdition featureOffer">
- <div class="escort-stage" tabindex="-1" autofocus>
-  <div class="vault-sights" aria-hidden="true"></div>
-  <div class="escort-head">
-   <img src="art/mark.webp" width="123" height="59" alt="柒号社电竞">
-   <span class="vault-cam" aria-hidden="true">CAM 03 <b>REC</b></span>
-   <button id="featureSkip" aria-label="关闭推荐，进入菜单"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-  </div>
-  <div class="vault-spread">
-   <button id="featureArt" aria-label="查看机密护航单完整海报">
-    <img id="featureImage" width="941" height="952" fetchpriority="high" alt="梅尔抱着机密文件，穿过档案库走廊的红外线">
+<dialog id="featureCover" aria-labelledby="featureEdition featureTitle" aria-describedby="featureTerms featureDate">
+ <div class="winter-stage" tabindex="-1" autofocus>
+  <div class="winter-spread">
+   <button id="featureArt" aria-label="查看双旦活动大图" aria-haspopup="dialog">
+    <img id="featureImage" src="art/winter-letter.webp" width="1152" height="2048" fetchpriority="high" alt="双旦快乐！柒号社的第一个冬天，有板板陪着，真暖和。梅尔从雪夜小镇送来一封暖冬来信。">
    </button>
-   <div class="laser-field" aria-hidden="true"><i></i><i></i></div>
-   <h2 id="featureTitle"><span>机密护航单</span></h2>
-   <div class="escort-copy">
-    <p id="featureEdition"><span><svg aria-hidden="true"><use href="#on-air"/></svg>主播同款</span></p>
-    <p id="featureOffer">咱机密不比绝密差<span>，</span><strong>爽爽得吃！</strong></p>
+   <div class="winter-letter">
+    <button id="featureOffer" aria-label="全场95折，查看双旦活动大图" aria-haspopup="dialog">
+     <span id="featureEdition">庆祝双旦</span>
+     <span id="featureTitle">全场<em>95</em>折</span>
+     <small id="featureTerms">（体验单、限定单、小时陪均不参与本次活动）</small>
+     <span id="featureDate">活动持续至 <time datetime="2027-01-01">2027年1月1日</time></span>
+    </button>
     <div class="feature-actions">
-     <button id="featureView">查看完整护航单<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+     <button id="featureView" aria-haspopup="dialog">查看活动大图<svg aria-hidden="true"><use href="#arrow"/></svg></button>
      <button id="featureEnter">进入菜单<svg aria-hidden="true"><use href="#nextArrow"/></svg></button>
     </div>
    </div>
   </div>
+  <div class="winter-snow" aria-hidden="true"></div>
+  <button id="featureSkip" aria-label="关闭活动，进入菜单"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ </div>
+</dialog>
+<dialog id="winterPoster" aria-label="双旦活动大图">
+ <div class="winter-tools">
+  <button id="winterZoom" aria-label="放大海报" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path d="M10 7v6"/></svg></button>
+  <button id="winterClose" aria-label="关闭海报，返回双旦活动" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+ </div>
+ <div class="winter-reader" tabindex="0">
+  <img id="winterPrint" width="1152" height="2048" alt="柒号社电竞双旦活动海报，趣味单、猛攻护航单9.5折，活动持续至2027年1月1日，体验单、限定单、小时陪均不参与本次活动。">
  </div>
 </dialog>
 <div id="top" class="opening">
@@ -73,7 +80,7 @@
   <a class="brand" href="#top" aria-label="柒号社电竞首页"><img src="art/mark.webp" width="123" height="59" alt="柒号社电竞"></a>
   <span class="status">SOCIETY ONLINE</span>
   <div class="header-actions">
-   <button id="featureReplay" aria-label="查看主播同款机密护航单"><svg aria-hidden="true"><use href="#on-air"/></svg>主播同款</button>
+   <button id="featureReplay" aria-label="重看双旦活动"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M2 7h20v5H2zM12 7v14M12 7C10-2-2 7 12 7C14-2 26 7 12 7Z"/></svg>双旦活动</button>
    <button id="showRules">下单须知 <svg><use href="#arrow"/></svg></button>
    <a class="head-cta" href="#menu">探索菜单 <svg><use href="#arrow"/></svg></a>
   </div>

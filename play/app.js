@@ -40,12 +40,6 @@ const thumb=m=>'thumb/'+m[2]+(m===escort?'?v='+imageVersions[m[2]]:'');
 const delistedPoster='limited-redbrick.webp';
 const featureCover=$('featureCover'),featureImage=$('featureImage');
 const huntCredit='柒号社电竞 × 主播小将 联合出品';
-featureImage.onerror=()=>{
- featureCover.classList.add('vault-fallback');
- if(featureImage.getAttribute('src')!==thumb(escort))featureImage.src=thumb(escort);
- else $('featureArt').classList.add('art-missing');
-};
-featureImage.src='art/vault-scene.webp';
 const popularityBase=[4680,8700,8958,8800,8950,8600,6745,5585,4520,6180,5630,4495,9400,9850,5540,6610,4505,7720,4440,6400,6600,7900];
 function popularityHash(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function getPopularity(index){
@@ -620,7 +614,44 @@ function openOrder(){
  $('orderModal').showModal();
 }
 $('readerOrder').onclick=$('contactCopy').onclick=$('mobileContact').onclick=$('posterCopy').onclick=openOrder;
-$('featureArt').onclick=$('featureView').onclick=e=>showPoster(menus.indexOf(escort),e.currentTarget);
+// The winter letter is a campaign, independent of the menu and its poster history.
+const winterPoster=$('winterPoster'),winterPrint=$('winterPrint'),winterReader=winterPrint.parentElement;
+function setWinterZoom(zoom,event){
+ const old=winterPrint.getBoundingClientRect();
+ const anchorX=event?(event.clientX-old.left)/old.width:.5;
+ const anchorY=event?(event.clientY-old.top)/old.height:0;
+ winterPoster.classList.toggle('expanded',zoom);
+ $('winterZoom').setAttribute('aria-pressed',String(zoom));
+ $('winterZoom').setAttribute('aria-label',zoom?'缩小海报':'放大海报');
+ winterReader.scrollLeft=zoom?anchorX*winterPrint.clientWidth-winterReader.clientWidth/2:0;
+ winterReader.scrollTop=zoom?anchorY*winterPrint.clientHeight-winterReader.clientHeight/2:0;
+}
+function readWinterLetter(){
+ winterPrint.src=featureImage.src;
+ winterPoster.showModal();
+ setWinterZoom(false);
+}
+function openWinterPoster(){
+ if(winterPoster.open)return;
+ history.pushState({...history.state,no7WinterPoster:true},'');
+ readWinterLetter();
+}
+function closeWinterPoster(){
+ if(history.state?.no7WinterPoster)history.back();
+ else winterPoster.close();
+}
+window.addEventListener('popstate',()=>{
+ if(history.state?.no7WinterPoster){
+   if(!featureCover.open)featureCover.showModal();
+   if(!winterPoster.open)readWinterLetter();
+ }else if(winterPoster.open)winterPoster.close();
+});
+$('winterZoom').onclick=()=>setWinterZoom(!winterPoster.classList.contains('expanded'));
+winterPrint.onclick=e=>setWinterZoom(!winterPoster.classList.contains('expanded'),e);
+$('winterClose').onclick=closeWinterPoster;
+winterPoster.oncancel=e=>{e.preventDefault();closeWinterPoster()};
+winterReader.onclick=e=>{if(e.target===winterReader)closeWinterPoster()};
+$('featureArt').onclick=$('featureOffer').onclick=$('featureView').onclick=openWinterPoster;
 $('featureReplay').onclick=()=>featureCover.showModal();
 function leaveCover(){
  featureCover.close();
@@ -651,4 +682,7 @@ if('IntersectionObserver' in window){
 if(hasRead&&mobileMenuView.matches&&posterOrder.includes(history.state?.no7PosterIndex)){
  enableCovers();
  renderMobilePoster();
-}else featureCover.showModal();
+}else{
+ featureCover.showModal();
+ if(history.state?.no7WinterPoster)readWinterLetter();
+}
