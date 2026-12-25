@@ -7,12 +7,20 @@
 <title>柒号社电竞 · 玩法菜单</title>
 <link rel="preload" as="image" href="art/vault-scene.webp" fetchpriority="high">
 <link rel="icon" href="art/mark.webp">
-<link rel="stylesheet" href="club.css?v=00002612251">
+<link rel="stylesheet" href="club.css?v=00002612252">
 <script defer src="../rules.js?v=00002612142"></script>
 <script defer src="app.js?v=00002612222"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <path id="mel-name" pathLength="1" stroke-width="4" d="M13 52C28 33 55 2 62 4S31 54 37 57C53 46 92 6 97 11S59 59 70 62C78 64 105 48 111 41S112 30 101 36C84 46 76 66 104 55C121 48 154 17 148 9S117 42 120 52Q122 65 151 36"/>
+  <path id="mel-swoosh" pathLength="1" stroke-width="4" d="M15 76Q49 63 158 57"/>
+  <path id="mel-heart" pathLength="1" stroke-width="3" d="M159 46C157 37 144 21 157 18Q164 17 164 25Q175 6 182 14Q188 20 159 46Z"/>
+ </defs>
+ <symbol id="note-quotes" viewBox="0 0 44 36">
+  <path fill="currentColor" stroke="none" d="M20 2C14 6 8 15 9 20C19 16 20 31 10 33C-3 36-1 13 17 1Q20 0 20 2ZM43 4C36 9 31 17 31 21C42 18 41 34 31 35C17 36 24 10 41 2Q44 1 43 4Z"/>
+ </symbol>
  <symbol id="hunt-tags" viewBox="0 0 32 32" stroke-width="1.6">
    <g transform="rotate(24 15 6)">
     <rect x="8" y="5" width="13" height="22" rx="5" fill="currentColor" fill-opacity=".17"/>
@@ -74,7 +82,10 @@
   <div class="hero-copy">
     <div class="overline"><i class="stripes"></i> WELCOME TO NO.7 SOCIETY</div>
     <h1 id="welcome">将专业做到标准，<br>把<em>快乐<svg viewBox="0 0 350 25" preserveAspectRatio="none" aria-hidden="true"><path d="M1 19Q142 -4 339 3L325 6 350 6 298 10Q207 7 72 17L86 14 0 24 11 20Z"/><path d="M54 24Q227 5 320 12 170 12 54 24Z"/></svg></em>做到极致</h1>
-    <p class="hero-welcome-copy">柒号社<span class="hero-dash">----</span>一家主打<br><strong>情绪价值</strong><br>的精品小店。</p>
+    <div class="hero-welcome-copy">
+      <p><span class="note-start"><svg aria-hidden="true"><use href="#note-quotes"/></svg>柒号社<span class="note-dash">——</span>一家主打</span><span class="note-end"><strong>情绪价值<svg viewBox="0 0 180 68" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M141 9C88-1 4 7 3 33C0 72 173 75 177 37C180 7 100-2 52 6"/></svg></strong>的精品小店。<svg aria-hidden="true"><use href="#note-quotes"/></svg></span></p>
+      <svg class="note-signature" viewBox="0 0 190 79" role="img" aria-label="Mel 签名"><use href="#mel-name"/><use href="#mel-swoosh"/><use href="#mel-heart"/></svg>
+    </div>
   </div>
   <div class="hero-character">
     <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -86,10 +97,7 @@
           <span class="print"><picture><source media="(max-width: 760px)" srcset="art/team-s.webp"><img id="portrait" fetchpriority="low" width="1140" height="760" src="art/team.webp" alt="柒号社的三人合照，梅尔张开双臂欢迎你"></picture></span>
           <span class="caption">
             <span><b>NO.7 SOCIETY</b><small>ESPORTS CLUB &nbsp; / &nbsp; 2026</small></span>
-            <svg class="signature" viewBox="0 0 190 79" aria-label="Mel 签名" fill="none" stroke-linecap="round" stroke-linejoin="round">
-             <path d="M13 52C28 33 55 2 62 4S31 54 37 57C53 46 92 6 97 11S59 59 70 62C78 64 105 48 111 41S112 30 101 36C84 46 76 66 104 55C121 48 154 17 148 9S117 42 120 52Q122 65 151 36M15 76Q49 63 158 57" stroke-width="4"/>
-             <path d="M159 46C157 37 144 21 157 18Q164 17 164 25Q175 6 182 14Q188 20 159 46Z" stroke-width="3"/>
-            </svg>
+            <svg class="signature" viewBox="0 0 190 79" aria-label="Mel 签名"><use href="#mel-name"/><use href="#mel-swoosh"/><use href="#mel-heart"/></svg>
           </span>
         </span>
         <span class="face reverse" aria-hidden="true">
