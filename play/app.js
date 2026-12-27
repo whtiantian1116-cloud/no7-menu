@@ -249,6 +249,11 @@ const covers='IntersectionObserver' in window?new IntersectionObserver(entries=>
    covers.unobserve(entry.target);
  }
 },{rootMargin:'200px 0px'}):null;
+function lockSevenBeta(){
+ try{sessionStorage.removeItem('no7:7se:12275')}catch{}
+}
+window.addEventListener('pageshow',lockSevenBeta);
+$('seOpen').addEventListener('click',lockSevenBeta);
 // Remember this menu entry if the browser reloads it on Back.
 $('seOpen').addEventListener('click',e=>{
  if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){

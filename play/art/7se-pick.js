@@ -4,7 +4,7 @@ const {pool,preview}=window.sevenClub;
 const pick=$('pick'), deck=$('deck'), result=$('result'), audio=$('sound'), hear=$('hear');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const cards=[...deck.querySelectorAll('button')];
-const prices={SR:'娱乐女陪 · 49.9R / 小时',SSR:'明星女陪 · 59.9R / 小时'};
+const prices=window.sevenClub.prices;
 const back=$('goBack');
 if(document.referrer&&history.length>1){
  const ref=new URL(document.referrer), club=new URL(back.href);
