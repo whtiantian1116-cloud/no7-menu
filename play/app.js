@@ -40,6 +40,8 @@ const contact='微信公众号：柒号社电竞俱乐部\nKOOK：0000007';
 const imageVersions={'step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2',[escort[2]]:'00002612222','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'../assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:'');
 const thumb=m=>'thumb/'+m[2]+(m===escort?'?v='+imageVersions[m[2]]:'');
 const delistedPoster='limited-redbrick.webp';
+const comingSoon=new Set([oneMore]);
+const playable=({m})=>m[2]!==delistedPoster&&!comingSoon.has(m);
 const featureCover=$('featureCover'),featureImage=$('featureImage');
 const huntCredit='柒号社电竞 × 主播小将 联合出品';
 const popularityBase=[4680,8700,8958,8800,8950,8600,6745,5585,4520,6180,5630,4495,9400,9850,5540,6610,4505,7720,4440,6400,6600,7900];
@@ -75,7 +77,7 @@ const menuGroups=categoryGroups.map(group=>{
  return {...group,entries};
 });
 const posterOrder=menuGroups.flatMap(group=>group.entries)
- .filter(({m})=>m[2]!==delistedPoster).map(({index})=>index);
+ .filter(playable).map(({index})=>index);
 function movePoster(offset){
  const position=posterOrder.indexOf(current);
  openPoster(posterOrder[(position+offset+posterOrder.length)%posterOrder.length]);
@@ -113,10 +115,17 @@ const scrollBehavior=()=>reduce.matches?'instant':'smooth';
 const fmt=n=>String(n).padStart(2,'0');
 const emblem=(i)=>`<img width="180" height="180" class="emblem" data-src="art/token-${i}.webp" alt="">`;
 const categories=menuGroups.map((g,i)=>({
- ...g,slot:i,available:g.entries.filter(({m})=>m[2]!==delistedPoster)
+ ...g,slot:i,available:g.entries.filter(playable)
 }));
 const groupOf=index=>categories.find(g=>g.key===menus[index][1]);
 function cardMarkup(m,i){
+ if(comingSoon.has(m))return `<button type="button" class="card soon-card" disabled data-poster="${m[2]}" aria-label="${m[0]}，即将上线 敬请期待">
+   <span class="card-pic"><img decoding="async" draggable="false" data-src="${thumb(m)}" alt=""><span class="soon-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 15v2"/></svg></span></span>
+   <span class="card-main">
+     <span class="card-name">${m[0]}</span>
+     <span class="soon-seal">即将上线 敬请期待</span>
+   </span>
+ </button>`;
  const off=m[2]===delistedPoster;
  const {summary,price}=mobileCardDetails(m,off);
  const badge=stamps(m);
@@ -606,6 +615,7 @@ function renderMobilePoster(){
  setPoster($('mobilePosterImage'),img(item),item[0]+'完整海报');
 }
 function openMobilePoster(index,button){
+ if(!posterOrder.includes(index))return;
  mobileOpener=button;
  menuY=window.scrollY;
  history.pushState({...history.state,no7PosterIndex:index},'');
@@ -628,6 +638,7 @@ function fillPoster(title,summary,src,kicker){
  setPoster($('posterImg'),src,title+'完整海报');
 }
 function openPoster(index){
+ if(!posterOrder.includes(index))return;
  vipMode=false;
  current=index;
  const item=menus[current];
