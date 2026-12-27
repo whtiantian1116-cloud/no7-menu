@@ -249,15 +249,12 @@ const covers='IntersectionObserver' in window?new IntersectionObserver(entries=>
    covers.unobserve(entry.target);
  }
 },{rootMargin:'200px 0px'}):null;
-// Keep this preview separate from the four order categories and their counts.
-const sePreview=$('sePreview');
-$('seOpen').onclick=()=>{
- loadImage($('seBand'));
- $('seCast').src=$('seBand').src;
- sePreview.showModal();
-};
-$('seClose').onclick=$('seBack').onclick=()=>sePreview.close();
-sePreview.onclick=e=>{if(e.target===sePreview)sePreview.close()};
+// Remember this menu entry if the browser reloads it on Back.
+$('seOpen').addEventListener('click',e=>{
+ if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+   history.replaceState({...history.state,from7se:true},'');
+ }
+});
 // Round the two joins of each circular cutout. The CSS mask also works on older browsers.
 if('ResizeObserver' in window && CSS.supports('clip-path','path("M0 0L1 1Z")')){
  const tabs=$('tabs'),stage=$('seOpen');
@@ -714,6 +711,10 @@ if('IntersectionObserver' in window){
 if(hasRead&&mobileMenuView.matches&&posterOrder.includes(history.state?.no7PosterIndex)){
  enableCovers();
  renderMobilePoster();
+}else if(history.state?.from7se||new URLSearchParams(location.search).get('via')==='7se'){
+ enableCovers();
+ $('seOpen').scrollIntoView({block:'center',behavior:'instant'});
+ if(!hasRead)openRules();
 }else{
  featureCover.showModal();
  if(history.state?.no7WinterPoster)readWinterLetter();

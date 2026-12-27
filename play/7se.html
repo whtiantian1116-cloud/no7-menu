@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#271021">
+<title>7SE 纯女娱乐专区 · 柒号社电竞</title>
+<meta name="description" content="7SE 纯女娱乐专区，陪板板玩端游、手游和 Steam 小游戏。查看陪玩价格，试听女陪声音。">
+<link rel="icon" href="art/mark.webp">
+<link rel="preload" as="image" href="art/7se-night.webp">
+<link rel="stylesheet" href="art/7se-club.css?v=00002612272">
+<script defer src="art/7se-club.js?v=00002612272"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <defs>
+  <linearGradient id="seChrome" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".43" stop-color="#fff6fc"/><stop offset=".54" stop-color="#ffb9f4"/><stop offset=".81" stop-color="#ffdff7"/><stop offset="1" stop-color="#ff80cb"/>
+  </linearGradient>
+ </defs>
+ <symbol id="seMark" viewBox="0 0 272 94">
+  <g fill="url(#seChrome) #fff2fa" stroke="none">
+   <path d="M6 15H99L92 34 43 79H8L67 34H22Z"/>
+   <path d="M184 15H125Q108 15 102 26L93 42Q89 52 101 54L143 58 140 63H85L67 79H140Q158 79 164 69L173 53Q178 43 164 41L123 37 126 32H176Z"/>
+   <path d="M197 15H265L248 32H214L210 39H246L238 54H203L199 62H243L224 79H166Z"/>
+   <path d="M258 29Q254 47 238 50Q253 51 249 68Q256 51 271 49Q255 48 258 29ZM9 48Q10 58 1 61Q10 60 9 68Q11 60 20 58Q10 58 9 48Z"/>
+  </g>
+ </symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 4 5 4 2 5v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1v14"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-15v18m5-13v8m5-6v4" stroke-width="2.3"/></symbol>
+ <symbol id="glimmer" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0"/></symbol>
+ <symbol id="game" viewBox="0 0 24 24"><path d="M9 6c-4-2-6 1-7 7s1 8 5 4l1-1h8l1 1c4 4 6 2 5-4S19 4 15 6ZM6 11h4m-2-2v4m7-1h.1M18 10h.1"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C5 16 2 12 2 8A5.6 5.6 0 0 1 12 5a5.6 5.6 0 0 1 10 3c0 4-3 8-10 13Z"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+ <symbol id="duo" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 6 0 0 1 14 0v1M16 4q7 4 0 8m2 3q4 1 4 6"/></symbol>
+</svg>
+<dialog id="notice" aria-labelledby="noticeTitle">
+ <div class="notice-layout">
+  <div class="notice-top">
+   <div><svg class="notice-mark" viewBox="0 0 272 94" aria-label="7SE"><use href="#seMark"/></svg>纯女娱乐专区</div>
+   <h2 id="noticeTitle">下单须知</h2>
+   <button type="button" id="dismiss" aria-label="关闭下单须知"><svg><use href="#close"/></svg></button>
+  </div>
+  <div class="notice-copy" tabindex="0" aria-label="下单须知与售后处理规则" role="region">
+   <ol>
+    <li>7SE纯女娱乐专区，以<strong>语音陪伴和情绪价值</strong>为核心，板板体验为准则，不以技术好坏为服务标准，<strong>无技术售后。</strong></li>
+    <li>接单开始后，需<strong>全程主动沟通</strong>，寻找话题，严禁沉默、冷场、冷暴力、消极态度服务。</li>
+    <li>聊天话题可围绕日常生活、情感交流、生活趣事，保持热情健谈，营造轻松正能量氛围。</li>
+    <li>小游戏过程中<strong>严禁因为游戏失利，向板板宣泄负面情绪</strong>、抱怨或沉默不语，给板板带来负面情绪及压抑的氛围。</li>
+   </ol>
+   <section class="service-note">
+    <h3><svg aria-hidden="true"><use href="#heart"/></svg>售后处理规则</h3>
+    <p>陪伴服务过程中，全程不说话、消极敷衍、冷暴力等违规行为，一经核实<strong>直接做免单处理</strong>，所有损失和后果由陪玩承担。</p>
+   </section>
+  </div>
+  <form method="dialog"><button id="enter" class="action" autofocus>我已阅读，进入专区 <svg class="forward" aria-hidden="true"><use href="#back"/></svg></button></form>
+ </div>
+</dialog>
+<header class="hero" id="top">
+ <div class="panorama" aria-hidden="true"><img alt="" src="art/7se-night.webp" width="1880" height="836" fetchpriority="high"></div>
+ <nav class="wrap" aria-label="专区导航">
+  <a id="return" href="./?via=7se#menu"><svg aria-hidden="true"><use href="#back"/></svg>返回主菜单</a>
+  <button id="viewRules" type="button" aria-haspopup="dialog" aria-controls="notice"><svg aria-hidden="true"><use href="#book"/></svg>下单须知</button>
+ </nav>
+ <div class="hero-body wrap">
+  <h1><span class="signature">
+    <span class="vh">7SE</span><svg class="monogram" viewBox="0 0 272 94" aria-hidden="true"><use href="#seMark"/></svg>
+    <svg class="hand" viewBox="0 0 164 83" aria-hidden="true">
+     <path d="M44 29C74 -9 22 10 8 41C-8 76 40 54 65 27C85 6 76 -2 67 14C57 32 40 70 70 39L83 23C60 58 84 51 98 25C85 55 106 40 124 12C133 -5 116 8 105 35Q100 50 117 32C138 8 142 44 114 43Q103 43 124 37Q143 32 149 25M7 69Q55 54 128 57Q86 62 74 69Q93 66 128 67M141 51C124 39 130 33 138 38C141 25 160 24 141 51"/>
+    </svg>
+   </span>
+   <span class="hero-title">纯女娱乐专区</span>
+  </h1>
+  <p><b>全游戏娱乐陪玩</b><span class="dot"> · </span>板板，今天想玩什么？</p>
+  <p class="games">除了三角洲行动，无畏契约、CS:GO、永劫无间、英雄联盟也能组队。想换换口味，还有手游和 Steam 小游戏。</p>
+  <a class="action listen" href="#members"><svg aria-hidden="true"><use href="#sound"/></svg>去听听她的声音<svg class="down" aria-hidden="true"><use href="#back"/></svg></a>
+ </div>
+ <div class="shimmer" aria-hidden="true"><svg><use href="#glimmer"/></svg><svg><use href="#glimmer"/></svg><svg><use href="#glimmer"/></svg></div>
+</header>
+<main class="wrap">
+ <section id="prices" aria-labelledby="priceTitle">
+  <h2 class="heading" id="priceTitle"><svg aria-hidden="true"><use href="#glimmer"/></svg>陪玩价格<em lang="en">Price List</em></h2>
+  <div class="rates">
+   <div class="rate silver"><b>SR</b><span class="cost"><strong>49.9</strong><i>R</i><span> / 人 / 小时</span></span><span class="jewel" aria-hidden="true"></span></div>
+   <div class="rate rose"><b>SSR</b><span class="cost"><strong>59.9</strong><i>R</i><span> / 人 / 小时</span></span><span class="jewel" aria-hidden="true"></span></div>
+  </div>
+  <dl class="extras">
+   <div><dt><svg aria-hidden="true"><use href="#heart"/></svg>甜蜜单</dt><dd>+10R</dd></div>
+   <div><dt><svg aria-hidden="true"><use href="#sun"/></svg>包天</dt><dd>388R</dd></div>
+   <div><dt><svg aria-hidden="true"><use href="#game"/></svg>Steam 小游戏</dt><dd>29.9R</dd></div>
+   <div><dt><svg aria-hidden="true"><use href="#duo"/></svg>双人</dt><dd>55R</dd></div>
+  </dl>
+ </section>
+ <section id="members" aria-labelledby="memberTitle">
+  <h2 class="heading" id="memberTitle"><svg aria-hidden="true"><use href="#glimmer"/></svg>明星女陪<em lang="en">Meet the Girls</em></h2>
+  <ol id="cast">
+   <li class="profile featured">
+    <div class="identity">
+     <span class="portrait" role="img" aria-label="桃桃的动漫头像"></span>
+     <h3>桃桃<small>虚构示例</small></h3>
+     <button id="playVoice" type="button" aria-label="试听桃桃的声音" aria-pressed="false">
+      <svg class="audio-ico" viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M5 3Q5 1 7 2L18 9Q19 10 18 11L7 18Q5 19 5 17Z"/><path class="pause" d="M4 3H8V17H4ZM12 3H16V17H12Z"/></svg>
+      <span id="wave" aria-hidden="true"></span><span id="duration">11″</span>
+     </button>
+     <audio id="sample" preload="none" src="art/taotao.mp3"></audio>
+    </div>
+    <p class="bio">“游戏里偶尔迷路，聊天绝不冷场。”</p>
+    <p class="skills"><span>擅长游戏</span><b>无畏契约</b><b>三角洲行动</b></p>
+    <p role="status" id="playerStatus" class="vh"></p>
+   </li>
+  </ol>
+  <div class="more"><span aria-hidden="true">•••</span>更多明星女陪 即将加入</div>
+ </section>
+</main>
+<footer><svg viewBox="0 0 272 94" aria-label="7SE"><use href="#seMark"/></svg><p>柒号社电竞对本专区服务及活动保留法律允许范围内的独家解释权。</p></footer>
+</body>
+</html>

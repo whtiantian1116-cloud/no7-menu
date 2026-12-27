@@ -7,9 +7,9 @@
 <title>柒号社电竞 · 玩法菜单</title>
 <link rel="preload" as="image" href="art/winter-letter.webp" fetchpriority="high">
 <link rel="icon" href="art/mark.webp">
-<link rel="stylesheet" href="club.css?v=00002612262">
+<link rel="stylesheet" href="club.css?v=00002612272">
 <script defer src="../rules.js?v=00002612142"></script>
-<script defer src="app.js?v=00002612271"></script>
+<script defer src="app.js?v=00002612272"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -151,14 +151,14 @@
     </div>
     <div class="zone-wheel">
       <div class="category-tiles" id="tabs"></div>
-      <button type="button" id="seOpen" aria-haspopup="dialog" aria-controls="sePreview" aria-label="7SE 纯女娱乐专区">
+      <a id="seOpen" href="7se.html?v=00002612272" aria-label="7SE 纯女娱乐专区">
         <span class="se-stage">
           <img id="seBand" data-src="art/7se-stage.webp" alt="" width="896" height="896" draggable="false">
           <svg class="se-mark" viewBox="0 0 272 94" aria-hidden="true"><use href="#seMark"/></svg>
           <span class="se-label">纯女娱乐专区</span>
         </span>
         <svg class="se-glint" aria-hidden="true"><use href="#glint"/></svg>
-      </button>
+      </a>
     </div>
     <div class="chooser">
       <button id="limitedShortcut"><svg><use href="#paw"/></svg><span>第一次来？</span><b>先看护航猛攻单</b><svg><use href="#arrow"/></svg></button>
@@ -201,18 +201,6 @@
   </div>
 </section></main>
 <footer><img src="art/mark.webp" alt=""><div><b>NO.7 SOCIETY ESPORTS</b><p>天空属于哈夫克，地面属于柒号社。</p><small>未成年人禁止下单消费。实际价格与规则以俱乐部当前正式公告为准。</small><small class="release">须知版本 00002612142 · PLAY PREVIEW</small></div><a href="#top">BACK TO TOP ↑</a></footer>
-<dialog id="sePreview" aria-labelledby="seTitle seComing" aria-describedby="seHint">
- <div class="se-poster">
-  <button class="close" id="seClose" type="button" aria-label="关闭预告" autofocus>×</button>
-  <div class="se-visual"><img id="seCast" alt="五位女团成员在粉紫色聚光灯下的剪影" width="896" height="896"></div>
-  <div class="se-copy">
-   <div id="seTitle"><svg class="se-mark" viewBox="0 0 272 94" aria-hidden="true"><use href="#seMark"/></svg><span class="sr-only">7SE </span><span class="se-label">纯女娱乐专区</span></div>
-   <h2 id="seComing">即将上线 <em>敬请期待</em></h2>
-   <p id="seHint">（听说价格好像巨便宜欸）</p>
-   <button type="button" id="seBack">返回菜单</button>
-  </div>
- </div>
-</dialog>
 <dialog id="rulesModal" aria-labelledby="rulesTitle">
  <div class="rules-window">
    <div class="handbook">
