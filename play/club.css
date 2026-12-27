@@ -1078,6 +1078,27 @@ body{overflow-x:clip}
  background:linear-gradient(119deg,#b9a8dc 0%,#f6f3ff 48%,#d4c7f4 80%,#c5b0f2);text-shadow:0 1px 1px #fff9
 }
 .hunt-badge svg{width:1.55em;height:1.55em;margin:-.2em 0 -.2em -.3em}
+/* New fun missions. Leave the original logo at the left of each poster clear. */
+:is(#fun-missions,#fan) .card .new-badge{
+ left:auto;right:-4px;top:-7px;transform:rotate(4deg);gap:.35em;
+ font-weight:900;white-space:nowrap;border:1px solid #fff3c2;
+ padding:.38em .72em;box-shadow:0 4px 12px #1b133652
+}
+.card[data-poster="tail-king.webp"]{
+ --tone:#ffdc69;--rgb:255,214,96;--deep:#122657;--shine-color:#fff3b5;
+ border-color:#ffdc72c9;background:radial-gradient(ellipse at bottom right,#24407980,transparent 68%),linear-gradient(#1357a0,var(--deep) 50%,#121934);
+ box-shadow:0 6px 26px #16245c7a,0 0 14px #ffce501c
+}
+:is(#fun-missions,#fan) .card[data-poster="tail-king.webp"] .new-badge{
+ padding:.2em .24em .2em .55em;background:linear-gradient(116deg,#ffce48,#fff3aa 45%,#ffd149 82%);
+ color:#101e4e;border-color:#fff6c0
+}
+.new-badge svg{width:1.35em;height:1.25em;fill:currentColor;stroke:none}
+.card[data-poster="tail-king.webp"] .new-badge span{
+ font-style:normal;color:#ffe899;background:#14285e;border-radius:3px;padding:.24em .44em
+}
+.card[data-poster="tail-king.webp"] .card-name{color:#fff3cc}
+.card[data-poster="one-more-bottle.webp"]{--tone:#84e5d6;--rgb:91,222,212;--deep:#153638}
 @media(max-width:460px){
  .topbar{gap:6px}
  .header-actions{gap:clamp(8px,2.8vw,13px);white-space:nowrap}
