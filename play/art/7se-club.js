@@ -1,9 +1,6 @@
 'use strict';
 const byId=id=>document.getElementById(id);
 const notice=byId('notice');
-const sound=byId('sample');
-const player=byId('playVoice');
-const statusText=byId('playerStatus');
 const copy=notice.querySelector('.notice-copy');
 function scrollHint(){
  const more=copy.scrollHeight-copy.clientHeight-copy.scrollTop>2;
@@ -14,7 +11,7 @@ window.addEventListener('resize',scrollHint);
 document.fonts?.ready.then(scrollHint);
 
 function showRules(){
- sound.pause();
+ stopClips();
  notice.showModal();
  copy.scrollTop=0;
  scrollHint();
@@ -22,12 +19,28 @@ function showRules(){
 byId('viewRules').onclick=showRules;
 byId('dismiss').onclick=()=>notice.close();
 notice.addEventListener('close',()=>document.body.classList.add('entered'));
-showRules();
-window.addEventListener('pageshow',e=>{if(e.persisted&&!notice.open)showRules()});
+function stopClips(){
+ document.querySelectorAll('#cast audio').forEach(a=>a.pause());
+}
+function restoreOrShow(){
+ if(history.state?.fromPick){
+   const {fromPick,...rest}=history.state;
+   history.replaceState(rest,'');
+   document.body.classList.add('entered');
+   requestAnimationFrame(()=>byId('members').scrollIntoView({behavior:'instant'}));
+ }else if(!notice.open)showRules();
+}
+byId('pickLink').addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ stopClips();
+ history.replaceState({...history.state,fromPick:true},'');
+});
+restoreOrShow();
+window.addEventListener('pageshow',e=>{if(e.persisted)restoreOrShow()});
 document.querySelector('.listen').addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  e.preventDefault();
- byId('playVoice').focus({preventScroll:true});
+ (byId('playVoice')||byId('pickLink')).focus({preventScroll:true});
  byId('members').scrollIntoView({block:'start'});
 });
 
@@ -55,10 +68,45 @@ document.querySelectorAll('.flip').forEach(card=>{
 });
 
 const cast=byId('cast');
-// Preview tiers for the nine vacant spots, in display order.
-const pendingTiers=['SR','SR','SR','SSR','SR','SSR','SR','SSR','SR'];
-pendingTiers.forEach((tier,index)=>{
- const n=index+2;
+const {roster,preview}=window.sevenClub;
+roster.forEach(member=>{
+ const card=byId('profileTemplate').content.firstElementChild.cloneNode(true);
+ const $=q=>card.querySelector(q);
+ card.dataset.tier=member.tier;
+ card.id='member-'+member.id;
+ const avatar=$('.portrait');
+ avatar.style.backgroundImage='url("'+member.photo+'")';
+ if(member.avatar){
+  avatar.style.backgroundSize='395% auto';
+  avatar.style.backgroundPosition=member.avatar;
+ }
+ avatar.setAttribute('aria-label',member.name+'的头像');
+ $('h3').textContent=member.name;
+ if(preview){
+   const detail=document.createElement('small');
+   detail.textContent='虚构示例';
+   $('h3').append(detail);
+ }
+ $('.bio').textContent=member.bio?'“'+member.bio+'”':'';
+ for(const game of member.games||[]){
+   const badge=document.createElement('b');
+   badge.textContent=game;
+   $('.skills').append(badge);
+ }
+ if(member.voice){
+   const audio=$('audio'),button=$('.play-voice');
+   audio.src=member.voice;
+   if(!byId('playVoice')){audio.id='sample';button.id='playVoice'}
+   initVoice(card,member,audio,button);
+ }else{
+   $('.play-voice').remove();
+   $('audio').remove();
+ }
+ cast.append(card);
+});
+const slotTiers=['SSR','SR','SR','SR','SSR','SR','SSR','SR','SSR','SR'];
+slotTiers.slice(roster.length).forEach((tier,index)=>{
+ const n=index+1+roster.length;
  const slot=document.createElement('li');
  slot.className='profile awaiting';
  slot.dataset.tier=tier;
@@ -76,42 +124,48 @@ cast.querySelectorAll('[data-tier]').forEach(profile=>{
 });
 
 // The voice clip is only fetched on user input.
-const levels=[6,11,7,15,22,11,19,8,14,18,10,6,12,16,8,11,5];
-const bars=levels.map(height=>{
- const bar=document.createElement('i');
- bar.style.height=height+'px';
- byId('wave').append(bar);
- return bar;
-});
-function updateWave(){
- const portion=sound.duration?sound.currentTime/sound.duration:0;
- bars.forEach((bar,i)=>bar.classList.toggle('past',portion>i/bars.length));
- const left=sound.duration?Math.max(1,Math.round(sound.duration-sound.currentTime)):11;
- byId('duration').textContent=left+'″';
-}
-function setPlaying(playing){
- player.setAttribute('aria-pressed',String(playing));
- player.setAttribute('aria-label',playing?'暂停桃桃的试听':'试听桃桃的声音');
- statusText.className='vh';
- statusText.textContent=playing?'正在试听桃桃的声音':'';
+function initVoice(card,member,sound,player){
+ const statusText=card.querySelector('.player-status');
+ player.setAttribute('aria-label','试听'+member.name+'的声音');
+ const levels=[6,11,7,15,22,11,19,8,14,18,10,6,12,16,8,11,5];
+ const bars=levels.map(height=>{
+  const bar=document.createElement('i');
+  bar.style.height=height+'px';
+  card.querySelector('.wave').append(bar);
+  return bar;
+ });
+ function updateWave(){
+  const portion=sound.duration?sound.currentTime/sound.duration:0;
+  bars.forEach((bar,i)=>bar.classList.toggle('past',portion>i/bars.length));
+  const left=sound.duration?Math.max(1,Math.round(sound.duration-sound.currentTime)):member.seconds;
+  card.querySelector('.duration').textContent=left?left+'″':'试听';
+ }
+ function setPlaying(playing){
+  player.setAttribute('aria-pressed',String(playing));
+  player.setAttribute('aria-label',playing?'暂停' + member.name + '的试听':'试听' + member.name + '的声音');
+  statusText.className='vh';
+  statusText.textContent=playing?'正在试听' + member.name + '的声音':'';
+  updateWave();
+ }
+ function unavailable(){
+  setPlaying(false);
+  statusText.className='problem';
+  statusText.textContent='语音暂时无法播放，点一下再试。';
+ }
+ player.addEventListener('click',async()=>{
+  if(!sound.paused){sound.pause();return}
+  try{
+    if(sound.error)sound.load();
+    stopClips();
+    await sound.play();
+  }catch(error){if(error.name!=='AbortError')unavailable()}
+ });
+ sound.addEventListener('playing',()=>setPlaying(true));
+ sound.addEventListener('pause',()=>setPlaying(false));
+ sound.addEventListener('ended',()=>{sound.currentTime=0;setPlaying(false)});
+ sound.addEventListener('timeupdate',updateWave);
+ sound.addEventListener('error',unavailable);
  updateWave();
 }
-function unavailable(){
- setPlaying(false);
- statusText.className='problem';
- statusText.textContent='语音暂时无法播放，点一下再试。';
-}
-player.addEventListener('click',async()=>{
- if(!sound.paused){sound.pause();return}
- try{
-   if(sound.error)sound.load();
-   await sound.play();
- }catch(error){if(error.name!=='AbortError')unavailable()}
-});
-sound.addEventListener('playing',()=>setPlaying(true));
-sound.addEventListener('pause',()=>setPlaying(false));
-sound.addEventListener('ended',()=>{sound.currentTime=0;setPlaying(false)});
-sound.addEventListener('timeupdate',updateWave);
-sound.addEventListener('error',unavailable);
-window.addEventListener('pagehide',()=>sound.pause());
-document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.pause()});
+window.addEventListener('pagehide',stopClips);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopClips()});

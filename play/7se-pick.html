@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2a0823">
+<title>今晚谁陪你？ · 7SE 女团盲盒</title>
+<link rel="icon" href="art/mark.webp">
+<link rel="preload" as="image" href="art/7se-card.webp">
+<link rel="stylesheet" href="art/7se-pick.css?v=00002612274">
+<script defer src="art/7se-members.js?v=00002612274"></script>
+<script defer src="art/7se-pick.js?v=00002612274"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true">
+ <defs>
+  <linearGradient id="seChrome" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".43" stop-color="#fff6fc"/><stop offset=".54" stop-color="#ffb9f4"/><stop offset=".81" stop-color="#ffdff7"/><stop offset="1" stop-color="#ff80cb"/>
+  </linearGradient>
+ </defs>
+ <symbol id="seMark" viewBox="0 0 272 94">
+  <g fill="url(#seChrome) #fff2fa" stroke="none">
+   <path d="M6 15H99L92 34 43 79H8L67 34H22Z"/>
+   <path d="M184 15H125Q108 15 102 26L93 42Q89 52 101 54L143 58 140 63H85L67 79H140Q158 79 164 69L173 53Q178 43 164 41L123 37 126 32H176Z"/>
+   <path d="M197 15H265L248 32H214L210 39H246L238 54H203L199 62H243L224 79H166Z"/>
+   <path d="M258 29Q254 47 238 50Q253 51 249 68Q256 51 271 49Q255 48 258 29ZM9 48Q10 58 1 61Q10 60 9 68Q11 60 20 58Q10 58 9 48Z"/>
+  </g>
+ </symbol>
+ <symbol id="spark" viewBox="0 0 32 32"><path d="M16 0C18 12 20 14 32 16C20 18 18 20 16 32C14 20 12 18 0 16C12 14 14 12 16 0"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+ <symbol id="miniCards" viewBox="0 0 32 28"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M11 5 5 6Q2 7 3 10L7 24Q8 26 11 25L15 24"/><g transform="rotate(12 20 14)"><rect x="12" y="3" rx="2.6" width="15" height="21"/><path d="M19.5 7q.6 5.5 5 6-4.4.5-5 6-.6-5.5-5-6 4.4-.5 5-6Z" fill="currentColor" stroke="none"/></g></g></symbol>
+</svg>
+<header>
+ <a id="goBack" href="7se.html?v=00002612274#members"><svg aria-hidden="true"><use href="#arrow"/></svg>返回女团</a>
+ <svg class="logo" aria-label="7SE" viewBox="0 0 272 94"><use href="#seMark"/></svg>
+</header>
+<main>
+ <div class="intro">
+  <div class="eyebrow"><i></i>7SE 女团盲盒<i></i></div>
+  <h1 id="headline">今晚<span>谁陪你</span>？</h1>
+  <p id="hint">凭直觉，翻开一张心动卡</p>
+ </div>
+ <div id="stage">
+  <div class="stars" aria-hidden="true"></div>
+  <div id="deck" role="group" aria-label="选择一张女团盲盒卡">
+   <button type="button" class="card" aria-label="翻开左边的牌"><span></span></button>
+   <button type="button" class="card" aria-label="翻开中间的牌"><span></span></button>
+   <button type="button" class="card" aria-label="翻开右边的牌"><span></span></button>
+  </div>
+  <article id="result" aria-label="翻牌结果" hidden>
+   <div class="picture" role="img"></div>
+   <div class="ribbon" id="tier"></div>
+   <div class="detail">
+    <h2 id="alias"></h2>
+    <div id="fee"></div>
+    <p id="games"></p>
+    <button id="hear" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>试听声音</span></button>
+    <audio id="sound" preload="none"></audio>
+   </div>
+  </article>
+ </div>
+ <div class="controls">
+  <button type="button" id="pick"><svg aria-hidden="true"><use href="#miniCards"/></svg><span>帮我抽一张</span><svg class="shine" aria-hidden="true"><use href="#spark"/></svg></button>
+  <p id="mode"></p>
+ </div>
+ <p id="announce" class="sr" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>

@@ -8,8 +8,9 @@
 <meta name="description" content="7SE 纯女娱乐专区，陪板板玩端游、手游和 Steam 小游戏。查看陪玩价格，试听女陪声音。">
 <link rel="icon" href="art/mark.webp">
 <link rel="preload" as="image" href="art/7se-night.webp">
-<link rel="stylesheet" href="art/7se-club.css?v=00002612273">
-<script defer src="art/7se-club.js?v=00002612273"></script>
+<link rel="stylesheet" href="art/7se-club.css?v=00002612274">
+<script defer src="art/7se-members.js?v=00002612274"></script>
+<script defer src="art/7se-club.js?v=00002612274"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -113,23 +114,30 @@
   </dl>
  </section>
  <section id="members" aria-labelledby="memberTitle">
-  <h2 class="heading" id="memberTitle"><svg aria-hidden="true"><use href="#glimmer"/></svg>7SE女团<em lang="en">Meet the Girls</em></h2>
-  <ol id="cast">
-   <li class="profile featured" data-tier="SSR">
+  <div class="cast-head">
+   <h2 class="heading" id="memberTitle"><svg aria-hidden="true"><use href="#glimmer"/></svg>7SE女团<em lang="en">Meet the Girls</em></h2>
+   <a id="pickLink" href="7se-pick.html?v=00002612274">
+    <span class="pick-hint">不知道选谁？</span>
+    <span class="pick-call"><svg viewBox="0 0 32 28" aria-hidden="true"><g transform="rotate(-16 11 14)"><rect x="3" y="4" rx="2.6" width="14" height="19"/></g><g transform="rotate(12 20 14)"><rect x="12" y="3" rx="2.6" width="15" height="21" fill="#bc2863"/><path d="M19.5 7q.6 5.5 5 6-4.4.5-5 6-.6-5.5-5-6 4.4-.5 5-6Z" fill="currentColor" stroke="none"/></g></svg>翻个牌<svg class="forward" aria-hidden="true"><use href="#back"/></svg></span>
+   </a>
+  </div>
+  <ol id="cast"></ol>
+  <template id="profileTemplate">
+   <li class="profile featured">
     <div class="identity">
-     <span class="portrait" role="img" aria-label="桃桃的动漫头像"></span>
-     <h3>桃桃<small>虚构示例</small></h3>
-     <button id="playVoice" type="button" aria-label="试听桃桃的声音" aria-pressed="false">
+     <span class="portrait" role="img"></span>
+     <h3></h3>
+     <button class="play-voice" type="button" aria-pressed="false">
       <svg class="audio-ico" viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M5 3Q5 1 7 2L18 9Q19 10 18 11L7 18Q5 19 5 17Z"/><path class="pause" d="M4 3H8V17H4ZM12 3H16V17H12Z"/></svg>
-      <span id="wave" aria-hidden="true"></span><span id="duration">11″</span>
+      <span class="wave" aria-hidden="true"></span><span class="duration"></span>
      </button>
-     <audio id="sample" preload="none" src="art/taotao.mp3"></audio>
+     <audio preload="none"></audio>
     </div>
-    <p class="bio">“游戏里偶尔迷路，聊天绝不冷场。”</p>
-    <p class="skills"><span>擅长游戏</span><b>无畏契约</b><b>三角洲行动</b></p>
-    <p role="status" id="playerStatus" class="vh"></p>
+    <p class="bio"></p>
+    <p class="skills"><span>擅长游戏</span></p>
+    <p role="status" class="player-status vh"></p>
    </li>
-  </ol>
+  </template>
   <div class="more"><span aria-hidden="true">•••</span>更多明星女陪 即将加入</div>
  </section>
 </main>
