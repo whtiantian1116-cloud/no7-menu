@@ -1,4 +1,4 @@
-@font-face{font-family:Headline;src:url(7se-heading.woff2) format("woff2");font-display:swap;font-weight:900}
+@font-face{font-family:Headline;src:url(7se-heading.woff2?v=00002612273) format("woff2");font-display:swap;font-weight:900}
 @font-face{font-family:Fashion;src:url(7se-display.woff2) format("woff2");font-display:swap;font-style:italic;font-weight:800}
 :root{
  --pink:#c32160;--peach:#ffaccf;--ink:#291529;--berry:#901b50;--muted:#72586d;
@@ -55,7 +55,16 @@ main{position:relative}
 .heading svg{width:.9em;height:.9em;color:#ed6b9b;filter:drop-shadow(3px 2px #ffcade)}
 .heading em{font:italic 800 .63em/1 var(--display);color:#cb4176;letter-spacing:-.035em;margin:.3em 0 0 .12em;transform:skewX(6deg)}
 .rates,.extras,#cast{display:grid;gap:var(--gap)}
-.rates{grid-template-columns:1fr 1fr}
+.rates{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flip{display:grid;min-width:0;text-align:left;border-radius:24px;appearance:none}
+.rate-pair{display:grid;min-width:0;perspective:1150px}
+.rate-pair>.rate{grid-area:1/1;min-width:0;padding-bottom:16px}
+.rate[aria-hidden=true]{visibility:hidden}
+.rate.reverse{background:linear-gradient(120deg,#fff 4%,var(--tint) 37%,var(--shade) 100%)}
+.role-name{font:900 clamp(26px,2.65vw,43px)/1.1 var(--head);letter-spacing:.03em;transform:skew(-6deg);text-shadow:0 2px white}
+.turn{display:flex;align-items:center;gap:.45em;position:absolute;left:calc(4.8% + 1px);bottom:13%;font-size:12px;font-weight:600;line-height:1.15;letter-spacing:.06em}
+.turn svg{width:1.1em;height:1.1em;stroke-width:2.2}
+.reverse .turn svg{transform:scaleX(-1)}
 .rate{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;display:flex;align-items:center;padding:0 4.8%;min-height:clamp(126px,11vw,152px);border:1px solid var(--edge);color:var(--accent);
  background:linear-gradient(118deg,var(--shade),#fff 50%,var(--tint) 91%);box-shadow:0 9px 22px -14px var(--edge),inset 0 0 0 3px #fff9}
 .silver{--accent:#644596;--shade:#d7cefc;--tint:#eeeaff;--edge:#cbb8f1;--metal:#a182d2}
@@ -82,6 +91,10 @@ main{position:relative}
 #cast{list-style:none;grid-template-columns:repeat(3,minmax(0,1fr));padding:0}
 .profile{border-radius:22px;min-height:166px;position:relative;border:1px solid #ebcfdf;display:flex;justify-content:center}
 .profile:last-child:nth-child(3n+1){grid-column:2}
+.rank{position:absolute;top:-1px;left:-1px;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:76px;height:27px;padding:1px 14px 1px 15px;border-radius:22px 0 17px 0;color:white;font:italic 800 17px/1 var(--display);letter-spacing:-.035em;text-shadow:0 1px 2px #43103566;background:linear-gradient(113deg,var(--accent) 10%,var(--metal) 50%,var(--accent) 95%);box-shadow:0 3px 9px -4px var(--edge),inset 0 1px 0 #fff7,inset 0 -2px 0 #fff4}
+.rank svg{width:13px;height:13px;fill:currentColor;stroke:none;filter:drop-shadow(0 0 3px #fffb)}
+.profile.featured{padding-top:42px}
+.profile.awaiting{padding-top:14px}
 .featured{background:linear-gradient(128deg,#fff7fa,#fff 65%);padding:clamp(14px,1.65vw,24px);box-shadow:0 8px 26px #af4b720f,inset 0 0 0 3px #fff;flex-direction:column;gap:13px;border-color:#f68db3}
 .identity{display:flex;align-items:center;gap:12px}
 .portrait{width:clamp(48px,4.55vw,65px);aspect-ratio:1;border-radius:50%;flex:none;display:grid;place-items:center}
@@ -187,9 +200,17 @@ footer p{text-wrap:balance}
  .shimmer svg:nth-child(3){top:88%;left:80%}
  .heading{font-size:25px;margin-bottom:16px}
  .rates{gap:10px}
+ .flip{border-radius:17px}
+ .rate-pair>.rate{padding-bottom:12px}
+ .turn{position:static;font-size:clamp(10px,2.8vw,12px);margin-top:auto;padding-top:2px;letter-spacing:.04em}
+ .role-name{font-size:clamp(20px,5.6vw,30px);line-height:1.35}
+ .rank{min-width:51px;height:21px;gap:3px;padding:1px 10px 1px 11px;font-size:13px;border-radius:16px 0 13px 0}
+ .rank svg{width:10px;height:10px}
+ .profile.featured{padding-top:31px}
+ .profile.awaiting{padding-top:19px}
  .rate{border-radius:17px;padding:15px 7.5%;min-height:0;flex-direction:column;align-items:flex-start;gap:9px}
  .rate:after{inset:4px;border-radius:13px}
- .jewel{width:43%;right:2.5%;top:31%;max-width:99px}
+ .jewel{width:40%;right:3.5%;top:28%;max-width:94px}
  .cost{display:flex;gap:2px;flex-wrap:wrap}
  .cost strong{font-size:clamp(27px,7.9vw,39px)}
  .cost i{font-size:clamp(16px,4.5vw,23px)}
@@ -259,6 +280,11 @@ footer p{text-wrap:balance}
  #enter{height:42px}
 }
 @media(prefers-reduced-motion:no-preference){
+ .rate-pair>.rate{transition:transform .52s ease-in-out,visibility 0s .26s}
+ .rate.reverse[aria-hidden=true]{transform:rotateY(-180deg)}
+ .rate.front[aria-hidden=true]{transform:rotateY(180deg)}
+ .flip{transition:translate .25s var(--ease)}
+ @media(hover:hover){.flip:hover{translate:0 -3px}}
  .shimmer svg{animation:twinkle 4s ease-in-out infinite}
  .entered .hero-body,.entered main{animation:lift .6s var(--ease) both}
  .entered main{animation-delay:.08s}

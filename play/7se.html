@@ -8,8 +8,8 @@
 <meta name="description" content="7SE 纯女娱乐专区，陪板板玩端游、手游和 Steam 小游戏。查看陪玩价格，试听女陪声音。">
 <link rel="icon" href="art/mark.webp">
 <link rel="preload" as="image" href="art/7se-night.webp">
-<link rel="stylesheet" href="art/7se-club.css?v=00002612272">
-<script defer src="art/7se-club.js?v=00002612272"></script>
+<link rel="stylesheet" href="art/7se-club.css?v=00002612273">
+<script defer src="art/7se-club.js?v=00002612273"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -27,6 +27,7 @@
   </g>
  </symbol>
  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="turn" viewBox="0 0 24 24"><path d="M3 9a9.3 9.3 0 0 1 16-3l2 3m-5 0h5V4M21 15a9.3 9.3 0 0 1-16 3l-2-3m5 0H3v5"/></symbol>
  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 4 5 4 2 5v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1v14"/></symbol>
  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
  <symbol id="sound" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-15v18m5-13v8m5-6v4" stroke-width="2.3"/></symbol>
@@ -83,8 +84,26 @@
  <section id="prices" aria-labelledby="priceTitle">
   <h2 class="heading" id="priceTitle"><svg aria-hidden="true"><use href="#glimmer"/></svg>陪玩价格<em lang="en">Price List</em></h2>
   <div class="rates">
-   <div class="rate silver"><b>SR</b><span class="cost"><strong>49.9</strong><i>R</i><span> / 人 / 小时</span></span><span class="jewel" aria-hidden="true"></span></div>
-   <div class="rate rose"><b>SSR</b><span class="cost"><strong>59.9</strong><i>R</i><span> / 人 / 小时</span></span><span class="jewel" aria-hidden="true"></span></div>
+   <button type="button" class="flip silver" aria-pressed="false">
+    <span class="rate-pair">
+     <span class="rate front"><b>SR</b><span class="cost"><strong>49.9</strong><i>R</i><span> / 人 / 小时</span></span>
+      <span class="jewel" aria-hidden="true"></span><span class="turn"><svg aria-hidden="true"><use href="#turn"/></svg>点击翻牌</span>
+     </span>
+     <span class="rate reverse" aria-hidden="true"><b>SR</b><span class="role-name">娱乐女陪</span>
+      <span class="jewel" aria-hidden="true"></span><span class="turn"><svg aria-hidden="true"><use href="#turn"/></svg>翻回价格</span>
+     </span>
+    </span>
+   </button>
+   <button type="button" class="flip rose" aria-pressed="false">
+    <span class="rate-pair">
+     <span class="rate front"><b>SSR</b><span class="cost"><strong>59.9</strong><i>R</i><span> / 人 / 小时</span></span>
+      <span class="jewel" aria-hidden="true"></span><span class="turn"><svg aria-hidden="true"><use href="#turn"/></svg>点击翻牌</span>
+     </span>
+     <span class="rate reverse" aria-hidden="true"><b>SSR</b><span class="role-name">明星女陪</span>
+      <span class="jewel" aria-hidden="true"></span><span class="turn"><svg aria-hidden="true"><use href="#turn"/></svg>翻回价格</span>
+     </span>
+    </span>
+   </button>
   </div>
   <dl class="extras">
    <div><dt><svg aria-hidden="true"><use href="#heart"/></svg>甜蜜单</dt><dd>+10R</dd></div>
@@ -94,9 +113,9 @@
   </dl>
  </section>
  <section id="members" aria-labelledby="memberTitle">
-  <h2 class="heading" id="memberTitle"><svg aria-hidden="true"><use href="#glimmer"/></svg>明星女陪<em lang="en">Meet the Girls</em></h2>
+  <h2 class="heading" id="memberTitle"><svg aria-hidden="true"><use href="#glimmer"/></svg>7SE女团<em lang="en">Meet the Girls</em></h2>
   <ol id="cast">
-   <li class="profile featured">
+   <li class="profile featured" data-tier="SSR">
     <div class="identity">
      <span class="portrait" role="img" aria-label="桃桃的动漫头像"></span>
      <h3>桃桃<small>虚构示例</small></h3>

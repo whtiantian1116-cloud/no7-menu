@@ -45,14 +45,35 @@ if(document.referrer && history.length>1){
  }
 }
 
+document.querySelectorAll('.flip').forEach(card=>{
+ card.addEventListener('click',()=>{
+   const flipped=card.getAttribute('aria-pressed')!=='true';
+   card.setAttribute('aria-pressed',String(flipped));
+   card.querySelector('.front').setAttribute('aria-hidden',String(flipped));
+   card.querySelector('.reverse').setAttribute('aria-hidden',String(!flipped));
+ });
+});
+
 const cast=byId('cast');
-for(let n=2;n<=10;n++){
+// Preview tiers for the nine vacant spots, in display order.
+const pendingTiers=['SR','SR','SR','SSR','SR','SSR','SR','SSR','SR'];
+pendingTiers.forEach((tier,index)=>{
+ const n=index+2;
  const slot=document.createElement('li');
  slot.className='profile awaiting';
- slot.setAttribute('aria-label','第'+n+'位成员，待公布');
+ slot.dataset.tier=tier;
+ slot.setAttribute('aria-label','第'+n+'位成员，'+tier+'，待公布');
  slot.innerHTML='<span class="portrait" aria-hidden="true">?</span><span class="slot" aria-hidden="true">7SE <i>✦</i> '+String(n).padStart(2,'0')+'</span>';
  cast.append(slot);
-}
+});
+cast.querySelectorAll('[data-tier]').forEach(profile=>{
+ const badge=document.createElement('span');
+ const star=profile.dataset.tier==='SSR';
+ badge.className='rank '+(star?'rose':'silver');
+ badge.innerHTML='<svg aria-hidden="true"><use href="'+(star?'#heart':'#glimmer')+'"/></svg>';
+ badge.append(profile.dataset.tier);
+ profile.prepend(badge);
+});
 
 // The voice clip is only fetched on user input.
 const levels=[6,11,7,15,22,11,19,8,14,18,10,6,12,16,8,11,5];
