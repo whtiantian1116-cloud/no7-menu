@@ -7,7 +7,7 @@ const menus=[
 escort,
 ['重生之满级大佬重回新手村','护航猛攻单','max-level.webp',"普坝三局取最高击杀 · 每人头加200W"],
 ['绝对清图单','护航猛攻单','clear-map.webp',"277R 起 · 清完图再撤"],
-['唐王骰子','趣味单','dice.webp',"288R 摇一次 · 点数决定任务"],
+null, // Retired entry. Preserve the indices of saved posters.
 ['左轮一响，黄金万两','趣味单','revolver.webp',"327R 起 · 带出左轮攒分"],
 ['百格红大挑战','趣味单','hundred-red.webp',"367R 起 · 带出50格或100格红"],
 ['神偷沙色','趣味单','sand.webp',"377R 起 · 巴别塔带出沙色保险"],
@@ -52,7 +52,7 @@ function getPopularity(index){
 }
 const newPosters=['rescue.webp','space-blind-box.webp'];
 const funStartingPrices={
- 'rescue.webp':247,'space-blind-box.webp':298,'dice.webp':288,'revolver.webp':327,
+ 'rescue.webp':247,'space-blind-box.webp':298,'revolver.webp':327,
  'hundred-red.webp':367,'sand.webp':377,'billion.webp':477,'gold-miner.webp':477,
  'step.webp':577,'ten-million.webp':377,'blackhole.webp':677,'escape.webp':777,
  'giant.webp':887,'one-life.webp':1377
@@ -79,7 +79,6 @@ function movePoster(offset){
 const mobileMenuView=window.matchMedia('(max-width: 600px)');
 const mobilePriceOverrides={
  'hourly.webp':'67R／小时起',
- 'dice.webp':'288R／次',
  'max-level.webp':'498R',
  's12-3x3.webp':'67R／小时起'
 };
@@ -87,7 +86,7 @@ function mobileCardDetails(menu,delisted){
  const [first,...rest]=menu[3].split(' · ');
  const price=first.match(/^\d+R(?: 起)?/)?.[0];
  const summary=rest.length&&price
-   ? [first.replace(/^\d+R(?: 起| 摇一次)?\s*/,''),...rest].filter(Boolean).join(' · ')
+   ? [first.replace(/^\d+R(?: 起)?\s*/,''),...rest].filter(Boolean).join(' · ')
    : menu[3];
  return {summary,price:delisted?'已下架':mobilePriceOverrides[menu[2]]??price??'查看价目'};
 }
