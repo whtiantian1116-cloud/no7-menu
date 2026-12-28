@@ -73,6 +73,7 @@ const menuGroups=categoryGroups.map(group=>{
  if(group.key==='趣味单'){
    entries.sort((a,b)=>Number(b.m===tailKing)-Number(a.m===tailKing)
      || Number(newPosters.includes(b.m[2]))-Number(newPosters.includes(a.m[2]))
+     || Number(b.m===journey)-Number(a.m===journey)
      || (funStartingPrices[a.m[2]]??Infinity)-(funStartingPrices[b.m[2]]??Infinity));
  }
  return {...group,entries};
