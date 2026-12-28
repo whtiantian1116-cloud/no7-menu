@@ -2,6 +2,7 @@ const escort=['机密护航单','护航猛攻单','classified-escort.webp',"117R
 const hunt=['赏金猎人大会','护航猛攻单','bounty-hunters.webp','527R 起 · 带出狗牌，结算赏金'];
 const tailKing=['尾数之王','趣味单','tail-king.webp','187R 起 · 三人尾数相加，个位定保底倍率'];
 const oneMore=['再来一瓶','趣味单','one-more-bottle.webp','327R 保1577W · 撤离命中指定红，连中就连打'];
+const journey=['环太平洋之柒游记','趣味单','qiyouji.webp','488R 起 · 挑战不同复活点，撤离超777W才算'];
 const menus=[
 ['限时·夺取大红砖','限时单','limited-redbrick.webp',"带出大红砖 · 1／2／3 块任选"],
 ['柒号社·小时陪玩单','护航猛攻单','hourly.webp',"按小时约陪 · 娱乐或技术陪"],
@@ -18,7 +19,7 @@ null, // Retired entry. Preserve the indices of saved posters.
 ['板板步步高升','趣味单','step.webp',"577R 起 · 每次计入都得比上局高"],
 ['千万以上','趣味单','ten-million.webp',"377R 起 · 单局只算超千万的部分"],
 ['航天黑洞','趣味单','blackhole.webp',"677R 起 · 不走黑洞撤离"],
-['逃学威龙（经典环太平洋）','趣味单','escape.webp',"777R 起 · 航天从不同点撤离"],
+null, // Retired entry. Keep saved poster indices stable.
 ['超级·小小巨人','趣味单','giant.webp',"887R 起 · 出红掉血，撤离收益回血"],
 ['真·一命通关','趣味单','one-life.webp',"1377R 起 · 按路线闯关，失败可能回起点"],
 ['S12赛季·微光 3×3价目表','3×3专区','s12-3x3.webp',"3×3 代做或陪做 · 可选陪玩等级"],
@@ -27,7 +28,7 @@ null, // Retired entry. Preserve the indices of saved posters.
 ['重返绝密','护航猛攻单','return-to-classified-327.webp',"327R 保1677W · 绝密失败回机密，机密带出全送"],
 ['决战·纵横巅峰 2.0','限时单','limited-peak-rank-v2.webp',"50R 起 · 段位陪玩冲分 · 包主教段位 999R"],
 null, // Keep retired positions out of the catalogue without remapping browser history.
-hunt,tailKing,oneMore
+hunt,tailKing,oneMore,journey
 ];const $=id=>document.getElementById(id);let current=0,vipMode=false;
 
 const categoryGroups=[
@@ -59,7 +60,7 @@ const funStartingPrices={
  'tail-king.webp':187,'one-more-bottle.webp':327,
  'rescue.webp':247,'space-blind-box.webp':298,'revolver.webp':327,
  'hundred-red.webp':367,'sand.webp':377,'billion.webp':477,'gold-miner.webp':477,
- 'step.webp':577,'ten-million.webp':377,'blackhole.webp':677,'escape.webp':777,
+ 'step.webp':577,'ten-million.webp':377,'blackhole.webp':677,[journey[2]]:488,
  'giant.webp':887,'one-life.webp':1377
 };
 const menuGroups=categoryGroups.map(group=>{
@@ -97,6 +98,7 @@ function mobileCardDetails(menu,delisted){
  return {summary,price:delisted?'已下架':mobilePriceOverrides[menu[2]]??price??'查看价目'};
 }
 function stamps(m){
+ if(m===journey)return '<span class="classic-badge"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3 15h20a6 6 0 1 0-6-8 5 5 0 0 0-10 1 3 3 0 0 0 1 6h6a3 3 0 1 0-3-3M1 18h16m4-8a2 2 0 0 1 4 0"/></svg>经典玩法</span>';
  if(m===tailKing)return '<span class="new-badge"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M4 14 1 4l6 4 5-7 5 7 6-4-3 10Z"/><path d="M4 16h16v2.6H4Z"/></svg>主推<span>上新</span></span>';
  if(m===hunt)return '<span class="hunt-badge"><svg aria-hidden="true"><use href="#hunt-tags"/></svg>主播小将联名</span>';
  if(m[2]==='return-to-classified-327.webp'){
@@ -134,7 +136,7 @@ function cardMarkup(m,i){
    : summary;
  const rate=price.replace(/^(\d+)(R)(.*)$/,'<span class="amount">$1</span><i>$2</i><small>$3</small>');
  const title=m[0].replace(/ (\d+\.\d+)$/,' <span class="rank-version">$1</span>').replace('重生之满级大佬','重生之满级大佬<wbr>').replace('（','<wbr>（').replace('3×3价目表','<wbr>3×3价目表');
- const promo=m===tailKing?'主推上新，':newPosters.includes(m[2])?'上新，':'';
+ const promo=m===journey?'经典玩法，':m===tailKing?'主推上新，':newPosters.includes(m[2])?'上新，':'';
  const posterTitle=promo+m[0]+(off?'，已下架':'，'+price+'，'+summary+'，查看完整海报');
  return `<button class="card ${off?'revision-card':''} ${m===escort?'jiang-card':''} ${m[2]==='limited-peak-rank-v2.webp'?'royal-card':''}" ${off?'disabled':''} data-i="${i}" data-poster="${m[2]}" aria-label="${posterTitle}">
    <span class="card-pic">
@@ -644,6 +646,7 @@ function openPoster(index){
  const item=menus[current];
  const kicker=item===hunt?huntCredit:item===tailKing?'趣味单主推  /  上新':'MISSION  '+String(posterOrder.indexOf(index)+1).padStart(2,'0')+' / '+posterOrder.length;
  let summary=item[3];
+ if(item===journey)summary='环航天 499R 起 · 环巴克什 488R 起 · 环潮汐监狱 498R 起。从不同复活点出发，成功撤离且单局撤离金额大于 777W，才计入有效撤离点。';
  if(item===tailKing)summary='187R 起 · 成功撤离后，三人带出价值的尾数相加，取个位。个位是 0–2、3–6、7–9 时，板板带出的物资分别按 1.2 倍、1 倍、0.5 倍计入保底。';
  if(item===oneMore)summary='327R 保1577W · 开局前选定5个红。成功撤离时，板板或打手命中指定红就再打一把，同局最多加一把。保底打满也能连中连打。';
  fillPoster(item[0],summary,img(item),kicker);

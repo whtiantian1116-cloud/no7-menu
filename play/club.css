@@ -1098,6 +1098,13 @@ body{overflow-x:clip}
  font-style:normal;color:#ffe899;background:#14285e;border-radius:3px;padding:.24em .44em
 }
 .card[data-poster="tail-king.webp"] .card-name{color:#fff3cc}
+.card[data-poster="qiyouji.webp"]{--tone:#ffda8a;--rgb:255,205,111;--deep:#103858}
+.card .classic-badge{
+ color:#fff4cd;background:linear-gradient(118deg,#8b1915,#ba3222 55%,#8b1b16);
+ border:1px solid #ffdc8a;outline:1px solid #ffdb886b;outline-offset:-4px;
+ text-shadow:0 1px 2px #671705
+}
+.classic-badge svg{width:1.65em;height:1.15em;color:#ffde8a;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .card[data-poster="one-more-bottle.webp"]{--tone:#84e5d6;--rgb:91,222,212;--deep:#153638}
 .menu-cards .soon-card:disabled{
  filter:grayscale(1);background:#1e1e22;border-color:#ffffff38;
