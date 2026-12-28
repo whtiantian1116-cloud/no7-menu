@@ -1,7 +1,7 @@
 const escort=['机密护航单','护航猛攻单','classified-escort.webp',"117R 保1077W · 包过点卡和金红卡"];
 const hunt=['赏金猎人大会','护航猛攻单','bounty-hunters.webp','527R 起 · 带出狗牌，结算赏金'];
 const tailKing=['尾数之王','趣味单','tail-king.webp','187R 起 · 三人尾数相加，个位定保底倍率'];
-const oneMore=['再来一瓶','趣味单','one-more-bottle.webp','327R 保1577W · 撤离命中指定红，连中就连打'];
+const oneMore=['再来一瓶','趣味单','one-more-bottle.webp','327R 保1577W · 指定红首次命中，成功撤离加一局'];
 const journey=['环太平洋之柒游记','趣味单','qiyouji.webp','488R 起 · 挑战不同复活点，撤离超777W才算'];
 const menus=[
 ['限时·夺取大红砖','限时单','limited-redbrick.webp',"带出大红砖 · 1／2／3 块任选"],
@@ -38,10 +38,10 @@ const categoryGroups=[
  {name:'3×3专区',key:'3×3专区',id:'three-missions',number:'04',en:'3×3 SPECIAL',desc:'赛季任务 · 专项挑战',tone:'three',feature:false}
 ];
 const contact='微信公众号：柒号社电竞俱乐部\nKOOK：0000007';
-const imageVersions={'step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2',[escort[2]]:'00002612222','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'../assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:'');
-const thumb=m=>'thumb/'+m[2]+(m===escort?'?v='+imageVersions[m[2]]:'');
+const imageVersions={[oneMore[2]]:'00002612291','step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2',[escort[2]]:'00002612222','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'../assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:'');
+const thumb=m=>'thumb/'+m[2]+((m===escort||m===oneMore)?'?v='+imageVersions[m[2]]:'');
 const delistedPoster='limited-redbrick.webp';
-const comingSoon=new Set([oneMore]);
+const comingSoon=new Set();
 const playable=({m})=>m[2]!==delistedPoster&&!comingSoon.has(m);
 const featureCover=$('featureCover'),featureImage=$('featureImage');
 const huntCredit='柒号社电竞 × 主播小将 联合出品';
@@ -649,7 +649,7 @@ function openPoster(index){
  let summary=item[3];
  if(item===journey)summary='环航天 499R 起 · 环巴克什 488R 起 · 环潮汐监狱 498R 起。从不同复活点出发，成功撤离且单局撤离金额大于 777W，才计入有效撤离点。';
  if(item===tailKing)summary='187R 起 · 成功撤离后，三人带出价值的尾数相加，取个位。个位是 0–2、3–6、7–9 时，板板带出的物资分别按 1.2 倍、1 倍、0.5 倍计入保底。';
- if(item===oneMore)summary='327R 保1577W · 开局前选定5个红。成功撤离时，板板或打手命中指定红就再打一把，同局最多加一把。保底打满也能连中连打。';
+ if(item===oneMore)summary='327R 保1577W · 开局前选定5个红（大小红不限），私信客服确认后不可更换。成功撤离后，板板或打手首次命中指定红就加一局，命中的红从名单划掉，重复不加局。同局最多加一局。保底完成、成功撤离且本局未命中剩余指定红，才算结单。';
  fillPoster(item[0],summary,img(item),kicker);
 }
 for(const [key,title,summary] of [['vip','试营业预存福利','分档预存 · 赠额、券和会员权益'],['naming','冠名定价','个人、管理群、KOOK · 三种冠名']]){
