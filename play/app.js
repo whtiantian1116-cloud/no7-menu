@@ -41,7 +41,7 @@ const contact='微信公众号：柒号社电竞俱乐部\nKOOK：0000007';
 const imageVersions={[oneMore[2]]:'00002612291','step.webp':'00002611213','max-level.webp':'20261120-webp-repaired-v2','ten-million.webp':'20261120-webp-repaired-v2',[escort[2]]:'00002612222','hourly.webp':'20261118-webp-repaired','clear-map.webp':'20261118-webp-repaired','limited-experience.webp':'20261118-experience-daily-limited'};const img=m=>'../assets/'+m[2]+(imageVersions[m[2]]?'?v='+imageVersions[m[2]]:'');
 const thumb=m=>'thumb/'+m[2]+((m===escort||m===oneMore)?'?v='+imageVersions[m[2]]:'');
 const delistedPoster='limited-redbrick.webp';
-const comingSoon=new Set();
+const comingSoon=new Set([oneMore]);
 const playable=({m})=>m[2]!==delistedPoster&&!comingSoon.has(m);
 const featureCover=$('featureCover'),featureImage=$('featureImage');
 const huntCredit='柒号社电竞 × 主播小将 联合出品';
