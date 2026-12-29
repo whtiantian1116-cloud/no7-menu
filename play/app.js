@@ -57,7 +57,7 @@ function getPopularity(index){
  for(let day=1;day<=days&&value<9999;day++)value+=10+(popularityHash(index+':'+day)%31);
  return Math.min(9999,value);
 }
-const newPosters=[tailKing[2],oneMore[2]];
+const newPosters=[tailKing[2],hextech[2],oneMore[2]];
 const funStartingPrices={
  'tail-king.webp':187,[hextech[2]]:299,'one-more-bottle.webp':327,
  'rescue.webp':247,'space-blind-box.webp':298,'revolver.webp':327,
@@ -102,7 +102,7 @@ function mobileCardDetails(menu,delisted){
  return {summary,price:delisted?'已下架':mobilePriceOverrides[menu[2]]??price??'查看价目'};
 }
 function stamps(m){
- if(m===hextech)return `<span class="hex-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 20 10 12 23 4 10Z M4 10h16 M12 1 9 10l3 13 3-13Z"/></svg>${hextechBadge}</span>`;
+ if(m===hextech)return `<span class="hex-badge"><span>上新</span> ${hextechBadge}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 20 10 12 23 4 10Z M4 10h16 M12 1 9 10l3 13 3-13Z"/></svg></span>`;
  if(m===journey)return '<span class="classic-badge"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M3 15h20a6 6 0 1 0-6-8 5 5 0 0 0-10 1 3 3 0 0 0 1 6h6a3 3 0 1 0-3-3M1 18h16m4-8a2 2 0 0 1 4 0"/></svg>经典玩法</span>';
  if(m===tailKing)return '<span class="new-badge"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M4 14 1 4l6 4 5-7 5 7 6-4-3 10Z"/><path d="M4 16h16v2.6H4Z"/></svg>主推<span>上新</span></span>';
  if(m===hunt)return '<span class="hunt-badge"><svg aria-hidden="true"><use href="#hunt-tags"/></svg>主播小将联名</span>';
@@ -141,7 +141,7 @@ function cardMarkup(m,i){
    : summary;
  const rate=price.replace(/^(\d+)(R)(.*)$/,'<span class="amount">$1</span><i>$2</i><small>$3</small>');
  const title=m[0].replace(/ (\d+\.\d+)$/,' <span class="rank-version">$1</span>').replace('重生之满级大佬','重生之满级大佬<wbr>').replace('（','<wbr>（').replace('3×3价目表','<wbr>3×3价目表');
- const promo=m===hextech?hextechBadge+'，':m===journey?'经典玩法，':m===tailKing?'主推上新，':newPosters.includes(m[2])?'上新，':'';
+ const promo=m===hextech?'上新 '+hextechBadge+'，':m===journey?'经典玩法，':m===tailKing?'主推上新，':newPosters.includes(m[2])?'上新，':'';
  const posterTitle=promo+m[0]+(off?'，已下架':'，'+price+'，'+summary+'，查看完整海报');
  return `<button class="card ${off?'revision-card':''} ${m===escort?'jiang-card':''} ${m[2]==='limited-peak-rank-v2.webp'?'royal-card':''}" ${off?'disabled':''} data-i="${i}" data-poster="${m[2]}" aria-label="${posterTitle}">
    <span class="card-pic">

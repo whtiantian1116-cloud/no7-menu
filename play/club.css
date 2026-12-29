@@ -137,7 +137,13 @@ h2 span{color:var(--pink)}
 .vip p,.steps-section p,footer p{color:var(--mute);margin-top:8px}
 .vip-image,.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
-.card [class$="-badge"]{display:inline-flex;align-items:center;gap:5px;position:absolute;top:-7px;left:-6px;padding:6px 13px;transform:rotate(-5deg);border-radius:6px;font-size:13px;line-height:1.25;font-weight:900;box-shadow:0 5px 14px #0b071555}
+/* All menu and deck badges share the same upper-left anchor and height. */
+.card [class$="-badge"]{
+ position:absolute;z-index:1;top:-1.45em;left:-3px;height:2em;
+ display:inline-flex;align-items:center;gap:.35em;padding:0 .78em;
+ font-size:13px;line-height:1.2;font-weight:900;white-space:nowrap;
+ border-radius:6px;box-shadow:0 4px 14px #12091155
+}
 .new-badge{color:#2e1520;background:linear-gradient(124deg,#fff4bb,#ffa660);font-style:italic}
 .new-badge span{font-size:.9em}
 .jiang-badge{background:linear-gradient(135deg,#ba8cd4,#6e448e 70%,#8454a8);color:#fff4f8;border:1px solid #f4ceff;border-radius:22px!important}
@@ -320,7 +326,6 @@ dialog[open]{animation:show .28s ease-out}
  .mobile-bar>*{flex:1;font-size:11px;font-weight:650;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:50px;line-height:1.2}
  .mobile-bar svg{width:21px;height:21px;stroke-width:1.7}
  #mobileContact,.mobile-bar>*:active{color:var(--pink)}
- .card [class$="-badge"]{font-size:clamp(10px,2.5vw,13px);gap:3px;top:-5px;left:-4px;padding:4px 7px}
  .popularity-note{font-size:11px;line-height:1.7;padding:18px 3px 0}
  .vip,.steps-section{margin-top:38px;padding-top:32px}
  .vip{padding-bottom:0;gap:16px}
@@ -642,7 +647,7 @@ body{overflow-x:clip}
 .menu-category-head .deck-launch{margin-left:auto;gap:0;color:var(--paper)}
 .menu-category-head .deck-launch svg{margin-right:8px;color:var(--tone)}
 .menu-category-head .deck-launch:hover,.menu-category-head .deck-launch:hover svg{color:#18131d}
-.menu-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--gutter) + 7px) var(--gutter)}
+.menu-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(27px, var(--gutter) + 7px) var(--gutter)}
 .card{
  position:relative;min-width:0;padding:0;text-align:left;display:flex;flex-direction:column;
  isolation:isolate;border:1px solid rgba(var(--rgb),.2);border-radius:18px;
@@ -666,7 +671,6 @@ body{overflow-x:clip}
 .card-popularity small{font:11px/1 var(--type);color:#c4bdca}
 .card-arrow{border-radius:50%;border:1px solid rgba(var(--rgb),.48);color:var(--tone);justify-content:center;aspect-ratio:1;width:34px;transition:background .32s,transform .32s var(--ease),color .3s}
 .card-arrow svg{width:51%;height:51%;stroke-width:2.4}
-.card [class$="-badge"]{z-index:1;top:-6px;left:-5px;box-shadow:0 4px 14px #12091155}
 .card:disabled .card-pic{mask-image:linear-gradient(#000 64%,transparent)}
 .card .revision-ribbon{background:#0f0b159c;padding-bottom:16%}
 #three-missions .menu-cards{grid-template-columns:1fr}
@@ -712,7 +716,7 @@ body{overflow-x:clip}
  .rail img{width:clamp(19px,5.3vw,29px)}
  .rail button{gap:3px}
  .menu-category-section{padding:24px 0 32px}
- .menu-category-head{gap:9px;margin:0 0 19px}
+ .menu-category-head{gap:9px;margin:0 0 clamp(20px,4.5vw,25px)}
  .symbol-disc{width:clamp(53px,15vw,84px);margin-left:0}
  .heading{gap:6px}
  .category-kicker{font-size:10px;letter-spacing:.14em}
@@ -721,7 +725,7 @@ body{overflow-x:clip}
  .menu-category-head .deck-launch{padding:9px 13px;font-size:12px}
  .menu-category-head .deck-launch span{display:none}
  .menu-category-head .deck-launch svg{margin-right:5px}
- .menu-cards{gap:14px 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .menu-cards{gap:clamp(20px,4.5vw,25px) 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
  .menu-cards .card{border-radius:13px}
  .menu-cards .card-pic{aspect-ratio:1.41;border-radius:12px 12px 0 0}
  .menu-cards .card-main{padding:0 6% 6.2%;margin-top:-6.3%}
@@ -734,7 +738,7 @@ body{overflow-x:clip}
  .menu-cards .card-popularity{font-size:14px;gap:3px}
  .menu-cards .card-popularity svg{width:11px;height:13px}
  .menu-cards .card-arrow{display:none}
- .menu-cards .card [class$="-badge"]{top:-5px;left:-3px;letter-spacing:0;font-size:clamp(10px,2.45vw,13px)}
+ .menu-cards .card [class$="-badge"]{letter-spacing:0;font-size:clamp(10px,2.45vw,13px)}
  #three-missions .card-pic{width:43%;aspect-ratio:1.04}
  #three-missions .card-main{padding:4% 4% 4% 1%}
  #three-missions .card-name{font-size:clamp(16px,4.3vw,24px)}
@@ -744,7 +748,7 @@ body{overflow-x:clip}
 @media(max-width:365px){
  .rail img{display:none}
  .rail{justify-content:space-around}
- .menu-cards{gap:12px 8px}
+ .menu-cards{column-gap:8px}
  .menu-cards .card-main{padding-inline:7px}
  .menu-cards .card-name{font-size:15px}
  .menu-cards .card-bottom{gap:2px}
@@ -815,7 +819,6 @@ body{overflow-x:clip}
  #fan .card-pic{aspect-ratio:1.44}
  #fan .card-arrow{width:30px}
  #fan .card-popularity{font-size:15px}
- #fan .card [class$="-badge"]{font-size:13px;padding:6px 12px;top:-6px}
  .deck-controls{gap:19px}
  .deck-controls button{width:43px}
  .deck-footer p{font-size:12px}
@@ -841,7 +844,7 @@ body{overflow-x:clip}
  #fan .card-price .amount{font-size:19px}
  #fan .card-price{font-size:11px}
  #fan .card-popularity{font-size:11px}
- #fan .card [class$="-badge"]{font-size:10px;padding:3px 6px}
+ #fan .card [class$="-badge"]{font-size:10px}
  .deck-controls button{width:34px}
  .deck-meter{font-size:15px}
  #currentCard{font-size:18px}
@@ -858,8 +861,6 @@ body{overflow-x:clip}
 #fan .playing-card:before{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;z-index:2;opacity:0;border:1px solid var(--shine-color);box-shadow:inset 0 0 19px rgba(var(--rgb),.19)}
 #fan .face-up:before{opacity:.76}
 #fan .face-up .card-pic:after{background:linear-gradient(120deg,transparent 23%,#ffffff56 43%,transparent 60%);animation:glide .75s var(--ease) both}
-#fan .card [class$="-badge"]{top:-8px}
-#season-missions .card .royal-badge{top:-9px}
 .card .drop-badge{
  color:#fff6da;border:1px solid #ffca94;background:linear-gradient(117deg,#9b1831,#d33438 53%,#94112a);
  box-shadow:inset 0 0 0 2px #85132a77,0 4px 12px #33000e77;letter-spacing:.05em
@@ -1074,15 +1075,12 @@ body{overflow-x:clip}
 .card[data-poster="bounty-hunters.webp"]{--tone:#d8ccff;--deep:#282236;--rgb:185,163,247}
 .card[data-poster="bounty-hunters.webp"] .card-pic img{object-position:50% 0}
 :is(#assault-missions,#fan) .card .hunt-badge{
- left:auto;right:-4px;color:#1e172f;border:1px solid #f6f3ff;border-radius:4px;transform:rotate(3deg);gap:.25em;
+ color:#1e172f;border:1px solid #f6f3ff;border-radius:4px;gap:.25em;
  background:linear-gradient(119deg,#b9a8dc 0%,#f6f3ff 48%,#d4c7f4 80%,#c5b0f2);text-shadow:0 1px 1px #fff9
 }
 .hunt-badge svg{width:1.55em;height:1.55em;margin:-.2em 0 -.2em -.3em}
-/* New fun missions. Leave the original logo at the left of each poster clear. */
 :is(#fun-missions,#fan) .card .new-badge{
- left:auto;right:-4px;top:-7px;transform:rotate(4deg);gap:.35em;
- font-weight:900;white-space:nowrap;border:1px solid #fff3c2;
- padding:.38em .72em;box-shadow:0 4px 12px #1b133652
+ border:1px solid #fff3c2;box-shadow:0 4px 12px #1b133652
 }
 .card[data-poster="tail-king.webp"]{
  --tone:#ffdc69;--rgb:255,214,96;--deep:#122657;--shine-color:#fff3b5;
@@ -1090,21 +1088,22 @@ body{overflow-x:clip}
  box-shadow:0 6px 26px #16245c7a,0 0 14px #ffce501c
 }
 :is(#fun-missions,#fan) .card[data-poster="tail-king.webp"] .new-badge{
- padding:.2em .24em .2em .55em;background:linear-gradient(116deg,#ffce48,#fff3aa 45%,#ffd149 82%);
+ padding:0 .24em 0 .55em;background:linear-gradient(116deg,#ffce48,#fff3aa 45%,#ffd149 82%);
  color:#101e4e;border-color:#fff6c0
 }
 .new-badge svg{width:1.35em;height:1.25em;fill:currentColor;stroke:none}
 .card[data-poster="tail-king.webp"] .new-badge span{
- font-style:normal;color:#ffe899;background:#14285e;border-radius:3px;padding:.24em .44em
+ font-style:normal;color:#ffe899;background:#14285e;border-radius:3px;padding:.22em .44em
 }
 .card[data-poster="tail-king.webp"] .card-name{color:#fff3cc}
 .card[data-poster="hextech-brawl.webp"]{--tone:#90deff;--rgb:109,195,255;--deep:#11295b;--shine-color:#ffdfa0}
 :is(#fun-missions,#fan) .card .hex-badge{
- top:-1.45em;left:-3px;transform:rotate(-2deg);gap:.3em;padding:.25em .65em .25em .4em;
+ padding:0 .4em 0 .24em;
  color:#fff0c4;white-space:nowrap;border:1px solid #ffd47f;
  background:linear-gradient(115deg,#102451,#2153a4 52%,#122660);
  box-shadow:inset 0 0 0 2px #0d214dcc,0 3px 9px #08133066
 }
+.hex-badge span{font-size:.9em;color:#122660;background:linear-gradient(115deg,#fff2b4,#ffce64);border-radius:3px;padding:.22em .44em}
 .hex-badge svg{color:#b4f4ff;fill:#4a9de9;stroke-width:1.6}
 .card[data-poster="qiyouji.webp"]{--tone:#ffda8a;--rgb:255,205,111;--deep:#103858}
 .card .classic-badge{
