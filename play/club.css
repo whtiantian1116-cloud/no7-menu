@@ -137,12 +137,13 @@ h2 span{color:var(--pink)}
 .vip p,.steps-section p,footer p{color:var(--mute);margin-top:8px}
 .vip-image,.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
-/* All menu and deck badges share the same upper-left anchor and height. */
+/* Pivot at the same distance from the left edge, even on longer labels. */
 .card [class$="-badge"]{
  position:absolute;z-index:1;top:-1.45em;left:-3px;height:2em;
+ transform-origin:3.5em center;transform:rotate(-5deg);
  display:inline-flex;align-items:center;gap:.35em;padding:0 .78em;
  font-size:13px;line-height:1.2;font-weight:900;white-space:nowrap;
- border-radius:6px;box-shadow:0 4px 14px #12091155
+ border-radius:.6em;box-shadow:0 4px 14px #12091155
 }
 .new-badge{color:#2e1520;background:linear-gradient(124deg,#fff4bb,#ffa660);font-style:italic}
 .new-badge span{font-size:.9em}
@@ -647,7 +648,7 @@ body{overflow-x:clip}
 .menu-category-head .deck-launch{margin-left:auto;gap:0;color:var(--paper)}
 .menu-category-head .deck-launch svg{margin-right:8px;color:var(--tone)}
 .menu-category-head .deck-launch:hover,.menu-category-head .deck-launch:hover svg{color:#18131d}
-.menu-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:max(27px, var(--gutter) + 7px) var(--gutter)}
+.menu-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px var(--gutter)}
 .card{
  position:relative;min-width:0;padding:0;text-align:left;display:flex;flex-direction:column;
  isolation:isolate;border:1px solid rgba(var(--rgb),.2);border-radius:18px;
@@ -716,7 +717,7 @@ body{overflow-x:clip}
  .rail img{width:clamp(19px,5.3vw,29px)}
  .rail button{gap:3px}
  .menu-category-section{padding:24px 0 32px}
- .menu-category-head{gap:9px;margin:0 0 clamp(20px,4.5vw,25px)}
+ .menu-category-head{gap:9px;margin:0 0 clamp(24px,5.8vw,31px)}
  .symbol-disc{width:clamp(53px,15vw,84px);margin-left:0}
  .heading{gap:6px}
  .category-kicker{font-size:10px;letter-spacing:.14em}
@@ -725,7 +726,7 @@ body{overflow-x:clip}
  .menu-category-head .deck-launch{padding:9px 13px;font-size:12px}
  .menu-category-head .deck-launch span{display:none}
  .menu-category-head .deck-launch svg{margin-right:5px}
- .menu-cards{gap:clamp(20px,4.5vw,25px) 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .menu-cards{gap:clamp(24px,5.8vw,31px) 10px;grid-template-columns:repeat(2,minmax(0,1fr))}
  .menu-cards .card{border-radius:13px}
  .menu-cards .card-pic{aspect-ratio:1.41;border-radius:12px 12px 0 0}
  .menu-cards .card-main{padding:0 6% 6.2%;margin-top:-6.3%}
@@ -1075,7 +1076,7 @@ body{overflow-x:clip}
 .card[data-poster="bounty-hunters.webp"]{--tone:#d8ccff;--deep:#282236;--rgb:185,163,247}
 .card[data-poster="bounty-hunters.webp"] .card-pic img{object-position:50% 0}
 :is(#assault-missions,#fan) .card .hunt-badge{
- color:#1e172f;border:1px solid #f6f3ff;border-radius:4px;gap:.25em;
+ color:#1e172f;border:1px solid #f6f3ff;gap:.25em;
  background:linear-gradient(119deg,#b9a8dc 0%,#f6f3ff 48%,#d4c7f4 80%,#c5b0f2);text-shadow:0 1px 1px #fff9
 }
 .hunt-badge svg{width:1.55em;height:1.55em;margin:-.2em 0 -.2em -.3em}
