@@ -1098,6 +1098,14 @@ body{overflow-x:clip}
  font-style:normal;color:#ffe899;background:#14285e;border-radius:3px;padding:.24em .44em
 }
 .card[data-poster="tail-king.webp"] .card-name{color:#fff3cc}
+.card[data-poster="hextech-brawl.webp"]{--tone:#90deff;--rgb:109,195,255;--deep:#11295b;--shine-color:#ffdfa0}
+:is(#fun-missions,#fan) .card .hex-badge{
+ top:-1.45em;left:-3px;transform:rotate(-2deg);gap:.3em;padding:.25em .65em .25em .4em;
+ color:#fff0c4;white-space:nowrap;border:1px solid #ffd47f;
+ background:linear-gradient(115deg,#102451,#2153a4 52%,#122660);
+ box-shadow:inset 0 0 0 2px #0d214dcc,0 3px 9px #08133066
+}
+.hex-badge svg{color:#b4f4ff;fill:#4a9de9;stroke-width:1.6}
 .card[data-poster="qiyouji.webp"]{--tone:#ffda8a;--rgb:255,205,111;--deep:#103858}
 .card .classic-badge{
  color:#fff4cd;background:linear-gradient(118deg,#8b1915,#ba3222 55%,#8b1b16);
