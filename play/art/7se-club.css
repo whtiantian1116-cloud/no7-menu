@@ -24,11 +24,13 @@ svg{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.8;stroke-linec
 .action{background:#361329;color:white;border-radius:40px;font-weight:750;letter-spacing:.02em}
 .action:active,nav a:active,nav button:active{transform:scale(.96)}
 /* The collector's edition */
-.hero{position:relative;isolation:isolate;color:#100c0e;overflow:hidden;background:
- linear-gradient(122deg,transparent 17%,#fff7 20%,#fff2 22%,transparent 25%),
- linear-gradient(32deg,transparent 63%,#fff4 66%,#def5ff4d 67%,transparent 71%),
- radial-gradient(ellipse at 25% 28%,#fffbf7,#fbebee 60%,#f7e4eb);border-bottom:1px solid #ead7dd}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.135;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 172 172' width='172' height='172' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.59' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.95' d='M0 0h172v172H0z'/%3E%3C/svg%3E")}
+.hero{position:relative;isolation:isolate;color:#100c0e;overflow:hidden;
+ background:#fae7ec url(7se-satin.webp) center/cover no-repeat;
+ border-bottom:1px solid #ead7dd}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgb(255 250 249 / 28%)}
+@media(max-width:760px){
+ .hero{background-position:22% center}
+}
 nav.wrap{position:absolute;left:0;right:0;z-index:2;top:clamp(10px,1.1vw,20px);display:flex;justify-content:space-between}
 nav a,nav button{min-height:44px;gap:.46em;font-size:clamp(14px,1.17vw,18px);font-weight:700}
 nav svg{width:1.42em;height:1.42em}
