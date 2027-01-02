@@ -653,7 +653,7 @@ function openPoster(index){
  let summary=item[3];
  if(item===hextech)summary='体验版 299R／1局 · 标准版 599R／2局 · 至臻版 899R／3局。两名陪陪和板板先打海克斯大乱斗，板板的击杀总数 × 100W，就是回三角洲后要打够的保底。';
  if(item===journey)summary='环航天 499R 起 · 环巴克什 488R 起 · 环潮汐监狱 498R 起。从不同复活点出发，成功撤离且单局撤离金额大于 777W，才计入有效撤离点。';
- if(item===tailKing)summary='187R 起 · 成功撤离后，三人带出价值的尾数相加，取个位。个位是 0–2、3–6、7–9 时，板板带出的物资分别按 1.2 倍、1 倍、0.5 倍计入保底。';
+ if(item===tailKing)summary='187R 起 · 成功撤离后，三人带出价值的尾数相加，取个位。个位是 0–2、3–6、7–9 时，板板带出的物资分别按 1.2 倍、1 倍、0.5 倍计入保底。比如个位是 7–9，板板到手 1000W，保底只记 500W，没打满就接着吃！';
  if(item===oneMore)summary='327R 保1577W · 开局前选定5个红（大小红不限），私信客服确认后不可更换。成功撤离后，板板或打手首次命中指定红就加一局，命中的红从名单划掉，重复不加局。同局最多加一局。保底完成、成功撤离且本局未命中剩余指定红，才算结单。';
  fillPoster(item[0],summary,img(item),kicker);
 }
@@ -679,10 +679,13 @@ function openOrder(){
 $('readerOrder').onclick=$('contactCopy').onclick=$('mobileContact').onclick=$('posterCopy').onclick=openOrder;
 // Illustrate how the team’s last digit affects the customer's credited amount.
 const rateKeys=featureCover.querySelectorAll('[data-rate]');
-for(const key of rateKeys)key.onclick=()=>{
+function showRate(key){
  for(const item of rateKeys)item.setAttribute('aria-pressed',String(item===key));
- $('kingTotal').textContent=1000*Number(key.dataset.rate)+'W';
-};
+ const rate=Number(key.dataset.rate);
+ $('kingLabel').textContent=rate===0.5?'保底只记':'保底计入';
+ $('kingTotal').textContent=1000*rate+'W';
+}
+for(const key of rateKeys)key.onclick=()=>showRate(key);
 const kingPoster=$('kingPoster'),kingPrint=$('kingPrint'),kingReader=kingPrint.parentElement;
 function setKingZoom(zoom,event){
  const old=kingPrint.getBoundingClientRect();
@@ -720,7 +723,10 @@ $('kingClose').onclick=closeKingPoster;
 kingPoster.oncancel=e=>{e.preventDefault();closeKingPoster()};
 kingReader.onclick=e=>{if(e.target===kingReader)closeKingPoster()};
 $('featureArt').onclick=$('featureView').onclick=openKingPoster;
-$('featureReplay').onclick=()=>featureCover.showModal();
+$('featureReplay').onclick=()=>{
+ showRate(featureCover.querySelector('[data-rate="0.5"]'));
+ featureCover.showModal();
+};
 function leaveCover(){
  featureCover.close();
  if(!hasRead)openRules();

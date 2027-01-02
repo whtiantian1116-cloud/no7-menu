@@ -978,6 +978,12 @@ body{overflow-x:clip}
  box-shadow:0 .25em 0 #478add,0 .4em 0 #061c65,0 .55em .7em #00145d55,inset 0 -3px 2px #72b5ff80;
  transition:transform .18s
 }
+.king-keys [data-rate="0.5"]{position:relative}
+.king-keys svg{
+ position:absolute;right:-.45em;top:-.95em;width:1.75em;height:1.5em;transform:rotate(17deg);
+ fill:#ffd434;stroke:#fff4bf;stroke-width:1.4;filter:drop-shadow(0 2px 0 #b85a08) drop-shadow(0 2px 2px #041d6588)
+}
+.king-keys svg path:last-child{stroke:#ffda36;stroke-width:3}
 .king-keys b{font:700 1.78em/1 var(--sports);transform:skew(-6deg);letter-spacing:-.035em}
 .king-keys button[aria-pressed=true]{
  transform:translateY(3px);color:#482200;background:linear-gradient(#fff29a,#ffd600 80%);border-color:#fff6b5;
@@ -985,7 +991,9 @@ body{overflow-x:clip}
 }
 .king-result{display:flex;align-items:center;gap:.3em;font-size:clamp(13px,calc(1.12 * var(--u)),21px);font-weight:650}
 .king-result span{margin-right:.3em;font-size:.78em;letter-spacing:.08em;border-radius:4px;color:#e8f5ff;border:1px solid #e1faff88;padding:0 .42em}
-#kingTotal{color:#ffdf5b;font:700 1.32em/1.2 var(--sports)}
+#kingCredit{white-space:nowrap;font-weight:850}
+#kingLabel{font-style:normal}
+#kingTotal{color:#ffe454;font:700 1.5em/1.1 var(--sports)}
 .feature-actions{margin-top:7%;gap:6%;align-items:center}
 .feature-actions button{
  display:flex;align-items:center;justify-content:center;gap:.65em;
