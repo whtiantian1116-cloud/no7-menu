@@ -25,10 +25,10 @@ svg{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.8;stroke-linec
 .action:active,nav a:active,nav button:active{transform:scale(.96)}
 
 /* The club poster */
-.hero{position:relative;isolation:isolate;color:#fff4fb;background:#210d21;overflow:hidden}
+.hero{position:relative;isolation:isolate;color:#fff4fb;background:#10090f;overflow:hidden}
 .panorama,.panorama:after{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.panorama img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:64% 42%;right:0;top:0}
-.panorama:after{content:"";z-index:0;background:linear-gradient(90deg,#1d0b219c,#260c216b 29%,transparent 54%),linear-gradient(0deg,#400c2b42,transparent 27%,transparent 84%,#1103164a)}
+.panorama img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:100% 12%;right:0;top:0}
+.panorama:after{content:"";z-index:0;background:linear-gradient(90deg,#10081170,#140811a1 28%,transparent 55%),linear-gradient(0deg,#0c06144d,transparent 24% 87%,#12081740)}
 nav.wrap{position:absolute;z-index:2;top:clamp(18px,2.2vw,34px);left:0;right:0;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:14px}
 nav a,nav button{height:40px;border-radius:30px;color:#fff4fd;border:1px solid #ffffff65;padding:0 17px;backdrop-filter:blur(16px);background:#2b102963;text-shadow:0 1px 5px #220c20a6}
 nav svg{width:18px;height:18px}
@@ -58,7 +58,7 @@ h1{display:flex;flex-direction:column;align-items:flex-start;margin-left:-.025em
 .hand-cards i:last-child{transform:translateY(-9%)}
 .hand-cards:after{content:"";position:absolute;width:18px;aspect-ratio:1;right:1%;top:-9%;background:white;
  clip-path:polygon(50% 0,59% 38%,100% 50%,59% 61%,50% 100%,40% 61%,0 50%,40% 38%)}
-.listen{height:48px;font-size:15px;gap:8px;padding:0 13px;color:#ffe5f2;border:1px solid #ffdaeb66;background:#1d061f4d}
+.listen{height:48px;backdrop-filter:blur(10px);font-size:15px;gap:8px;padding:0 13px;color:#ffe5f2;border:1px solid #ffdaeb66;background:#180b1bd1}
 .listen svg{color:#ffb4d7}
 .listen .down{width:14px}
 @media(prefers-reduced-motion:no-preference){
@@ -80,7 +80,7 @@ h1{display:flex;flex-direction:column;align-items:flex-start;margin-left:-.025em
 }
 .shimmer svg{position:absolute;top:23%;left:38%;width:24px;height:24px;color:white;filter:drop-shadow(0 0 7px #ff79b4)}
 .shimmer svg:nth-child(2){top:75%;left:48%;width:17px;animation-delay:-2s}
-.shimmer svg:nth-child(3){top:44%;left:94%;width:26px;animation-delay:-1s}
+.shimmer svg:nth-child(3){top:49%;left:57%;width:21px;animation-delay:-1s}
 .shimmer{pointer-events:none}
 
 /* Pricing */
@@ -195,7 +195,7 @@ footer p{text-wrap:balance}
 @media(max-width:1180px){
  :root{--gutter:4.5vw}
  .hero-body .games{width:40vw}
- .panorama:after{background:linear-gradient(90deg,#200e22c9 8%,#280a2488 34%,transparent 58%)}
+ .panorama:after{background:linear-gradient(90deg,#100810de 10%,#100810ad 35%,transparent 59%)}
  .cost{display:grid;grid-template-columns:auto auto;column-gap:3px;row-gap:5px}
  .cost span{grid-column:1/-1;font-size:13px}
  .rate>b{min-width:35%}
@@ -205,7 +205,7 @@ footer p{text-wrap:balance}
  .play-voice{padding:0 11px;gap:6px;min-width:0}
 }
 @media(max-width:950px){
- .panorama img{object-position:67% 40%}
+ .panorama img{object-position:100% 24%}
  .profile{min-height:140px}
  .identity{display:grid;grid-template-columns:auto 1fr}
  .identity h3{display:flex;align-items:center;gap:7px}
@@ -219,14 +219,14 @@ footer p{text-wrap:balance}
 }
 @media(max-width:760px){
  :root{--gutter:clamp(15px,4.8vw,30px);--gap:12px}
- .hero{background:linear-gradient(152deg,#200e21,#380e2d 68%,#1b0d20 100%)}
- .panorama{bottom:auto;height:clamp(270px,70vw,400px);mask-image:linear-gradient(black 0 66%,#000b 79%,transparent 100%)}
- .panorama img{object-position:94% 36%}
- .panorama:after{background:linear-gradient(#15081985,transparent 24% 60%,#280b2226)}
+ .hero{background:linear-gradient(155deg,#150d17,#1e0918 73%,#0e0911)}
+ .panorama{bottom:auto;height:clamp(270px,70vw,400px);mask-image:linear-gradient(black 0 63%,#0008 80%,transparent 100%)}
+ .panorama img{object-position:100% 10%}
+ .panorama:after{background:linear-gradient(#1004116b,transparent 27% 63%,#100910ae 83%,#100910)}
  nav.wrap{top:14px}
  nav a,nav button{height:36px;gap:7px;padding:0 13px;font-size:12px}
  nav svg{width:15px;height:15px}
- .hero-body{padding:clamp(207px,52vw,298px) 0 31px}
+ .hero-body{padding:clamp(216px,56vw,326px) 0 31px}
  h1{margin:0 0 16px;align-items:center;flex-direction:row;gap:4%;width:100%}
  .signature{width:38%;margin:0;filter:drop-shadow(0 1px 6px #360321ba)}
  .monogram{width:71%}
@@ -242,8 +242,8 @@ footer p{text-wrap:balance}
  .listen{font-size:clamp(13px,3.6vw,15px);height:44px;padding:0 6px;gap:5px}
  .listen .down{display:none}
  .shimmer svg{top:19%;left:8%;width:17px}
- .shimmer svg:nth-child(2){top:60%;left:92%}
- .shimmer svg:nth-child(3){top:88%;left:80%}
+ .shimmer svg:nth-child(2){top:44%;left:92%}
+ .shimmer svg:nth-child(3){top:30%;left:76%}
  .heading{font-size:25px;margin-bottom:16px}
  .rates{gap:10px}
  .flip{border-radius:17px}
