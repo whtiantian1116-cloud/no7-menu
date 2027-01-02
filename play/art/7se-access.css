@@ -1,15 +1,15 @@
 @font-face{font-family:Gate;src:url(7se-beta-title.woff2) format("woff2");font-weight:900;font-display:swap}
-:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#38192d;background:#21091e;-webkit-text-size-adjust:100%}
+:root{font:16px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#38192d;background:#fff1f4;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box}
 body,h1,p{margin:0}
-#gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;isolation:isolate;position:relative;overflow:hidden;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:radial-gradient(ellipse 50% 72% at 50% 32%,#bb398780,transparent),linear-gradient(135deg,#25142b,#1f0c1c)}
-#gate:before{content:"";position:absolute;inset:-80px;background:url(7se-wings.webp) center 45%/cover;filter:blur(48px);opacity:.28;z-index:-1}
-section{width:min(100%,438px);border-radius:28px;background:linear-gradient(#fff4fc,#fffafd 75%,#ffedf5);overflow:hidden;box-shadow:0 0 0 1px #ffd7ef5e,0 26px 98px #19041596;position:relative}
-.stage{position:relative;height:clamp(170px,28vh,235px);display:flex;align-items:center;justify-content:flex-end;flex-direction:column;padding-bottom:18px;background:linear-gradient(transparent 20%,#24081b14 41%,#21071cbd 71%,#20091f),url(7se-wings.webp) 100% 42%/190% auto no-repeat,#21091e}
-.mark{width:clamp(116px,18vh,146px);height:auto;filter:drop-shadow(0 2px 0 #a41664) drop-shadow(0 2px 16px #fe5aaf)}
-.label{font-size:14px;color:#ffe5f1;letter-spacing:.27em;font-weight:650;margin:.24em 0 0 .27em}
+#gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;isolation:isolate;position:relative;overflow:hidden;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(120deg,#f6d9e6,#fff8f3 42%,#ffe0ed)}
+#gate:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(128deg,transparent 28%,#fffd 33%,transparent 37% 54%,#fff6 56%,transparent 64%)}
+section{width:min(100%,438px);border-radius:28px;background:linear-gradient(#fff4fc,#fffafd 75%,#ffedf5);overflow:hidden;box-shadow:0 0 0 1px #ffd7ef5e,0 21px 68px #77314a32;position:relative}
+.stage{position:relative;height:clamp(170px,28vh,235px);display:flex;align-items:flex-start;padding-left:6%;justify-content:center;flex-direction:column;background:url(7se-collection.webp) 127% 63%/66% auto no-repeat,linear-gradient(110deg,#fffaf6,#f8d5e4)}
+.mark{width:40%;height:auto;filter:brightness(0)}
+.label{font-size:clamp(12px,3.85vw,17px);color:#140e11;letter-spacing:.07em;font-weight:900;transform:skewX(-7deg);margin:.24em 0}
 a,button{color:inherit;text-decoration:none;touch-action:manipulation;cursor:pointer}
-#gateBack{position:absolute;top:14px;right:14px;color:#fff;display:grid;place-items:center;border:1px solid #fff7;width:36px;height:36px;border-radius:50%;background:#320a28a1}
+#gateBack{position:absolute;top:14px;right:14px;color:#fff;display:grid;place-items:center;border:1px solid #fff7;width:36px;height:36px;border-radius:50%;background:#161013d4}
 svg:not(.mark){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
 .sheet{text-align:center;padding:clamp(23px,4vh,35px) clamp(21px,7vw,40px) 21px}
 .caption{color:#b3205b;display:flex;align-items:center;justify-content:center;gap:11px;font:800 11px/1.4 Arial,sans-serif;letter-spacing:.14em}
@@ -22,7 +22,7 @@ label{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-
 input{color:#371326;min-width:0;width:100%;border:none;background:none;outline:none;letter-spacing:.35em;font:bold 18px/1.3 sans-serif}
 input::placeholder{font-size:15px;color:#957388;letter-spacing:.03em;font-weight:400}
 #feedback{height:29px;line-height:29px;text-align:left;font-size:13px;color:#bf1853}
-button{border:none;color:#fff;justify-content:center;background:linear-gradient(115deg,#a51655,#de2d72);font-size:16px;font-weight:750;box-shadow:0 6px 24px #bc1a5928}
+button{border:none;color:#fff;justify-content:center;background:#100d10;font-size:16px;font-weight:750;box-shadow:0 6px 24px #bc1a5928}
 button:disabled{opacity:.72;cursor:wait}
 button:active{transform:scale(.985)}
 .home{display:inline-block;margin-top:14px;padding:4px;font-size:14px;color:#79566f}

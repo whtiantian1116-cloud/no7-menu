@@ -27,11 +27,11 @@ function restoreOrShow(){
    const {fromPick:historyOrigin,...rest}=history.state;
    history.replaceState(rest,'');
    document.body.classList.add('entered');
-   const origin=historyOrigin==='heroPick'?'top':'members';
+   const origin=historyOrigin==='pickLink'?'members':'top';
    requestAnimationFrame(()=>byId(origin).scrollIntoView({behavior:'instant'}));
  }else if(!notice.open)showRules();
 }
-for(const link of [byId('pickLink'),byId('heroPick')])link.addEventListener('click',e=>{
+for(const link of [byId('pickLink'),byId('heroPick'),byId('cardPick')])link.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  stopClips();
  history.replaceState({...history.state,fromPick:link.id},'');
