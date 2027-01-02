@@ -24,16 +24,17 @@ function stopClips(){
 }
 function restoreOrShow(){
  if(history.state?.fromPick){
-   const {fromPick,...rest}=history.state;
+   const {fromPick:historyOrigin,...rest}=history.state;
    history.replaceState(rest,'');
    document.body.classList.add('entered');
-   requestAnimationFrame(()=>byId('members').scrollIntoView({behavior:'instant'}));
+   const origin=historyOrigin==='heroPick'?'top':'members';
+   requestAnimationFrame(()=>byId(origin).scrollIntoView({behavior:'instant'}));
  }else if(!notice.open)showRules();
 }
-byId('pickLink').addEventListener('click',e=>{
+for(const link of [byId('pickLink'),byId('heroPick')])link.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  stopClips();
- history.replaceState({...history.state,fromPick:true},'');
+ history.replaceState({...history.state,fromPick:link.id},'');
 });
 restoreOrShow();
 window.addEventListener('pageshow',e=>{if(e.persisted)restoreOrShow()});

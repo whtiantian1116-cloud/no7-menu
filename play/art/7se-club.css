@@ -27,7 +27,7 @@ svg{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.8;stroke-linec
 /* The club poster */
 .hero{position:relative;isolation:isolate;color:#fff4fb;background:#210d21;overflow:hidden}
 .panorama,.panorama:after{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.panorama img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:55% 37%;right:0;top:0}
+.panorama img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:64% 42%;right:0;top:0}
 .panorama:after{content:"";z-index:0;background:linear-gradient(90deg,#1d0b219c,#260c216b 29%,transparent 54%),linear-gradient(0deg,#400c2b42,transparent 27%,transparent 84%,#1103164a)}
 nav.wrap{position:absolute;z-index:2;top:clamp(18px,2.2vw,34px);left:0;right:0;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:14px}
 nav a,nav button{height:40px;border-radius:30px;color:#fff4fd;border:1px solid #ffffff65;padding:0 17px;backdrop-filter:blur(16px);background:#2b102963;text-shadow:0 1px 5px #220c20a6}
@@ -41,10 +41,45 @@ h1{display:flex;flex-direction:column;align-items:flex-start;margin-left:-.025em
 .hero-body p{font-size:clamp(15px,1.28vw,19px);font-weight:600;text-shadow:0 1px 5px #210c20}
 .hero-body b{color:#ffbbdf}
 .hero-body .games{font-size:clamp(14px,1.08vw,16.5px);line-height:1.88;font-weight:500;text-wrap:pretty;width:min(36vw,463px);margin:8px 0 26px;color:#fff0f6}
-.listen{padding:0 23px;height:49px;background:linear-gradient(100deg,#ff9dcc,#ffdaec);color:#36132c;gap:11px;font-size:15px;box-shadow:0 4px 25px #f4217766,inset 0 1px 0 #fff9}
-.listen .down{width:16px}
+/* Featured blind pick, sharing the actual card back with the draw page. */
+.hero-actions{display:flex;align-items:center;gap:clamp(14px,1.45vw,26px);padding-top:10px}
+.draw-now{position:relative;min-width:234px;height:64px;gap:12px;padding:0 19px 0 10px;justify-content:space-between;
+ color:#4a0d30;background:linear-gradient(110deg,#f884be,#ffc1df 38%,#ffe8f2 74%,#fbaecf);
+ border:1px solid #ffe6f6;box-shadow:0 5px 26px #ff459747,inset 0 -3px 4px #b525631f,inset 0 1px 3px #fff9}
+.draw-now .invitation{display:grid;gap:4px;text-align:left;line-height:1.1}
+.invitation small{font:650 12px/1.1 var(--sans);letter-spacing:.04em;color:#833157}
+.invitation strong{font:900 23px/1.12 var(--sans);letter-spacing:.08em;transform:skewX(-6deg)}
+.draw-now .forward{width:21px;height:21px;stroke-width:2.3}
+.hand-cards{width:78px;height:100%;position:relative;flex:none;pointer-events:none}
+.hand-cards i{display:block;position:absolute;bottom:15%;width:52%;aspect-ratio:2/3;left:24%;border-radius:11%;
+ background:#aa225a url(7se-card.webp) center/cover;box-shadow:0 2px 6px #460b3473,0 0 0 1px #fff5f7;transform-origin:50% 96%}
+.hand-cards i:first-child{transform:translateX(-23%) rotate(-23deg)}
+.hand-cards i:nth-child(2){transform:translateX(23%) rotate(23deg)}
+.hand-cards i:last-child{transform:translateY(-9%)}
+.hand-cards:after{content:"";position:absolute;width:18px;aspect-ratio:1;right:1%;top:-9%;background:white;
+ clip-path:polygon(50% 0,59% 38%,100% 50%,59% 61%,50% 100%,40% 61%,0 50%,40% 38%)}
+.listen{height:48px;font-size:15px;gap:8px;padding:0 13px;color:#ffe5f2;border:1px solid #ffdaeb66;background:#1d061f4d}
+.listen svg{color:#ffb4d7}
+.listen .down{width:14px}
+@media(prefers-reduced-motion:no-preference){
+ .hand-cards i{transition:transform .4s var(--ease)}
+ .entered .draw-now .hand-cards{animation:deal-in .72s .22s var(--ease) backwards}
+ .entered .hand-cards:after{animation:twinkle 3s ease-in-out infinite}
+ @keyframes deal-in{from{transform:translateY(6px) rotate(-12deg) scale(.72);opacity:0}}
+ .draw-now:is(:hover,:focus-visible) i:first-child{transform:translateX(-32%) rotate(-32deg)}
+ .draw-now:is(:hover,:focus-visible) i:nth-child(2){transform:translateX(32%) rotate(32deg)}
+ .draw-now:is(:hover,:focus-visible) i:last-child{transform:translateY(-17%)}
+}
+@media(min-width:761px) and (max-width:940px){
+ .hero-actions{gap:12px}
+ .draw-now{min-width:198px;gap:8px;padding-right:13px;height:58px}
+ .invitation strong{font-size:20px}
+ .hand-cards{width:66px}
+ .listen{padding:0 11px;font-size:14px}
+ .listen .down{display:none}
+}
 .shimmer svg{position:absolute;top:23%;left:38%;width:24px;height:24px;color:white;filter:drop-shadow(0 0 7px #ff79b4)}
-.shimmer svg:nth-child(2){top:69%;left:58%;width:17px;animation-delay:-2s}
+.shimmer svg:nth-child(2){top:75%;left:48%;width:17px;animation-delay:-2s}
 .shimmer svg:nth-child(3){top:44%;left:94%;width:26px;animation-delay:-1s}
 .shimmer{pointer-events:none}
 
@@ -170,7 +205,7 @@ footer p{text-wrap:balance}
  .play-voice{padding:0 11px;gap:6px;min-width:0}
 }
 @media(max-width:950px){
- .panorama img{object-position:54% 40%}
+ .panorama img{object-position:67% 40%}
  .profile{min-height:140px}
  .identity{display:grid;grid-template-columns:auto 1fr}
  .identity h3{display:flex;align-items:center;gap:7px}
@@ -186,7 +221,7 @@ footer p{text-wrap:balance}
  :root{--gutter:clamp(15px,4.8vw,30px);--gap:12px}
  .hero{background:linear-gradient(152deg,#200e21,#380e2d 68%,#1b0d20 100%)}
  .panorama{bottom:auto;height:clamp(270px,70vw,400px);mask-image:linear-gradient(black 0 66%,#000b 79%,transparent 100%)}
- .panorama img{object-position:87% 20%}
+ .panorama img{object-position:94% 36%}
  .panorama:after{background:linear-gradient(#15081985,transparent 24% 60%,#280b2226)}
  nav.wrap{top:14px}
  nav a,nav button{height:36px;gap:7px;padding:0 13px;font-size:12px}
@@ -198,7 +233,14 @@ footer p{text-wrap:balance}
  .hero-title{font-size:clamp(24px,7vw,42px);letter-spacing:.02em;text-shadow:0 1px 6px #260c24b8}
  .hero-body p{font-size:clamp(14px,3.6vw,17px)}
  .hero-body .games{width:100%;font-size:clamp(13px,3.4vw,15px);margin:7px 0 20px;line-height:1.73}
- .listen{font-size:14px;height:44px;padding:0 19px}
+ .hero-actions{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);width:min(100%,420px);gap:clamp(9px,3vw,16px);padding-top:11px}
+ .draw-now{min-width:0;height:clamp(53px,14.8vw,64px);gap:4px;padding:0 6% 0 4%}
+ .hand-cards{width:clamp(54px,17vw,78px)}
+ .invitation small{font-size:clamp(10px,2.8vw,12px)}
+ .invitation strong{font-size:clamp(18px,5.2vw,23px)}
+ .draw-now .forward{width:17px}
+ .listen{font-size:clamp(13px,3.6vw,15px);height:44px;padding:0 6px;gap:5px}
+ .listen .down{display:none}
  .shimmer svg{top:19%;left:8%;width:17px}
  .shimmer svg:nth-child(2){top:60%;left:92%}
  .shimmer svg:nth-child(3){top:88%;left:80%}
@@ -307,14 +349,14 @@ footer p{text-wrap:balance}
 .cast-head{justify-content:space-between;gap:6px;margin-bottom:22px}
 .cast-head .heading{margin:0}
 #pickLink{gap:10px;border-radius:34px;font-size:14px;font-weight:600;color:#8b3860;white-space:nowrap}
-.pick-call{height:43px;gap:9px;padding:0 19px 0 16px;font:900 16px/1 var(--sans);border:1px solid #fff;box-shadow:0 0 0 1px #d5539080,0 6px 17px -6px #db407a99,inset 0 2px 0 #ffffff35;border-radius:36px;color:#fff;background:linear-gradient(116deg,#842054,#d62b73 65%,#ac175d);transition:transform .3s var(--ease)}
+.pick-call{height:48px;gap:10px;padding:0 23px 0 19px;font:900 16px/1 var(--sans);border:1px solid #fff;box-shadow:0 0 0 1px #d5539080,0 6px 17px -6px #db407a99,inset 0 2px 0 #ffffff35;border-radius:36px;color:#fff;background:linear-gradient(116deg,#842054,#d62b73 65%,#ac175d);transition:transform .3s var(--ease)}
 .pick-call svg:first-child{width:27px;height:25px}
 .pick-call .forward{width:16px}
 #pickLink:hover .pick-call{transform:translateY(-2px)}
 #pickLink:active .pick-call{transform:scale(.96)}
 @media(max-width:760px){
  .cast-head{margin-bottom:16px}
- .pick-call{height:38px;font-size:14px;gap:5px;padding:0 13px 0 10px}
+ .pick-call{height:42px;font-size:14px;gap:5px;padding:0 13px 0 10px}
  .pick-call svg:first-child{width:23px}
  .pick-call .forward{width:14px}
  #pickLink{font-size:12px;gap:3px}
