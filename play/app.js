@@ -45,7 +45,7 @@ const thumb=m=>'thumb/'+m[2]+((m===escort||m===oneMore)?'?v='+imageVersions[m[2]
 const delistedPoster='limited-redbrick.webp';
 const comingSoon=new Set([oneMore]);
 const playable=({m})=>m[2]!==delistedPoster&&!comingSoon.has(m);
-const featureCover=$('featureCover'),featureImage=$('featureImage');
+const featureCover=$('featureCover');
 const huntCredit='柒号社电竞 × 主播小将 联合出品';
 const popularityBase=[4680,8700,8958,8800,8950,8600,6745,5585,4520,6180,5630,4495,9400,9850,5540,6610,4505,7720,4440,6400,6600,7900];
 function popularityHash(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -677,44 +677,49 @@ function openOrder(){
  $('orderModal').showModal();
 }
 $('readerOrder').onclick=$('contactCopy').onclick=$('mobileContact').onclick=$('posterCopy').onclick=openOrder;
-// The winter letter is a campaign, independent of the menu and its poster history.
-const winterPoster=$('winterPoster'),winterPrint=$('winterPrint'),winterReader=winterPrint.parentElement;
-function setWinterZoom(zoom,event){
- const old=winterPrint.getBoundingClientRect();
+// Illustrate how the team’s last digit affects the customer's credited amount.
+const rateKeys=featureCover.querySelectorAll('[data-rate]');
+for(const key of rateKeys)key.onclick=()=>{
+ for(const item of rateKeys)item.setAttribute('aria-pressed',String(item===key));
+ $('kingTotal').textContent=1000*Number(key.dataset.rate)+'W';
+};
+const kingPoster=$('kingPoster'),kingPrint=$('kingPrint'),kingReader=kingPrint.parentElement;
+function setKingZoom(zoom,event){
+ const old=kingPrint.getBoundingClientRect();
  const anchorX=event?(event.clientX-old.left)/old.width:.5;
  const anchorY=event?(event.clientY-old.top)/old.height:0;
- winterPoster.classList.toggle('expanded',zoom);
- $('winterZoom').setAttribute('aria-pressed',String(zoom));
- $('winterZoom').setAttribute('aria-label',zoom?'缩小海报':'放大海报');
- winterReader.scrollLeft=zoom?anchorX*winterPrint.clientWidth-winterReader.clientWidth/2:0;
- winterReader.scrollTop=zoom?anchorY*winterPrint.clientHeight-winterReader.clientHeight/2:0;
+ kingPoster.classList.toggle('expanded',zoom);
+ $('kingZoom').setAttribute('aria-pressed',String(zoom));
+ $('kingZoom').setAttribute('aria-label',zoom?'缩小海报':'放大海报');
+ kingReader.scrollLeft=zoom?anchorX*kingPrint.clientWidth-kingReader.clientWidth/2:0;
+ kingReader.scrollTop=zoom?anchorY*kingPrint.clientHeight-kingReader.clientHeight/2:0;
 }
-function readWinterLetter(){
- winterPrint.src=featureImage.src;
- winterPoster.showModal();
- setWinterZoom(false);
+function showKingPoster(){
+ kingPrint.src=img(tailKing);
+ kingPoster.showModal();
+ setKingZoom(false);
 }
-function openWinterPoster(){
- if(winterPoster.open)return;
- history.pushState({...history.state,no7WinterPoster:true},'');
- readWinterLetter();
+function openKingPoster(){
+ if(kingPoster.open)return;
+ history.pushState({...history.state,no7KingPoster:true},'');
+ showKingPoster();
 }
-function closeWinterPoster(){
- if(history.state?.no7WinterPoster)history.back();
- else winterPoster.close();
+function closeKingPoster(){
+ if(history.state?.no7KingPoster)history.back();
+ else kingPoster.close();
 }
 window.addEventListener('popstate',()=>{
- if(history.state?.no7WinterPoster){
+ if(history.state?.no7KingPoster){
    if(!featureCover.open)featureCover.showModal();
-   if(!winterPoster.open)readWinterLetter();
- }else if(winterPoster.open)winterPoster.close();
+   if(!kingPoster.open)showKingPoster();
+ }else if(kingPoster.open)kingPoster.close();
 });
-$('winterZoom').onclick=()=>setWinterZoom(!winterPoster.classList.contains('expanded'));
-winterPrint.onclick=e=>setWinterZoom(!winterPoster.classList.contains('expanded'),e);
-$('winterClose').onclick=closeWinterPoster;
-winterPoster.oncancel=e=>{e.preventDefault();closeWinterPoster()};
-winterReader.onclick=e=>{if(e.target===winterReader)closeWinterPoster()};
-$('featureArt').onclick=$('featureOffer').onclick=$('featureView').onclick=openWinterPoster;
+$('kingZoom').onclick=()=>setKingZoom(!kingPoster.classList.contains('expanded'));
+kingPrint.onclick=e=>setKingZoom(!kingPoster.classList.contains('expanded'),e);
+$('kingClose').onclick=closeKingPoster;
+kingPoster.oncancel=e=>{e.preventDefault();closeKingPoster()};
+kingReader.onclick=e=>{if(e.target===kingReader)closeKingPoster()};
+$('featureArt').onclick=$('featureView').onclick=openKingPoster;
 $('featureReplay').onclick=()=>featureCover.showModal();
 function leaveCover(){
  featureCover.close();
@@ -751,5 +756,5 @@ if(hasRead&&mobileMenuView.matches&&posterOrder.includes(history.state?.no7Poste
  if(!hasRead)openRules();
 }else{
  featureCover.showModal();
- if(history.state?.no7WinterPoster)readWinterLetter();
+ if(history.state?.no7KingPoster)showKingPoster();
 }
