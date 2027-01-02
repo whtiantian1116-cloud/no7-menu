@@ -89,7 +89,7 @@ function reveal(m){
  hear.hidden=!m.voice;
  if(m.voice){audio.src=m.voice;playback()}
  $('hint').textContent=m.bio?'“'+m.bio+'”':'翻到了'+m.name+'！';
- $('announce').textContent='你抽到了'+m.name+'，'+prices[m.tier]+'，擅长'+$('games').textContent;
+ $('announce').textContent='你抽到了'+m.name+'，'+m.tier+'，'+prices[m.tier]+'，擅长'+$('games').textContent;
  result.classList.remove('hide');
  result.hidden=false;
  scatter();

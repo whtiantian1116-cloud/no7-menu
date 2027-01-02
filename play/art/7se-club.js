@@ -104,7 +104,7 @@ roster.forEach(member=>{
  }
  cast.append(card);
 });
-const slotTiers=['SSR','SR','SR','SR','SSR','SR','SSR','SR','SSR','SR'];
+const slotTiers=['idol','练习生','练习生','练习生','idol','练习生','idol','练习生','idol','练习生'];
 slotTiers.slice(roster.length).forEach((tier,index)=>{
  const n=index+1+roster.length;
  const slot=document.createElement('li');
@@ -116,7 +116,7 @@ slotTiers.slice(roster.length).forEach((tier,index)=>{
 });
 cast.querySelectorAll('[data-tier]').forEach(profile=>{
  const badge=document.createElement('span');
- const star=profile.dataset.tier==='SSR';
+ const star=profile.dataset.tier==='idol';
  badge.className='rank '+(star?'rose':'silver');
  badge.innerHTML='<svg aria-hidden="true"><use href="'+(star?'#heart':'#glimmer')+'"/></svg>';
  badge.append(profile.dataset.tier);

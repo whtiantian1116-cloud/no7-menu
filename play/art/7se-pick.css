@@ -49,14 +49,14 @@ h1 span{color:#ffcee9;background:linear-gradient(#fff9fe 13%,#ffb9dd 58%,#ffc2de
  border:2px solid #fff6fa;box-shadow:0 0 0 2px #de7da7,0 0 0 4px #fff9,0 0 36px #ffaddc,0 24px 60px #51052a80;
  animation:turnIn .54s var(--ease) both;font-size:calc(var(--w)*.065)
 }
-#result[data-tier=SR]{box-shadow:0 0 0 2px #a986ea,0 0 0 4px #fff9,0 0 36px #eac0ff,0 24px 60px #51052a80}
+#result[data-tier="练习生"]{box-shadow:0 0 0 2px #a986ea,0 0 0 4px #fff9,0 0 36px #eac0ff,0 24px 60px #51052a80}
 .picture{height:64%;background-repeat:no-repeat;background-position:center 10%;background-size:cover;mask-image:linear-gradient(black 79%,transparent);-webkit-mask-image:linear-gradient(black 79%,transparent)}
 .ribbon{position:absolute;left:0;top:0;border-radius:0 0 1em 0;padding:.29em .76em .33em;color:white;background:linear-gradient(105deg,#a51751,#ec689b,#b8155e);font:italic 800 1.14em/1 Fashion,serif;text-shadow:0 1px 2px #6c1040}
-[data-tier=SR] .ribbon{background:linear-gradient(105deg,#592b96,#b697e6,#704291)}
+[data-tier="练习生"] .ribbon{font:850 1em/1.15 var(--sans);letter-spacing:.04em;background:linear-gradient(105deg,#592b96,#b697e6,#704291)}
 .detail{position:absolute;inset:59% 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.32em;background:linear-gradient(transparent,#fff8fc 18%,#ffe8f5)}
 .detail h2{font:900 1.75em/1.13 var(--head);letter-spacing:.08em}
 #fee{font-size:.88em;line-height:1.3;color:#a82a65;font-weight:700}
-[data-tier=SR] #fee{color:#6a489a}
+[data-tier="练习生"] #fee{color:#6a489a}
 #games{font-size:.86em;color:#634158}
 #hear{background:#fcd7e9;color:#9b124f;display:flex;align-items:center;justify-content:center;gap:.46em;border-radius:36px;padding:.35em 1.25em;font-weight:700;font-size:.83em;min-height:2.25em}
 #hear[aria-pressed=true]{color:white;background:#b21b56}
